@@ -61,6 +61,15 @@ function requireUser(req, res, next) {
 
 router.use(requireUser);
 
+// These routes only support SQLite: on Postgres they would answer before the queries finish, and an
+// upload would crash the server. Nothing in the app links to this unfinished tool.
+router.use((req, res, next) => {
+  if (req.app.locals.db?.isAsync) {
+    return jsonError(res, 503, 'RESUME_CURATOR_UNAVAILABLE', 'The resume curator is not available.');
+  }
+  return next();
+});
+
 router.get('/resumes', (req, res) => {
   const db = req.app.locals.db;
   const resumes = listResumes(db, req.user.id);

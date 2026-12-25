@@ -7,7 +7,7 @@ process.env.JOBTRACK_LOG_LEVEL = 'error';
 
 // jszip is a dependency of mammoth, so resolve it from there.
 const JSZip = require(require.resolve('jszip', { paths: [require.resolve('mammoth')] }));
-const { startServer, stopServer } = require('../src/index');
+const { app, startServer, stopServer } = require('../src/index');
 
 const UPLOAD_PATH = '/api/resume-curator/resumes/upload';
 const DOCX_MIME = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -98,6 +98,16 @@ test('resume upload', async (t) => {
     const res = await client.upload(resumeForm(Buffer.alloc(5 * 1024 * 1024 + 1, 'a')));
     assert.equal(res.ok, false);
     assert.equal((await client.listResumes()).length, 1);
+  });
+
+  await t.test('refuses cleanly on Postgres, where these routes would crash the server', async () => {
+    const { db } = app.locals;
+    app.locals.db = { isAsync: true };
+    try {
+      assert.equal((await client.upload(resumeForm(docx))).status, 503);
+    } finally {
+      app.locals.db = db;
+    }
   });
 
   await t.test('rejects bracketed field names', async () => {
