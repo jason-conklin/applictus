@@ -43,9 +43,15 @@ const REDIRECTS = [
   ['/contact/', '/contact']
 ];
 
-const googleTagPaths = publicUrls.map((url) => new URL(url).pathname);
+const publicPaths = publicUrls.map((url) => new URL(url).pathname);
+// The contact form asks for a name and an email address, so the ad tag stays off that page.
+const untaggedPaths = ['/contact'];
 const bannerUrl = 'https://applictus.com/applictus-banner.png';
 const rootDir = path.join(__dirname, '..', '..');
+
+function assertNoGoogleAdsTag(html, path) {
+  assert.doesNotMatch(html, /googletagmanager|gtag\(|AW-18215087830/, `${path} must not load the Google Ads tag`);
+}
 
 function assertGoogleAdsTag(html, path) {
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] || '';
@@ -55,6 +61,13 @@ function assertGoogleAdsTag(html, path) {
     `${path} should load the Google Ads gtag script in the head`
   );
   assert.match(head, /gtag\('config', 'AW-18215087830'\);/, `${path} should initialize AW-18215087830`);
+  // The consent default only counts if it comes before the tag is configured.
+  const consent = head.match(/gtag\('consent', 'default', \{([\s\S]*?)\}\);/);
+  assert.ok(consent && consent.index < head.indexOf("gtag('config'"), `${path} should set the consent default first`);
+  for (const type of ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage']) {
+    assert.match(consent[1], new RegExp(`${type}: 'denied'`), `${path} should deny ${type} in the listed regions`);
+  }
+  assert.equal(consent[1].match(/'[A-Z]{2}'/g)?.length, 32, `${path} should list the EEA, the UK and Switzerland`);
   assert.equal(
     (html.match(/googletagmanager\.com\/gtag\/js\?id=AW-18215087830/g) || []).length,
     1,
@@ -268,7 +281,7 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     assertSocialPreviewImage(html, path);
   }
 
-  for (const path of googleTagPaths) {
+  for (const path of publicPaths) {
     const response = await fetch(`${baseUrl}${path}`, { redirect: 'manual' });
     assert.equal(response.status, 200, `${path} should load for Google tag verification`);
     const csp = response.headers.get('content-security-policy') || '';
@@ -278,10 +291,15 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     // Only the setup walkthrough's embed host may be framed.
     assert.match(csp, /; frame-src 'self' https:\/\/www\.youtube-nocookie\.com;/);
     const html = await response.text();
-    assertGoogleAdsTag(html, path);
+    if (untaggedPaths.includes(path)) assertNoGoogleAdsTag(html, path);
+    else assertGoogleAdsTag(html, path);
     assertPublicNavigation(html, path);
     assertSocialPreviewImage(html, path);
   }
+
+  const appHtml = await (await fetch(`${baseUrl}/app`)).text();
+  assert.match(appHtml, /id="app"/);
+  assertNoGoogleAdsTag(appHtml, '/app');
 
   const legacyFreeTrackerResponse = await fetch(`${baseUrl}/free-job-application-tracker`, {
     redirect: 'manual'
@@ -335,4 +353,10 @@ test('vercel answers the same redirects as the local server, before any page rou
   // Files are looked up before the last route, which is the only one that answers 404.
   assert.deepEqual(routes.at(-2), { handle: 'filesystem' });
   assert.deepEqual(resolve('/no-such-page'), { src: '/(.*)', status: 404, dest: '/404.html', location: undefined });
+});
+
+test('the app never loads the Google Ads tag, signed in or out', () => {
+  for (const file of ['web/index.html', 'web/app/index.html', 'public/app/index.html', 'web/app.js', 'public/app.js', 'public/analytics.js']) {
+    assertNoGoogleAdsTag(fs.readFileSync(path.join(rootDir, file), 'utf8'), file);
+  }
 });

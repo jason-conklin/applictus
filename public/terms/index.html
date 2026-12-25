@@ -25,6 +25,18 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      // No ad cookies or ad personalization for visitors in the EEA, the UK or Switzerland.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: [
+          'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT',
+          'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'
+        ]
+      });
+
       gtag('config', 'AW-18215087830');
     </script>
     <script>document.documentElement.classList.replace('no-js', 'js');</script>

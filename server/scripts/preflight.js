@@ -4,8 +4,8 @@
 const path = require('path');
 
 const MIN_NODE_MAJOR = 20;
-const MAX_NODE_MAJOR_EXCLUSIVE = 21;
-const RECOMMENDED_NODE = '20.20.0';
+const MAX_NODE_MAJOR_EXCLUSIVE = 23;
+const RECOMMENDED_NODE = '22';
 
 function fail(message, detail) {
   console.error('\n[preflight] Environment check failed:');
@@ -14,7 +14,7 @@ function fail(message, detail) {
     console.error(`  Detail: ${detail}`);
   }
   console.error('\nSuggested fixes:');
-  console.error('  1) Use Node 20 LTS (nvm use 20)');
+  console.error('  1) Use Node 22 LTS (nvm use 22)');
   console.error('  2) Delete node_modules and package-lock.json, then npm install');
   console.error('  3) If needed: npm rebuild better-sqlite3 --build-from-source');
   console.error('  4) Set SKIP_PREFLIGHT=1 to bypass (not recommended)');
@@ -29,7 +29,7 @@ function checkNodeVersion() {
   if (major < MIN_NODE_MAJOR || major >= MAX_NODE_MAJOR_EXCLUSIVE) {
     fail(
       `Unsupported Node version ${process.versions.node}.`,
-      `Use Node ${RECOMMENDED_NODE} (Node ${MIN_NODE_MAJOR}.x only).`
+      `Use Node ${RECOMMENDED_NODE}, the version production runs on (Node ${MIN_NODE_MAJOR} also works).`
     );
   }
 }

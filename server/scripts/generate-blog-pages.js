@@ -11,8 +11,8 @@ const SITE_URL = 'https://applictus.com';
 const GOOGLE_ADS_ID = 'AW-18215087830';
 const FEATURED = 'best-free-job-application-trackers-2026';
 const WORDS_PER_MINUTE = 220;
-// Privacy and Terms carry the month their wording last changed, which is also printed on the page.
-const LAST_CHANGED = { '/': '2026-12-24', '/contact': '2026-12-24', '/privacy': '2026-12', '/terms': '2026-06' };
+// Privacy and Terms carry the date (or month) their wording last changed, which is also printed on the page.
+const LAST_CHANGED = { '/': '2026-12-24', '/contact': '2026-12-24', '/privacy': '2026-12-24', '/terms': '2026-06' };
 
 const bySlug = new Map(articles.map((article) => [article.slug, article]));
 const homeHtml = fs.readFileSync(path.join(rootDir, 'web', 'home.html'), 'utf8').replace(/\r\n/g, '\n');
@@ -80,10 +80,35 @@ const posting = (article) => ({
   publisher: { '@id': publisher['@id'] }
 });
 
+// The Google Ads tag, for public pages only. It never belongs in the app, or on a page with a form that asks for
+// personal details.
+const GOOGLE_TAG = `    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      // No ad cookies or ad personalization for visitors in the EEA, the UK or Switzerland.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: [
+          'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT',
+          'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'
+        ]
+      });
+
+      gtag('config', '${GOOGLE_ADS_ID}');
+    </script>
+`;
+
 const BANNER = { socialImage: '/applictus-banner.png', socialAlt: 'Applictus, an automatic job application tracker' };
 
 // `url` is left out for the 404 page, which has no address of its own and stays out of search results.
-function page({ title, description, url, type = 'website', socialImage, socialAlt, current, graph, styles = [], main, article }) {
+function page({ title, description, url, type = 'website', socialImage, socialAlt, current, graph, styles = [], main, article, ads = true }) {
   const json = graph && JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
   const dates = article
     ? `\n    <meta property="article:published_time" content="${article.published}" />\n    <meta property="article:modified_time" content="${article.updated}" />`
@@ -107,16 +132,7 @@ ${url ? `    <meta property="og:url" content="${SITE_URL}${url}" />\n` : ''}    
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <meta name="twitter:image" content="${SITE_URL}${socialImage}" />
     <link rel="icon" href="/Applictus_logo.png" type="image/png" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=${GOOGLE_ADS_ID}"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-
-      gtag('config', '${GOOGLE_ADS_ID}');
-    </script>
-    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+${ads ? GOOGLE_TAG : ''}    <script>document.documentElement.classList.replace('no-js', 'js');</script>
     <link rel="preload" as="font" type="font/woff2" href="/landing/fonts/geist.woff2" crossorigin />
     <link rel="stylesheet" href="/landing/site.css?v=1" />
     <link rel="stylesheet" href="/landing/nav.css?v=2" />
@@ -331,8 +347,8 @@ function renderLegal(name) {
   const { title, description, intro, highlights } = LEGAL[name];
   const url = `/${name}`;
   const body = readPage(name);
-  const month = LAST_CHANGED[url];
-  const updated = new Date(`${month}-15T12:00:00Z`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', timeZone: 'UTC' });
+  const changed = LAST_CHANGED[url];
+  const updated = changed.length === 7 ? formatDate(`${changed}-15`).replace(' 15,', '') : formatDate(changed);
   return page({
     title: `${title} | Applictus`,
     description,
@@ -346,7 +362,7 @@ function renderLegal(name) {
             <div>
               <h1>${title}</h1>
               <p class="lede">${intro}</p>
-              <p class="post-meta"><span>Last updated: <time datetime="${month}">${updated}</time></span></p>
+              <p class="post-meta"><span>Last updated: <time datetime="${changed}">${updated}</time></span></p>
             </div>
             <dl class="highlights">
 ${highlights.map(([term, text]) => `              <div><dt>${term}</dt><dd>${text}</dd></div>`).join('\n')}
@@ -374,6 +390,7 @@ function renderContact() {
     ...BANNER,
     graph: webPage('ContactPage', 'Contact', description, '/contact'),
     styles: PAGE_STYLES,
+    ads: false,
     main: indent(readPage('contact'), 6)
   });
 }

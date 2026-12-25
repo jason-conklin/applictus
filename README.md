@@ -16,11 +16,11 @@ npm run dev
 Open `http://localhost:3000`.
 
 ### Recommended Node version
-- Use **Node 20.20.0** for native module compatibility (see `.nvmrc`).
+- Use **Node 22** (see `.nvmrc`). Node 20 still works locally, but Vercel no longer deploys it.
 - Package engines: `>=20 <21`.
 - If you see `better_sqlite3.node is not a valid Win32 application` or `ERR_DLOPEN_FAILED`, fix by:
   1) `rm -rf node_modules package-lock.json`
-  2) `nvm use 20` (or install Node 20 LTS)
+  2) `nvm use 22` (or install Node 22 LTS)
   3) `npm install`
   4) If needed: `npm rebuild better-sqlite3 --build-from-source`
 - A preflight check runs before dev/test to catch ABI issues early. Skip only if necessary with `SKIP_PREFLIGHT=1`.
@@ -105,7 +105,7 @@ node server/src/index.js
 Render setup:
 - Build Command: `npm install`
 - Start Command: `npm start`
-- Recommended Node: 20.x (set via package.json engines; Render will use this if available)
+- Recommended Node: 22.x (set via package.json engines; Render will use this if available)
 
 Provision a Render Disk and mount it at `/var/data`, then set:
 ```

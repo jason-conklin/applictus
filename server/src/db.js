@@ -11,7 +11,7 @@ try {
 } catch (err) {
   const help = [
     'Failed to load better-sqlite3 (native module).',
-    'Use Node 20 LTS, then reinstall dependencies:',
+    'Use Node 22 LTS, then reinstall dependencies:',
     '- delete node_modules and package-lock.json',
     '- npm install',
     'If needed: npm rebuild better-sqlite3 --build-from-source'
@@ -48,7 +48,7 @@ function openDb() {
   } catch (err) {
     const help = [
       'Failed to open SQLite database via better-sqlite3.',
-      'Ensure better-sqlite3 is built for your platform (Node 20 LTS recommended).',
+      'Ensure better-sqlite3 is built for your platform (Node 22 LTS recommended).',
       'Try deleting node_modules and package-lock.json, then npm install.',
       'If needed: npm rebuild better-sqlite3 --build-from-source'
     ].join(' ');

@@ -25,6 +25,18 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
 
+      // No ad cookies or ad personalization for visitors in the EEA, the UK or Switzerland.
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        region: [
+          'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IS', 'IE', 'IT',
+          'LV', 'LI', 'LT', 'LU', 'MT', 'NL', 'NO', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE', 'GB', 'CH'
+        ]
+      });
+
       gtag('config', 'AW-18215087830');
     </script>
     <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -115,7 +127,7 @@
             <div>
               <h1>Privacy Policy</h1>
               <p class="lede">Applictus is built around clear boundaries: user-controlled forwarding, secure sign-in, and transparent job application tracking.</p>
-              <p class="post-meta"><span>Last updated: <time datetime="2026-12">December 2026</time></span></p>
+              <p class="post-meta"><span>Last updated: <time datetime="2026-12-24">December 24, 2026</time></span></p>
             </div>
             <dl class="highlights">
               <div><dt>No full inbox access required</dt><dd>Standard tracking works from emails you choose to forward.</dd></div>
@@ -134,8 +146,11 @@
               <li><a href="#information-we-collect">Information we collect</a></li>
               <li><a href="#how-we-use-information">How we use information</a></li>
               <li><a href="#what-we-do-not-do">What we do not do</a></li>
+              <li><a href="#site-analytics">Site analytics</a></li>
+              <li><a href="#google-ads">Google Ads</a></li>
+              <li><a href="#cookies">Cookies and browser storage</a></li>
               <li><a href="#google-sign-in-and-limited-permissions">Google sign-in and limited permissions</a></li>
-              <li><a href="#data-retention">Data retention</a></li>
+              <li><a href="#data-retention">Data retention and deletion</a></li>
               <li><a href="#security">Security</a></li>
               <li><a href="#third-party-services">Third-party services</a></li>
               <li><a href="#your-controls">Your controls</a></li>
@@ -150,8 +165,11 @@
               <li><a href="#information-we-collect">Information we collect</a></li>
               <li><a href="#how-we-use-information">How we use information</a></li>
               <li><a href="#what-we-do-not-do">What we do not do</a></li>
+              <li><a href="#site-analytics">Site analytics</a></li>
+              <li><a href="#google-ads">Google Ads</a></li>
+              <li><a href="#cookies">Cookies and browser storage</a></li>
               <li><a href="#google-sign-in-and-limited-permissions">Google sign-in and limited permissions</a></li>
-              <li><a href="#data-retention">Data retention</a></li>
+              <li><a href="#data-retention">Data retention and deletion</a></li>
               <li><a href="#security">Security</a></li>
               <li><a href="#third-party-services">Third-party services</a></li>
               <li><a href="#your-controls">Your controls</a></li>
@@ -167,13 +185,11 @@
 
             <h2 id="information-we-collect">Information we collect</h2>
             <ul>
-              <li>Account email, name, and sign-in method.</li>
-              <li>Forwarded job-related emails sent to your Applictus address.</li>
-              <li>Email metadata such as sender, subject, timestamps, and message identifiers.</li>
-              <li>The full content of those forwarded emails, which we store and use to detect job updates.</li>
-              <li>Derived application data such as company, role, status, timeline events, confidence, and explanation metadata.</li>
-              <li>Site visit data: pages viewed, referring site, ad or campaign tags, and random visitor and session IDs. If you are signed in, visits are linked to your account.</li>
-              <li>Messages you send through the Contact page.</li>
+              <li><strong>Account details:</strong> your email, name, and sign-in method. If you buy a paid plan, also your plan and billing status.</li>
+              <li><strong>Forwarded emails:</strong> the full content of every email sent to your Applictus address, plus details such as sender, subject, timestamps, and message identifiers. We store these emails and use them to detect job updates.</li>
+              <li><strong>Application data:</strong> what we derive from those emails or you enter yourself, such as company, role, status, timeline events, confidence, and explanation metadata.</li>
+              <li><strong>Site visits and usage:</strong> described under <a href="#site-analytics">Site analytics</a>.</li>
+              <li><strong>Contact messages:</strong> your name, email, and message when you use the Contact page. If you are signed in, the message is linked to your account.</li>
             </ul>
 
             <h2 id="how-we-use-information">How we use information</h2>
@@ -181,26 +197,56 @@
               <li>Detect applications, interviews, offers, rejections, assessments, and hiring updates.</li>
               <li>Create and update your application timeline.</li>
               <li>Prevent duplicates and match related updates to the same application.</li>
+              <li>Understand how people find and use Applictus.</li>
               <li>Maintain reliability, security, support, and abuse prevention.</li>
             </ul>
 
             <h2 id="what-we-do-not-do">What we do not do</h2>
             <ul>
               <li>We do not sell user data.</li>
-              <li>We do not use your emails or application data for advertising.</li>
+              <li>We do not use forwarded email content or job application data for advertising, and we do not send either to advertising providers.</li>
               <li>We do not require full Gmail inbox access for standard tracking.</li>
-              <li>We do not send, delete, or modify your emails.</li>
+              <li>We do not send, delete, or modify emails in your mailbox.</li>
               <li>We do not access non-forwarded emails in the standard forwarding workflow.</li>
             </ul>
+
+            <h2 id="site-analytics">Site analytics</h2>
+            <p>We run our own analytics to see how people find and use Applictus. We store this in our own database and do not send it to Google Ads or other advertising providers. It includes:</p>
+            <ul>
+              <li>The pages and app screens you open, and the site that referred you.</li>
+              <li>Campaign tags and Google ad click IDs in the address you arrived with.</li>
+              <li>A random visitor ID and a random session ID, and a short description of your browser.</li>
+              <li>Account milestones: signing up, finishing forwarding setup, your first detected application, and starting a paid plan.</li>
+            </ul>
+            <p>If you are signed in, this activity is linked to your account.</p>
+
+            <h2 id="google-ads">Google Ads</h2>
+            <p>We advertise on Google and use the Google Ads tag to measure visits that come from our ads. The tag runs on our public pages, such as the home page and blog. It does not run on the Contact page, the sign-in and sign-up pages, or anywhere in your account.</p>
+            <p>On those public pages, Google receives the page address and title, the site that referred you, ad click and cookie identifiers, and technical details such as your IP address and browser. Google may use this to measure our ads and to personalize the ads you see. You can control personalized ads in <a href="https://myadcenter.google.com/">Google's My Ad Center</a>, or block the tag in your browser.</p>
+            <p>For visitors that Google locates in the European Economic Area, the UK, or Switzerland, we set the tag to use no advertising cookies and no ad personalization. Google still receives a limited signal that a page was viewed.</p>
+
+            <h2 id="cookies">Cookies and browser storage</h2>
+            <ul>
+              <li><strong>Needed to run Applictus:</strong> a cookie that keeps you signed in for up to 30 days, a cookie that protects forms from forged requests, and short-lived cookies used during Google sign-in.</li>
+              <li><strong>Site analytics:</strong> the visitor ID stays in your browser's storage until you clear it. The session ID is removed when you close the tab.</li>
+              <li><strong>Preferences:</strong> small display settings and sync summaries kept in your browser's storage.</li>
+              <li><strong>Google Ads:</strong> cookies set on our public pages, whose names start with <code>_gcl</code>. Google may also set cookies on its own domains.</li>
+            </ul>
+            <p>You can delete or block cookies in your browser settings. Without the sign-in cookie you cannot stay logged in.</p>
 
             <h2 id="google-sign-in-and-limited-permissions">Google sign-in and limited permissions</h2>
             <p>Google OAuth is used for authentication. For standard accounts, Applictus uses basic sign-in information such as your email address and profile name. Standard forwarding-based tracking does not require Gmail inbox read permissions.</p>
             <p>A separate legacy, admin, or internal mode may use Gmail read-only access for testing or operational workflows. That mode is not the standard user workflow and is not required to use Applictus.</p>
             <p>Applictus's use and transfer of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.</p>
 
-            <h2 id="data-retention">Data retention</h2>
-            <p>We retain account and tracking data while your account is active. Previously extracted application records remain available in your account unless you delete them or request deletion.</p>
-            <p>Deleting an application removes its record and timeline. The original forwarded emails stay stored until you ask us to delete them.</p>
+            <h2 id="data-retention">Data retention and deletion</h2>
+            <p>We keep your account, application records, forwarded emails, and analytics while your account is open. We do not delete them automatically after a set period.</p>
+            <ul>
+              <li><strong>Deleting an application</strong> removes its record and timeline from your account. It does not delete the original forwarded emails, which stay stored until you ask us to delete them.</li>
+              <li><strong>Deleting your account</strong> is handled by hand, on request. There is no delete button in the app. Send the request through the <a href="/contact">Contact page</a>, and tell us if you also want your stored emails deleted.</li>
+              <li><strong>Other requests:</strong> you can also ask us to delete stored emails while keeping your account.</li>
+            </ul>
+            <p>Turning off forwarding or logging out does not delete anything already stored. Copies of deleted data may remain for a time in backups kept by our providers.</p>
 
             <h2 id="security">Security</h2>
             <ul>
@@ -211,13 +257,13 @@
             </ul>
 
             <h2 id="third-party-services">Third-party services</h2>
+            <p>These companies receive information because of how Applictus works:</p>
             <ul>
-              <li><strong>Google OAuth:</strong> account authentication.</li>
-              <li><strong>Email processing provider:</strong> receives forwarded messages sent to your Applictus address.</li>
-              <li><strong>Hosting and database providers:</strong> run the service and store account and tracking data.</li>
-              <li><strong>Payment provider:</strong> processes paid plan purchases when applicable.</li>
-              <li><strong>Google Ads:</strong> a tag on our pages measures visits that come from our ads. Google may set cookies and receives the page address and your IP address.</li>
-              <li><strong>YouTube:</strong> plays the setup video when you start it.</li>
+              <li><strong>Google:</strong> sign-in when you choose it, fonts in the app, and ad measurement as described under <a href="#google-ads">Google Ads</a>.</li>
+              <li><strong>Postmark:</strong> receives emails sent to your Applictus address and passes them to us.</li>
+              <li><strong>Vercel and Supabase:</strong> host the site and the database that stores account, email, and tracking data.</li>
+              <li><strong>Stripe:</strong> processes paid plan purchases. We do not receive your full card number.</li>
+              <li><strong>YouTube:</strong> plays the setup video when you start it, and may set its own cookies and collect data about your viewing.</li>
             </ul>
 
             <h2 id="your-controls">Your controls</h2>
@@ -226,7 +272,8 @@
               <li>Use Gmail filters to limit forwarding to job-related emails.</li>
               <li>Disable forwarding at any time in your email provider.</li>
               <li>Log out to clear your session on this device.</li>
-              <li>Contact us if you need help with account or data deletion.</li>
+              <li>Delete individual applications in the app.</li>
+              <li>Contact us to delete stored emails or your account.</li>
             </ul>
 
             <h2 id="contact">Contact</h2>

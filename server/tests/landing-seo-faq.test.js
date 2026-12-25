@@ -134,27 +134,36 @@ function assertPrivacyPolicy(privacy) {
   assert.match(privacy, /No full inbox access required/);
   assert.match(privacy, /User-controlled forwarding/);
   assert.match(privacy, /Data stays tied to your account/);
-  assertLegalPage(privacy, 'Privacy Policy', ['2026-12', 'December 2026'], [
+  assertLegalPage(privacy, 'Privacy Policy', ['2026-12-24', 'December 24, 2026'], [
     'Overview',
     'How Applictus receives job emails',
     'Information we collect',
     'How we use information',
     'What we do not do',
+    'Site analytics',
+    'Google Ads',
+    'Cookies and browser storage',
     'Google sign-in and limited permissions',
-    'Data retention',
+    'Data retention and deletion',
     'Security',
     'Third-party services',
     'Your controls',
     'Contact'
   ]);
   assert.match(privacy, /standard product workflow is forwarding-based/);
-  assert.match(privacy, /Forwarded job-related emails sent to your Applictus address/);
-  assert.match(privacy, /Derived application data such as company, role, status, timeline events, confidence, and explanation metadata/);
+  assert.match(privacy, /the full content of every email sent to your Applictus address/);
+  assert.match(privacy, /such as company, role, status, timeline events, confidence, and explanation metadata/);
   // The policy has to match what the site does: full emails are stored, visits are recorded, and pages load the Google Ads tag.
-  assert.match(privacy, /The full content of those forwarded emails, which we store/);
-  assert.match(privacy, /Site visit data: pages viewed, referring site, ad or campaign tags/);
-  assert.match(privacy, /The original forwarded emails stay stored until you ask us to delete them/);
-  assert.match(privacy, /<strong>Google Ads:<\/strong> a tag on our pages measures visits/);
+  assert.match(privacy, /We store these emails and use them to detect job updates/);
+  assert.match(privacy, /A random visitor ID and a random session ID/);
+  assert.match(privacy, /this activity is linked to your account/);
+  assert.match(privacy, /do not send it to Google Ads or other advertising providers/);
+  assert.match(privacy, /It does not delete the original forwarded emails, which stay stored until you ask us to delete them/);
+  assert.match(privacy, /<strong>Deleting your account<\/strong> is handled by hand, on request/);
+  assert.match(privacy, /tell us if you also want your stored emails deleted/);
+  assert.match(privacy, /use the Google Ads tag to measure visits that come from our ads/);
+  assert.match(privacy, /It does not run on the Contact page, the sign-in and sign-up pages, or anywhere in your account/);
+  assert.match(privacy, /We do not use forwarded email content or job application data for advertising/);
   assert.doesNotMatch(privacy, /Limited message content|do not use user data for advertising/);
   assert.match(privacy, /We do not require full Gmail inbox access for standard tracking/);
   assert.match(privacy, /We do not access non-forwarded emails in the standard forwarding workflow/);
