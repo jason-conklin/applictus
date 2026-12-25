@@ -52,6 +52,7 @@ const HIGH_SIGNAL_EVENT_TYPES = new Set([
   'interview_scheduled',
   'meeting_requested'
 ]);
+const INTERVIEW_EVENT_TYPES = new Set(['interview', 'interview_requested', 'interview_scheduled']);
 const UNKNOWN_ROLE = 'Unknown role';
 const MIN_COMPANY_CONFIDENCE = 0.85;
 const MIN_CLASSIFICATION_CONFIDENCE = 0.85;
@@ -1514,6 +1515,34 @@ async function findLooseMatchingApplication(db, userId, identity, externalReqId)
   return match || null;
 }
 
+// Many confirmations are saved under the sender domain's name, which can be a shortened form of the
+// company ("Northfield" for "Northfield Supply"). Match those when the sender domain and role agree.
+async function findDomainNamedApplication(db, userId, identity) {
+  const domainSlug = normalizeSlug(String(identity.senderDomain || '').split('.').slice(-2, -1)[0]);
+  const roleKey = normalizeRoleKey(identity.jobTitle);
+  if (!domainSlug || !roleKey || identity.isAtsDomain || !normalizeSlug(identity.companyName).startsWith(domainSlug)) {
+    return null;
+  }
+  const rows = normalizeRowList(
+    await awaitMaybe(
+      db
+        .prepare(
+          `SELECT * FROM job_applications
+           WHERE user_id = ?
+             AND source = ?
+             AND archived = false`
+        )
+        .all(userId, identity.senderDomain)
+    )
+  );
+  const matches = rows.filter(
+    (app) =>
+      normalizeSlug(app.company_name || app.company) === domainSlug &&
+      normalizeRoleKey(app.job_title || app.role) === roleKey
+  );
+  return matches.length === 1 ? matches[0] : null;
+}
+
 async function findCompanyMatches(db, userId, identity, senderDomain, recencyDays = null) {
   if (!identity.companyName) {
     return [];
@@ -2259,6 +2288,9 @@ async function matchAndAssignEvent({ db, userId, event, identity: providedIdenti
       getClassificationConfidence(event) >= MIN_CLASSIFICATION_CONFIDENCE
     ) {
       existing = await findLooseMatchingApplication(db, userId, identity, externalReqId);
+    }
+    if (!existing && !externalReqId && INTERVIEW_EVENT_TYPES.has(event.detected_type)) {
+      existing = await findDomainNamedApplication(db, userId, identity);
     }
   }
 

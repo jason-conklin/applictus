@@ -4023,6 +4023,26 @@ async function syncInboundForwardedMessages({ db, userId, limit = 100 }) {
           eventId: eventPayload.id
         });
       }
+      if (action === 'matched_existing') {
+        if (mapDetectedTypeToDerivedStatus(detectedType) === 'interview_requested') {
+          // The field update above keeps whichever status was parsed with more confidence, so a clear
+          // confirmation would block a later interview. Inference moves the status forward instead.
+          await awaitMaybe(runStatusInferenceForApplication(db, userId, matchResult.applicationId));
+        } else {
+          // A rejection or offer settles the application, so an earlier interview suggestion is out of date.
+          await awaitMaybe(
+            db
+              .prepare(
+                `UPDATE job_applications
+                 SET suggested_status = NULL, suggested_confidence = NULL, suggested_explanation = NULL
+                 WHERE id = ?
+                   AND suggested_status IS NOT NULL
+                   AND current_status IN ('REJECTED', 'OFFER_RECEIVED')`
+              )
+              .run(matchResult.applicationId)
+          );
+        }
+      }
 
       let matchedBy = action === 'created_application' ? 'created_new' : 'normalized_exact';
       if (action === 'unassigned') {
