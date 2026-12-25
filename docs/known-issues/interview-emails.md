@@ -1,6 +1,9 @@
 # Interview emails don't always update the application
 
-Found in the December 2026 pre-release audit. Not fixed: it needs its own focused change to the email pipeline.
+Found in the December 2026 pre-release audit. **Both sequences below are fixed** and covered by
+`server/tests/inbound-interview-status.test.js`. See [Causes and fixes](#causes-and-fixes) and
+[Still open](#still-open). The two sections that follow describe the behaviour before the fix.
+
 Every company, person and address below is made up.
 
 ## 1. Status stays at Applied after an interview email
@@ -37,6 +40,22 @@ Expected: one application that moves to `INTERVIEW_REQUESTED`. Actual: the first
 
 Two things to look at: why the confirmation loses the second word of the name, and whether matching should accept a name
 that begins with the other one when the role and sender domain agree (`server/src/matching.js`).
+
+## Causes and fixes
+
+1. The inbound sync never ran status inference. It only used the per-field update, which keeps the value parsed with
+   more confidence: the confirmation scores 90 and the interview 88, so the interview was dropped. The sync now runs
+   inference when an interview email matches an existing application. Manual, rejected and offer statuses still win.
+2. The generic parser found no company in the confirmation and used the sender domain ("northfield"). Interview emails
+   now also match an application saved under the sender domain's name when the sender domain and role are the same and
+   the interview's company name starts with that name (`findDomainNamedApplication`).
+
+## Still open
+
+- The application keeps the shortened name ("Northfield"). Reading the full name in the parser alone is not safe: later
+  emails that are still read as "Northfield" then stop matching, and a rejection creates a second application.
+- If the interview email arrives first, the application is saved as "Northfield Supply", and a later confirmation or
+  rejection read as "Northfield" still creates a second application.
 
 ## Reproducing
 
