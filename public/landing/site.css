@@ -1,0 +1,117 @@
+/* What the landing page and the blog share: tokens, base type, buttons and the footer. The navigation bar is in nav.css. */
+
+@font-face { font-family: 'Geist Mono'; src: url('/landing/fonts/geist-mono.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+
+/* ---------- Tokens ---------- */
+:root {
+  --ink: #060c24;
+  --navy: #0d1a45;
+  --blue: #1850dc;
+  --blue-deep: #1240b4;
+  --ice: #e8eefb;
+  --mist: #f6f8fc;
+  --white: #fff;
+  --floor: #f3f5fa;
+
+  --text: #0a1430;
+  --text-2: #465272;
+  --text-3: #5c6885;
+  --on-dark: #f5f8ff;
+  --on-dark-2: #bcc8e6;
+  --on-dark-3: #97a5cb;
+  --line: #e0e5ef;
+  --line-dark: #1f2c58;
+
+  /* Status colours match the dashboard and the bands of the logo. */
+  --st-applied: #f4b400;
+  --st-interview: #2f6bff;
+  --st-offer: #22c55e;
+  --st-rejected: #ef4444;
+  --st-ghosted: #a855f7;
+
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --h2: clamp(2rem, 1.5rem + 1.55vw, 2.95rem);
+  --h3: clamp(1.1875rem, 1.12rem + 0.22vw, 1.375rem);
+
+  --gutter: clamp(20px, 4vw, 48px);
+  --card: 0 0 0 1px rgba(26, 42, 100, 0.07), 0 14px 30px -18px rgba(26, 42, 100, 0.2);
+  --sec: clamp(80px, 8.4vw, 124px);
+  --r-btn: 10px;
+  --r-win: 14px;
+
+  /* Shadows for a card on the floor, and for a window standing off it. */
+  --cast: 1px 2px 4px -1px rgba(26, 42, 100, 0.09), 4px 8px 16px -8px rgba(26, 42, 100, 0.16);
+  --cast-far: 0 0 0 1px rgba(26, 42, 100, 0.07), 10px 20px 44px -24px rgba(26, 42, 100, 0.28);
+  /* The blue floor a product view stands on. */
+  --stage: radial-gradient(70% 95% at 34% 22%, #2159ea, #1b50de 42%, #1440c0 74%, #0f34a4);
+  --cast-stage: 10px 20px 40px -24px rgba(16, 34, 100, 0.38);
+  /* A lattice of small dots, on the same 24px step as the one routes.js draws. */
+  --lattice: radial-gradient(circle, rgba(190, 210, 255, 0.2) 0.8px, transparent 1.2px) 50% 0 / 24px 24px;
+  --cast-dark: 4px 10px 22px -10px rgba(0, 2, 16, 0.55);
+
+  --lean: -24deg;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body.site { margin: 0; background: var(--white); color: var(--text); font: 400 1.0625rem/1.55 var(--sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+:where(h1, h2, h3, p, dl, dd, ol, ul, figure) { margin: 0; padding: 0; }
+:where(ol, ul) { list-style: none; }
+:where(img, svg) { display: block; }
+.site :is(h1, h2) { font-weight: 600; letter-spacing: -0.035em; line-height: 1.06; text-wrap: balance; }
+.site h2 { font-size: var(--h2); }
+.site h3 { font-size: var(--h3); font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+.site code { font-family: var(--mono); font-size: 0.88em; }
+.site p { text-wrap: pretty; }
+html { scroll-padding-top: 96px; }
+.site { --ring: var(--blue-deep); }
+:is(.closing, .blog-cta), .app-footer { --ring: #fff; }
+.site :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+.site ::selection { background: #bcd0ff; color: var(--ink); }
+.wrap { width: 100%; max-width: calc(1240px + 2 * var(--gutter)); margin-inline: auto; padding-inline: var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; z-index: 60; top: 10px; left: 10px; padding: 12px 18px; background: var(--white); color: var(--ink); border-radius: var(--r-btn); transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+
+/* ---------- Buttons ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 22px; border-radius: var(--r-btn); border: 1px solid transparent; font: 600 1rem/1.2 var(--sans); letter-spacing: -0.01em; text-decoration: none; text-align: center; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--out); }
+.btn:active { transform: translateY(1px); }
+.btn--sm { min-height: 40px; padding: 0 16px; font-size: 0.9375rem; border-radius: 8px; }
+.btn--primary { background: var(--blue); color: var(--white); }
+.btn--primary:hover { background: var(--blue-deep); }
+.btn--secondary { background: var(--white); border-color: #c9d2e4; color: var(--text); }
+.btn--secondary:hover { border-color: #93a3c6; background: var(--mist); }
+:is(.closing, .blog-cta) .btn--primary { background: var(--white); color: var(--navy); }
+:is(.closing, .blog-cta) .btn--primary:hover { background: #dbe5fd; }
+:is(.closing, .blog-cta) .btn--secondary { background: transparent; border-color: rgba(214, 226, 255, 0.4); color: var(--white); }
+:is(.closing, .blog-cta) .btn--secondary:hover { border-color: var(--white); background: rgba(214, 226, 255, 0.1); }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- Footer ---------- */
+
+.app-footer { padding: 26px 0; background: var(--ink); border-top: 1px solid var(--line-dark); color: var(--on-dark-2); font-size: 0.9375rem; }
+.app-footer-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
+.app-footer-copy { margin-right: auto; }
+.app-footer nav { display: flex; gap: 4px; margin-inline: -10px; }
+.app-footer a { padding: 10px; color: var(--on-dark); text-decoration: none; }
+.app-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* ---------- Responsive ---------- */
+/* The lines beside the page need margins to run in. */
+@media (min-width: 901px) { .site { --gutter: 56px; } }
+@media (min-width: 1181px) { .site { --gutter: 72px; } }
+@media (max-width: 680px) {
+  .btn { min-height: 52px; }
+  .btn--sm { min-height: 44px; }
+  .app-footer-copy { flex-basis: 100%; }
+  .app-footer nav { margin-inline: -10px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .site *, .site *::before, .site *::after { transition-duration: 0.01ms !important; animation: none !important; }
+}

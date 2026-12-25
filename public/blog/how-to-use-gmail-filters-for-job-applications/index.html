@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="no-js" lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Use Gmail filters to organize job application emails and control which updates are forwarded to Applictus." />
+    <title>Gmail Filters for Job Applications: Setup and Examples | Applictus</title>
+    <meta name="description" content="Copy-and-paste Gmail searches for job application emails, steps to label or forward them with a filter, and fixes for the most common problems." />
     <link rel="canonical" href="https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications" />
-    <title>How To Use Gmail Filters For Job Applications | Applictus</title>
-    <meta property="og:title" content="How To Use Gmail Filters For Job Applications | Applictus" />
-    <meta property="og:description" content="Use Gmail filters to organize job application emails and control which updates are forwarded to Applictus." />
-    <meta property="og:image" content="https://applictus.com/applictus-banner.png" />
+    <meta property="og:site_name" content="Applictus" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Gmail Filters for Job Applications: Setup and Examples | Applictus" />
+    <meta property="og:description" content="Copy-and-paste Gmail searches for job application emails, steps to label or forward them with a filter, and fixes for the most common problems." />
     <meta property="og:url" content="https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://applictus.com/landing/img/blog/how-to-use-gmail-filters-for-job-applications-social.jpg" />
+    <meta property="og:image:alt" content="An email filter that labels and forwards messages from hiring systems and leaves out job alerts" />
+    <meta property="article:published_time" content="2026-06-01" />
+    <meta property="article:modified_time" content="2026-12-24" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="How To Use Gmail Filters For Job Applications | Applictus" />
-    <meta name="twitter:description" content="Use Gmail filters to organize job application emails and control which updates are forwarded to Applictus." />
-    <meta name="twitter:image" content="https://applictus.com/applictus-banner.png" />
+    <meta name="twitter:title" content="Gmail Filters for Job Applications: Setup and Examples | Applictus" />
+    <meta name="twitter:description" content="Copy-and-paste Gmail searches for job application emails, steps to label or forward them with a filter, and fixes for the most common problems." />
+    <meta name="twitter:image" content="https://applictus.com/landing/img/blog/how-to-use-gmail-filters-for-job-applications-social.jpg" />
     <link rel="icon" href="/Applictus_logo.png" type="image/png" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18215087830"></script>
@@ -25,133 +29,252 @@
 
       gtag('config', 'AW-18215087830');
     </script>
-    <link rel="stylesheet" href="/styles.css?v=86" />
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="preload" as="font" type="font/woff2" href="/landing/fonts/geist.woff2" crossorigin />
+    <link rel="stylesheet" href="/landing/site.css?v=1" />
+    <link rel="stylesheet" href="/landing/nav.css?v=2" />
+    <link rel="stylesheet" href="/landing/blog.css?v=2" />
+    <script type="module" src="/landing/nav.js?v=1"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://applictus.com/#organization",
+      "name": "Applictus",
+      "url": "https://applictus.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://applictus.com/Applictus_logo.png",
+        "width": 239,
+        "height": 239
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications#article",
+      "headline": "Gmail Filters for Job Applications: Setup and Examples",
+      "description": "Copy-and-paste Gmail searches for job application emails, steps to label or forward them with a filter, and fixes for the most common problems.",
+      "url": "https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications",
+      "image": "https://applictus.com/landing/img/blog/how-to-use-gmail-filters-for-job-applications-social.jpg",
+      "datePublished": "2026-06-01",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Organization",
+        "name": "Applictus",
+        "url": "https://applictus.com/"
+      },
+      "publisher": {
+        "@id": "https://applictus.com/#organization"
+      },
+      "mainEntityOfPage": "https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications",
+      "articleSection": "Email workflows",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applictus.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://applictus.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Gmail Filters for Job Applications: Setup and Examples",
+          "item": "https://applictus.com/blog/how-to-use-gmail-filters-for-job-applications"
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
-  <body class="home home-page blog-page animated-bg-mode animated-bg-auth">
-    <div class="home-shell blog-shell">
+  <body class="site">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <header class="home-nav blog-nav" aria-label="Main">
-        <a class="home-brand" href="/" aria-label="Applictus home">
-          <span class="home-brand-mark" aria-hidden="true">
-            <img src="/Applictus_logo.png" alt="" />
-          </span>
-          <span class="home-brand-copy">
-            <strong>Applictus</strong>
-            <small>Application Status Tracker</small>
-          </span>
-        </a>
+    <header class="home-nav site-nav is-light" data-nav>
+      <a class="home-brand" href="/" aria-label="Applictus home">
+        <img src="/Applictus_logo.png" alt="" width="239" height="239" />
+        <span>Applictus</span>
+      </a>
+      <a class="btn btn--primary btn--sm home-nav-cta" href="/app">Sign up</a>
+      <button class="home-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i>
+      </button>
+      <nav class="home-nav-panel" id="nav-panel" aria-label="Main">
+        <div class="home-nav-sections">
+          <a class="home-link" href="/#how">How it works</a>
+          <a class="home-link" href="/#how-it-works">Setup</a>
+          <a class="home-link" href="/#faq">FAQ</a>
+        </div>
         <div class="home-nav-actions">
-          <a class="home-link" href="/about">About</a>
-          <a class="home-link" href="/blog">Blog</a>
+          <a class="home-link" href="/blog" aria-current="true">Blog</a>
           <a class="btn btn--secondary btn--sm" href="/app">Login</a>
           <a class="btn btn--primary btn--sm" href="/app">Sign up</a>
         </div>
-      </header>
-      <main class="blog-main">
+      </nav>
+    </header>
 
-        <article class="blog-article page-wrap">
-          <header class="blog-article-header">
-            <div class="blog-article-hero-inner">
-              <div class="blog-article-hero-copy">
-
-                <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-                  <ol>
-                    <li><a href="/">Home</a></li>
-                    <li><span class="blog-breadcrumb-separator" aria-hidden="true">→</span></li>
-                    <li><a href="/blog">Blog</a></li>
-                    <li><span class="blog-breadcrumb-separator" aria-hidden="true">→</span></li>
-                    <li><span class="blog-breadcrumb-current" aria-current="page">How To Use Gmail Filters For Job Applications</span></li>
-                  </ol>
-                </nav>
-                <div class="blog-article-meta">
-                  <span>Gmail setup</span>
-                  <span>3 min read</span>
-                </div>
-                <div class="blog-article-title">
-                  <h1>How To Use Gmail Filters For Job Applications</h1>
-                  <p>Gmail filters can make your job search cleaner by automatically organizing application confirmations, interview requests, recruiter messages, and hiring updates.</p>
-                </div>
-              </div>
-              <figure class="blog-article-hero-image">
-                <img src="/applictus-blog-image7.png" alt="Gmail filters workflow for forwarding job application emails into Applictus" loading="eager" width="960" height="540" />
-              </figure>
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <div class="wrap">
+            <div class="post-header-copy">
+              <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/blog">Blog</a></li>
+                </ol>
+              </nav>
+              <h1>Gmail Filters for Job Applications: Setup and Examples</h1>
+              <p class="post-meta"><span>Email workflows</span><span>3 min read</span><span>By Applictus</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span></p>
             </div>
-          </header>
-
-          <div class="blog-article-layout">
-            <div class="blog-article-body">
-
-            <section>
-              <h2>Why filters help job seekers</h2>
-              <p>A busy inbox can hide important hiring emails. Filters let you label, star, or forward messages based on sender, subject, or keywords.</p>
-              <p>For Applictus, filters can also help you decide which job-related emails are forwarded to your personal Applictus inbox address.</p>
-              
-            </section>
-
-            <section>
-              <h2>Useful filter ideas</h2>
-              <p>Start broad, then narrow the rules as you learn which messages matter. You can filter by common job platform senders, company recruiting domains, or phrases that appear in application updates.</p>
-              <ul><li>Senders from job boards and applicant tracking systems</li><li>Subjects containing application, interview, assessment, offer, or rejection</li><li>Recruiter or talent team messages</li><li>Company portal notifications</li></ul>
-            </section>
-
-            <section>
-              <h2>Use filters with Applictus</h2>
-              <p>After Gmail forwarding is enabled, Applictus can process the job-related messages you choose to forward. This keeps the workflow automatic while leaving you in control.</p>
-              <p>You can adjust or disable filters at any time if you want to forward more or fewer updates.</p>
-              
-            </section>
-            </div>
-
-          <aside class="blog-related" aria-labelledby="related-title">
-            <p class="blog-eyebrow">Related articles</p>
-            <h2 id="related-title">Keep reading</h2>
-            <div class="blog-related-list">
-              
-              <a class="blog-related-card" href="/blog/best-free-job-application-trackers-2026">
-                <span>Comparison</span>
-                <strong>Best Free Job Application Trackers in 2026</strong>
-                <small>7 min read</small>
-              </a>
-              <a class="blog-related-card" href="/blog/track-job-applications-from-email">
-                <span>Email tracking</span>
-                <strong>Track Job Applications From Email Automatically</strong>
-                <small>3 min read</small>
-              </a>
-              <a class="blog-related-card" href="/blog/how-to-track-job-applications">
-                <span>How to</span>
-                <strong>How To Track Job Applications Effectively</strong>
-                <small>4 min read</small>
-              </a>
-            </div>
-          </aside>
+            <figure class="post-cover"><img src="/landing/img/blog/how-to-use-gmail-filters-for-job-applications-800.webp" srcset="/landing/img/blog/how-to-use-gmail-filters-for-job-applications-480.webp 480w, /landing/img/blog/how-to-use-gmail-filters-for-job-applications-800.webp 800w, /landing/img/blog/how-to-use-gmail-filters-for-job-applications-1280.webp 1280w, /landing/img/blog/how-to-use-gmail-filters-for-job-applications-1920.webp 1920w" sizes="(min-width: 1664px) 696px, (min-width: 901px) 44vw, calc(100vw - 40px)" width="1280" height="720" alt="An email filter that labels and forwards messages from hiring systems and leaves out job alerts" fetchpriority="high" /></figure>
           </div>
-        </article>
+        </header>
 
-
-          <section class="blog-cta" aria-labelledby="blog-cta-title">
-            <div>
-              <p class="blog-eyebrow">Start tracking automatically</p>
-              <h2 id="blog-cta-title">Turn job emails into an application timeline.</h2>
-              <p>Applictus helps you track confirmations, interviews, offers, rejections, and follow-ups from forwarded job updates without full Gmail inbox access.</p>
-            </div>
-            <div class="blog-cta-actions">
-              <a class="btn btn-bevel btn-primary" href="/app">Start tracking applications</a>
-              <a class="btn btn-bevel btn-secondary" href="/">Back to homepage</a>
-            </div>
-          </section>
-      </main>
-
-      <footer class="app-footer blog-footer" role="contentinfo">
-        <div class="app-footer-inner">
-          <div class="app-footer-copy">&copy; 2026 Applictus</div>
-          <nav class="app-footer-links" aria-label="Company links">
-            <a class="app-footer-link" href="/contact">CONTACT</a><span class="app-footer-sep" aria-hidden="true">&middot;</span>
-            <a class="app-footer-link" href="/privacy">PRIVACY</a><span class="app-footer-sep" aria-hidden="true">&middot;</span>
-            <a class="app-footer-link" href="/terms">TERMS</a>
+        <div class="wrap post-layout">
+          <details class="toc-inline">
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#copy-these">Search text you can copy</a></li>
+              <li><a href="#create-a-filter">How to create the filter</a></li>
+              <li><a href="#which-action">Which action to choose</a></li>
+              <li><a href="#forward">How to forward job emails with a filter</a></li>
+              <li><a href="#problems">When a filter doesn’t work</a></li>
+              <li><a href="#next">After the filter is running</a></li>
+            </ol>
+          </details>
+          <nav class="toc" aria-labelledby="toc-title" data-toc>
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#copy-these">Search text you can copy</a></li>
+              <li><a href="#create-a-filter">How to create the filter</a></li>
+              <li><a href="#which-action">Which action to choose</a></li>
+              <li><a href="#forward">How to forward job emails with a filter</a></li>
+              <li><a href="#problems">When a filter doesn’t work</a></li>
+              <li><a href="#next">After the filter is running</a></li>
+            </ol>
           </nav>
+          <div class="prose">
+<p>A Gmail filter can label every job email as it arrives, star the ones that need a reply, or forward them to a tracker. This guide has search text you can paste in, the steps to create the filter, and fixes for common problems.</p>
+
+<h2 id="copy-these">Search text you can copy</h2>
+<p>Paste one of these into Gmail’s search box first and look at what comes up. If the results look right, turn the search into a filter.</p>
+<h3>Application updates, by subject</h3>
+<pre><code>subject:("your application" OR "application received" OR "thank you for applying" OR interview OR assessment OR "next steps" OR "hiring team")</code></pre>
+<h3>Messages from hiring systems, by sender</h3>
+<pre><code>from:(greenhouse.io OR lever.co OR myworkdayjobs.com OR icims.com OR smartrecruiters.com OR ashbyhq.com)</code></pre>
+<h3>Job board alerts, to leave out</h3>
+<p>Add this to the end of either search. The minus sign removes matches.</p>
+<pre><code>-subject:("job alert" OR "recommended jobs" OR "jobs you may like" OR "new jobs in")</code></pre>
+<p>Three rules explain all of it: <code>OR</code> must be in capitals, quotation marks match an exact phrase, and parentheses keep a group together.</p>
+
+<h2 id="create-a-filter">How to create the filter</h2>
+<p>You’ll need Gmail in a browser on a computer.</p>
+<ol>
+  <li>Click <strong>Show search options</strong> at the right of the search box.</li>
+  <li>Paste your search text into <strong>Has the words</strong>.</li>
+  <li>Click <strong>Search</strong> to check the results, then open the search options again and click <strong>Create filter</strong>.</li>
+  <li>Choose what should happen, such as <strong>Apply the label</strong>.</li>
+  <li>Click <strong>Create filter</strong>.</li>
+</ol>
+<p>You can also start from a message: tick it, open the <strong>More</strong> menu and choose <strong>Filter messages like these</strong>.</p>
+
+<h2 id="which-action">Which action to choose</h2>
+<div class="table-scroll"><table>
+  <caption><span>Useful filter actions for a job search</span></caption>
+  <thead><tr><th scope="col">Action</th><th scope="col">Use it for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Apply the label</th><td>All job mail, so one click shows everything</td></tr>
+    <tr><th scope="row">Star it</th><td>Interview and assessment wording only</td></tr>
+    <tr><th scope="row">Never send it to Spam</th><td>Hiring system senders, whose mail is often automated</td></tr>
+    <tr><th scope="row">Skip the Inbox</th><td>Job alerts. Avoid it for application updates</td></tr>
+    <tr><th scope="row">Forward it</th><td>Sending job mail to a tracker</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="forward">How to forward job emails with a filter</h2>
+<p>Gmail only forwards to an address you’ve confirmed, so add the address first. These steps follow <a href="https://support.google.com/mail/answer/10957">Gmail’s own forwarding instructions</a>.</p>
+<ol>
+  <li>Open <strong>Settings</strong>, then <strong>See all settings</strong>, then <strong>Forwarding and POP/IMAP</strong>.</li>
+  <li>Click <strong>Add a forwarding address</strong> and enter it.</li>
+  <li>Gmail sends a confirmation to that address. Confirm it, then refresh the settings page.</li>
+  <li>Leave general forwarding <strong>disabled</strong>. When it’s on, all of your new mail is forwarded.</li>
+  <li>Create a filter as above, tick <strong>Forward it</strong> and pick the address.</li>
+</ol>
+<p>If you’re setting this up for Applictus, use the forwarding address in your account. The confirmation shows up inside Applictus, along with ready-made search text. One preset covers all job updates and another covers only changes such as interviews, offers and rejections. The <a href="/#how-it-works">setup walkthrough</a> on our homepage shows each step on screen.</p>
+<aside class="callout" aria-label="Try Applictus">
+  <div><p class="callout-title">Put the filter to work</p><p>Forward the same emails to Applictus and see where each application stands.</p></div>
+  <a class="btn btn--primary" href="/app">Start for free</a>
+</aside>
+
+<h2 id="problems">When a filter doesn’t work</h2>
+<h3>Older emails weren’t forwarded</h3>
+<p>Forwarding filters apply only to new messages. Add older applications to your tracker by hand.</p>
+<h3>There’s no forwarding option</h3>
+<p>On a work or school account, an administrator can turn automatic forwarding off. Use a personal Gmail account for your job search if you can. It also keeps your access if you leave.</p>
+<h3>Too much gets through</h3>
+<p>Single words are the usual cause. “Interview” and “assessment” turn up in newsletters too, so remove those first and keep the longer phrases. If you used the Applictus preset for all job updates, it’s broad on purpose. Switch to the status changes preset, or add phrases to leave out.</p>
+<h3>Replies are missing</h3>
+<p>Gmail checks each message in a conversation separately. A recruiter’s reply is filtered only if that reply matches the search. Adding the recruiter’s address or company domain to a sender filter fixes it.</p>
+
+<h2 id="next">After the filter is running</h2>
+<p>Check the label during your <a href="/blog/how-to-track-job-applications#weekly-review">weekly review</a> for anything that doesn’t belong, and look through Spam for anything that does. A label tells you what arrived. To see where each application stands, pair it with a tracker: <a href="/blog/track-job-applications-from-email">how to track job applications from email</a> compares the options.</p>
+          </div>
         </div>
-      </footer>
-    </div>
+      </article>
+
+      <section class="wrap blog-list related" aria-labelledby="related-title">
+        <div class="related-head">
+          <h2 id="related-title">Related guides</h2>
+          <a href="/blog">All guides</a>
+        </div>
+        <div class="post-grid">
+          <article class="post-card">
+            <img src="/landing/img/blog/track-job-applications-from-email-800.webp" srcset="/landing/img/blog/track-job-applications-from-email-480.webp 480w, /landing/img/blog/track-job-applications-from-email-800.webp 800w, /landing/img/blog/track-job-applications-from-email-1280.webp 1280w, /landing/img/blog/track-job-applications-from-email-1920.webp 1920w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="Three emails from one company joined into a single application marked Interview requested" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Email workflows</span><span>3 min read</span></p>
+            <h3><a href="/blog/track-job-applications-from-email">How to Track Job Applications From Email</a></h3>
+            <p>Labels, mailbox connections and forwarding compared, with what each one can see.</p>
+          </article>
+          <article class="post-card">
+            <img src="/landing/img/blog/how-to-track-job-applications-800.webp" srcset="/landing/img/blog/how-to-track-job-applications-480.webp 480w, /landing/img/blog/how-to-track-job-applications-800.webp 800w, /landing/img/blog/how-to-track-job-applications-1280.webp 1280w, /landing/img/blog/how-to-track-job-applications-1920.webp 1920w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="Weekly planner with time to apply on Monday, follow up on Wednesday and review on Friday, and a check every day" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Application tracking</span><span>2 min read</span></p>
+            <h3><a href="/blog/how-to-track-job-applications">How to Track Job Applications: A Simple Weekly System</a></h3>
+            <p>Eight fields, one daily check and a weekly review you can copy.</p>
+          </article>
+          <article class="post-card">
+            <img src="/landing/img/blog/best-free-job-application-trackers-2026-800.webp" srcset="/landing/img/blog/best-free-job-application-trackers-2026-480.webp 480w, /landing/img/blog/best-free-job-application-trackers-2026-800.webp 800w, /landing/img/blog/best-free-job-application-trackers-2026-1280.webp 1280w, /landing/img/blog/best-free-job-application-trackers-2026-1664.webp 1664w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="Laptop comparing job trackers with the Google Sheets, Notion, Trello and Applictus logos, beside a Free tag and a 2026 calendar" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Comparisons</span><span>5 min read</span></p>
+            <h3><a href="/blog/best-free-job-application-trackers-2026">Best Free Job Application Trackers in 2026</a></h3>
+            <p>What seven trackers include for free, how jobs get into each one, and how to pick.</p>
+          </article>
+        </div>
+      </section>
+      <script type="module" src="/landing/blog.js?v=2"></script>
+    </main>
+
+    <footer class="app-footer">
+      <div class="wrap app-footer-inner">
+        <div class="app-footer-copy">© 2026 Applictus</div>
+        <nav class="app-footer-links" aria-label="Footer">
+          <a class="app-footer-link" href="/blog">Blog</a>
+          <a class="app-footer-link" href="/contact">Contact</a>
+          <a class="app-footer-link" href="/privacy">Privacy</a>
+          <a class="app-footer-link" href="/terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
     <script src="/analytics.js?v=1" defer></script>
   </body>
 </html>

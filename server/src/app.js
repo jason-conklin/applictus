@@ -206,7 +206,7 @@ app.use((req, res, next) => {
   res.set('Referrer-Policy', 'same-origin');
   res.set(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
+    "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; connect-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://googleads.g.doubleclick.net; frame-src 'self' https://www.youtube-nocookie.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'"
   );
   return next();
 });
@@ -221,7 +221,10 @@ app.get('/robots.txt', (_req, res) => {
 app.get(['/free-job-application-tracker', '/free-job-application-tracker/'], (_req, res) => {
   return res.redirect(301, '/blog/best-free-job-application-trackers-2026');
 });
-app.get(['/blog', '/blog/'], (_req, res) => {
+// The About page is gone; the homepage covers it. vercel.json holds the same redirects for production.
+app.get(['/about', '/about.html', '/about/index.html'], (_req, res) => res.redirect(301, '/'));
+app.get(/^\/blog(?:\/[^/]+)?\/$/, (req, res) => res.redirect(301, req.path.slice(0, -1)));
+app.get('/blog', (_req, res) => {
   return res.sendFile(path.join(PUBLIC_DIR, 'blog', 'index.html'));
 });
 app.get('/blog/:slug', (req, res, next) => {
@@ -230,6 +233,10 @@ app.get('/blog/:slug', (req, res, next) => {
     return next();
   }
   return res.sendFile(path.join(PUBLIC_DIR, 'blog', slug, 'index.html'));
+});
+app.get(/^\/(privacy|terms|contact)\/$/, (req, res) => res.redirect(301, req.path.slice(0, -1)));
+app.get(['/privacy', '/terms', '/contact'], (req, res) => {
+  return res.sendFile(path.join(PUBLIC_DIR, req.path, 'index.html'));
 });
 app.get(['/testing', '/testing/'], (_req, res) => {
   return res.sendFile(path.join(PUBLIC_DIR, 'testing.html'));
@@ -8098,9 +8105,12 @@ if (!isProd()) {
     return res.sendFile(path.join(__dirname, '..', '..', 'public', 'animation.html'));
   });
 
-  app.get(['/app', '/app/*', '/privacy', '/terms', '/contact', '/about'], (req, res) => {
+  app.get(['/app', '/app/*'], (req, res) => {
     return res.sendFile(path.join(__dirname, '..', '..', 'public', 'app', 'index.html'));
   });
+
+  // Every other page address. In production Vercel serves the same file with a 404.
+  app.get(/^\/(?!api\/)/, (_req, res) => res.status(404).sendFile(path.join(PUBLIC_DIR, '404.html')));
 }
 
 let server = null;

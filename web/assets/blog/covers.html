@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- Source of six blog covers. Each .cover is captured at 1600x900 and exported to web/landing/img/blog/. Names and companies are samples. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blog covers</title>
+    <link rel="stylesheet" href="/landing/site.css" />
+    <link rel="stylesheet" href="/landing/nav.css" />
+    <style>
+      body { background: #888; }
+      .cover { position: relative; width: 1600px; height: 900px; margin-bottom: 40px; overflow: hidden; font-size: 30px; line-height: 1.3; background: radial-gradient(circle, rgba(58, 92, 186, 0.22) 1.6px, transparent 2.2px) 0 0 / 40px 40px, linear-gradient(160deg, #eef3fd, #d9e4fb); }
+      .win { position: absolute; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: 0 0 0 1px rgba(26, 42, 100, 0.08), 0 40px 80px -40px rgba(16, 34, 100, 0.55); }
+      b { font-weight: 600; letter-spacing: -0.015em; }
+      .soft { color: var(--text-2); }
+      .pill { display: inline-flex; align-items: center; gap: 12px; padding: 7px 20px 7px 16px; border-radius: 99px; border: 2px solid; font-weight: 500; font-size: 0.86em; white-space: nowrap; }
+      .pill::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--d); }
+      .a { --d: #f4b400; background: #fef3c7; border-color: #fcd34d; color: #92400e; } .i { --d: #2f6bff; background: #dbeafe; border-color: #60a5fa; color: #1d4ed8; } .o { --d: #22c55e; background: #d1fae5; border-color: #34d399; color: #065f46; } .r { --d: #ef4444; background: #fee2e2; border-color: #fca5a5; color: #991b1b; }
+
+      /* Dashboard */
+      .dash { left: 130px; right: 130px; top: 96px; bottom: -60px; }
+      .dash header { padding: 38px 52px 26px; font-size: 40px; }
+      .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; padding: 0 52px 34px; }
+      .kpis div { position: relative; padding: 20px 28px 18px 34px; border-radius: 16px; background: var(--mist); color: var(--text-2); }
+      .kpis div::before { content: ''; position: absolute; left: 0; top: 22px; bottom: 22px; width: 7px; border-radius: 0 6px 6px 0; background: var(--d); }
+      .kpis b { display: block; font-size: 50px; line-height: 1.1; color: var(--text); }
+      .rows div { display: grid; grid-template-columns: 1fr 1fr 390px; align-items: center; height: 104px; padding: 0 52px; border-top: 2px solid #e6ecf7; font-size: 33px; }
+
+      /* Email to record */
+      .mail { left: 90px; width: 560px; padding: 32px 38px; border-radius: 22px; }
+      .mail b { display: block; font-size: 34px; }
+      .lines { position: absolute; inset: 0; fill: none; stroke: #5b7fe0; stroke-width: 5; }
+      .record { left: 880px; width: 630px; top: 150px; height: 600px; padding: 48px 52px; }
+      .record h2 { font-size: 46px; margin-bottom: 6px; }
+      .record .pill { margin: 26px 0 30px; font-size: 29px; }
+      .record ol { border-left: 4px solid #cfdaf2; margin-left: 8px; }
+      .record li { position: relative; padding: 12px 0 14px 38px; }
+      .record li::before { content: ''; position: absolute; left: -13px; top: 24px; width: 16px; height: 16px; border-radius: 50%; border: 4px solid #fff; background: var(--blue); }
+
+      /* Filter */
+      .filter { inset: 84px 170px 84px; padding: 44px 60px; }
+      .filter h2 { font-size: 46px; margin-bottom: 24px; }
+      .filter div { display: grid; grid-template-columns: 250px 1fr; padding: 30px 0; border-top: 2px solid #e6ecf7; font-size: 34px; }
+      .filter code { font-family: var(--mono); font-size: 29px; line-height: 1.5; }
+      .filter p { display: flex; align-items: center; gap: 22px; padding: 28px 0 0; font-size: 36px; }
+      .filter i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--blue); } .filter i::after { content: ''; width: 20px; height: 10px; margin-top: -8px; border: solid #fff; border-width: 0 0 5px 5px; transform: rotate(-45deg); }
+
+      /* Four types */
+      .types { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; padding: 62px 90px; height: 100%; }
+      .types section { position: relative; overflow: hidden; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px rgba(26, 42, 100, 0.08), 0 26px 50px -34px rgba(16, 34, 100, 0.5); padding: 32px 36px; }
+      .types h2 { font-size: 36px; letter-spacing: -0.02em; margin-bottom: 26px; }
+      .grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; border: 2px solid #d5dff2; font-size: 26px; }
+      .grid span { padding: 13px 16px; border: 1px solid #d5dff2; } .grid span:nth-child(-n + 3) { background: #eef3fd; font-weight: 600; }
+      .board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; } .board div { height: 250px; padding: 14px; border-radius: 14px; background: #eef3fd; font-size: 25px; font-weight: 600; } .board i { display: block; height: 58px; margin-top: 14px; border-radius: 9px; background: #fff; box-shadow: inset 6px 0 0 var(--d), 0 2px 5px rgba(26, 42, 100, 0.14); }
+      .page { border: 2px solid #d5dff2; border-radius: 14px; padding: 22px 26px; font-size: 28px; } .page i { display: block; height: 14px; margin-top: 17px; border-radius: 8px; background: #dfe7f7; }
+      .turn { display: grid; gap: 20px; justify-items: start; font-size: 28px; } .turn div { width: 100%; padding: 22px 26px; border-radius: 14px; background: #eef3fd; } .turn .pill { font-size: 28px; }
+
+
+
+      /* Week */
+      .cover--week { background: radial-gradient(circle, rgba(200, 218, 255, 0.2) 1.6px, transparent 2.2px) 0 0 / 40px 40px, radial-gradient(75% 100% at 30% 12%, #2f6bf5, #1d55e2 40%, #1440c0 74%, #0d2f96); }
+      .week { position: absolute; left: 142px; top: 96px; width: 1300px; height: 690px; transform-style: preserve-3d; transform: perspective(2600px) rotateX(23deg) rotateY(-18deg) rotateZ(6.5deg) scale(1.09); }
+      .week .sheet { position: absolute; inset: 0; border-radius: 34px; background: #fff; box-shadow: 0 2px 0 #dfe7f8, 0 5px 0 #cfdaf2, 0 9px 0 #bccbec, 0 13px 0 #a9bbe4, 0 17px 0 #97abdb, -30px 80px 90px -10px rgba(5, 18, 74, 0.55); }
+      .week .day { position: absolute; top: 0; bottom: 0; width: 260px; border-left: 3px solid #e3eaf8; }
+      .week .sheet + .day { border-color: transparent; }
+      .week .day b { display: block; padding: 34px 0 0 34px; font-size: 54px; letter-spacing: -0.03em; line-height: 1; }
+      .week .today { background: linear-gradient(#e9f0ff, #dde8ff); border-radius: 0 34px 34px 0; border-color: transparent; } .week .today b { color: var(--blue); }
+      .block { position: absolute; display: flex; align-items: flex-start; padding: 26px 34px; border-radius: 22px; font-size: 62px; font-weight: 600; letter-spacing: -0.035em; line-height: 1; transform-style: preserve-3d; }
+      .block--apply { left: 48px; top: 136px; width: 452px; height: 118px; color: #4a2c00; background: linear-gradient(100deg, #ffd34f, #f8bd16); box-shadow: 0 2px 0 #dd9f00, 0 6px 0 #d19500, 0 10px 0 #c58b00, -16px 40px 34px -6px rgba(16, 34, 100, 0.34); transform: translateZ(34px); }
+      .block--follow { left: 546px; top: 290px; width: 452px; height: 118px; color: #fff; background: linear-gradient(100deg, #4a86ff, #2563f3); box-shadow: 0 2px 0 #1a4fd4, 0 6px 0 #1747c2, 0 10px 0 #143fb0, -18px 52px 40px -6px rgba(16, 34, 100, 0.38); transform: translateZ(52px); }
+      .block--review { left: 1020px; top: 136px; width: 262px; height: 272px; flex-direction: column; justify-content: space-between; color: #fff; background: linear-gradient(135deg, #1a2f78, #0b1740); box-shadow: 0 2px 0 #0a1438, 0 7px 0 #081130, 0 13px 0 #060d28, -24px 66px 50px -6px rgba(8, 20, 74, 0.5); transform: translateZ(78px); }
+      .bars { display: flex; align-items: flex-end; gap: 14px; height: 96px; } .bars i { width: 34px; border-radius: 9px 9px 4px 4px; background: var(--d); }
+      .daily { position: absolute; left: 0; right: 0; bottom: 62px; height: 118px; transform: translateZ(18px); }
+      .daily::before { content: ''; position: absolute; left: 130px; right: 130px; top: 55px; height: 8px; border-radius: 8px; background: #b9cbf6; }
+      .daily i { position: absolute; top: 0; width: 118px; height: 118px; margin-left: 71px; border-radius: 50%; background: linear-gradient(135deg, #3c78ff, #1850dc); box-shadow: 0 0 0 10px #fff, 0 5px 0 10px #d3def6, -8px 24px 24px 2px rgba(16, 34, 100, 0.3); }
+      .daily i:last-child { box-shadow: 0 0 0 10px #f2f6ff, 0 5px 0 10px #c3d3f8, -8px 24px 24px 2px rgba(16, 34, 100, 0.3); }
+      .daily i::after { content: ''; position: absolute; left: 32px; top: 34px; width: 52px; height: 27px; border: solid #fff; border-width: 0 0 13px 13px; border-radius: 3px; transform: rotate(-45deg); }
+
+      /* Sheet */
+      .cover--sheet { background: radial-gradient(circle, rgba(140, 170, 255, 0.2) 1.6px, transparent 2.2px) 0 0 / 40px 40px, radial-gradient(70% 90% at 82% 40%, #1b3a9e, #10225f 48%, #0a1540); }
+      .paper { position: absolute; inset: -20px auto -20px -20px; width: 920px; clip-path: polygon(0 0, 100% 0, 77% 100%, 0 100%); background: #fff; }
+      .paper-cast { position: absolute; inset: 0; filter: drop-shadow(26px 10px 34px rgba(2, 8, 38, 0.6)); }
+      .grid2 { position: absolute; left: 20px; top: 20px; width: 1000px; }
+      .grid2 div { display: grid; grid-template-columns: 74px 334px 310px 236px; height: 186px; }
+      .grid2 div:first-child { height: 64px; } .grid2 span { display: flex; align-items: center; padding: 0 24px; border: solid #d3dcec; border-width: 0 2px 2px 0; font-size: 40px; letter-spacing: -0.02em; color: #26345c; white-space: nowrap; }
+      .grid2 span:first-child, .grid2 div:first-child span { justify-content: center; padding: 0; background: #eef2f9; color: #6b7897; font-size: 32px; }
+      .grid2 .edit { position: relative; box-shadow: 0 0 0 6px var(--blue); border-radius: 2px; z-index: 1; } .grid2 .edit::before { content: ''; order: 2; width: 4px; height: 48px; margin-left: 4px; background: var(--blue); } .grid2 .edit::after { content: ''; position: absolute; right: -13px; bottom: -13px; width: 20px; height: 20px; border: 4px solid #fff; background: var(--blue); }
+      .grid2 .q { color: #a2590a; background: #fff6df; }
+      .rec { position: absolute; left: 950px; width: 560px; height: 148px; padding: 0 34px 0 44px; display: flex; flex-direction: column; justify-content: center; border-radius: 24px; background: #fff; box-shadow: 0 34px 50px -22px rgba(0, 4, 30, 0.75); overflow: hidden; }
+      .rec::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--d); }
+      .rec b { font-size: 42px; line-height: 1.15; } .rec .pill { align-self: flex-start; margin-top: 10px; font-size: 29px; font-style: normal; }
+      .flows { position: absolute; inset: 0; fill: none; stroke-width: 7; stroke-linecap: round; }
+      /* End week and sheet */
+    </style>
+  </head>
+  <body class="site">
+    <div class="cover" id="job-application-tracker">
+      <div class="win dash">
+        <header><b>Applications</b></header>
+        <div class="kpis"><div style="--d: #f4b400">Applied<b>6</b></div><div style="--d: #2f6bff">Interviews<b>2</b></div><div style="--d: #22c55e">Offers<b>1</b></div><div style="--d: #ef4444">Rejected<b>3</b></div></div>
+        <div class="rows">
+          <div><b>Halden Labs</b><span class="soft">Data Analyst</span><span><i class="pill i" style="font-style: normal">Interview requested</i></span></div>
+          <div><b>Northfield Supply</b><span class="soft">Operations Analyst</span><span><i class="pill a" style="font-style: normal">Applied</i></span></div>
+          <div><b>Corvid Health</b><span class="soft">IT Support Specialist</span><span><i class="pill o" style="font-style: normal">Offer received</i></span></div>
+          <div><b>Pinemark Studio</b><span class="soft">Account Manager</span><span><i class="pill r" style="font-style: normal">Rejected</i></span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover" id="track-job-applications-from-email">
+      <svg class="lines" viewBox="0 0 1600 900"><path d="M650 200h70q50 0 50 50v130q0 50 50 50h60M650 450h230M650 700h70q50 0 50-50V520q0-50 50-50h60" /></svg>
+      <div class="win mail" style="top: 128px"><b>Thanks for applying</b><span class="soft">Halden Labs</span></div>
+      <div class="win mail" style="top: 378px"><b>Your assessment link</b><span class="soft">Halden Labs</span></div>
+      <div class="win mail" style="top: 628px"><b>Interview availability</b><span class="soft">Halden Labs</span></div>
+      <div class="win record">
+        <h2>Halden Labs</h2><span class="soft">Data Analyst</span><br />
+        <span class="pill i">Interview requested</span>
+        <ol><li><b>Interview availability</b><br /><span class="soft">Mar 12</span></li><li><b>Your assessment link</b><br /><span class="soft">Mar 9</span></li><li><b>Thanks for applying</b><br /><span class="soft">Mar 3</span></li></ol>
+      </div>
+    </div>
+
+    <div class="cover" id="best-job-application-trackers">
+      <div class="types">
+        <section><h2>Spreadsheet</h2><div class="grid"><span>Company</span><span>Status</span><span>Next</span><span>Halden Labs</span><span>Interview</span><span>Mar 12</span><span>Northfield</span><span>Applied</span><span>&nbsp;</span><span>Corvid Health</span><span>Offer</span><span>Mar 15</span></div></section>
+        <section><h2>Board</h2><div class="board"><div>Applied<i style="--d: #f4b400"></i><i style="--d: #f4b400"></i></div><div>Interview<i style="--d: #2f6bff"></i><i style="--d: #2f6bff"></i></div><div>Offer<i style="--d: #22c55e"></i></div></div></section>
+        <section><h2>Browser extension</h2><div class="page"><b>Data Analyst</b><i style="width: 82%"></i><i style="width: 64%"></i><i style="width: 40%"></i></div><span style="position: absolute; right: 62px; bottom: 58px; padding: 16px 34px; border-radius: 13px; background: #1850dc; color: #fff; font-weight: 600">Save job</span></section>
+        <section><h2>Email-based</h2><div class="turn"><div><b>Interview availability</b><br /><span class="soft">Halden Labs</span></div><span class="pill i">Interview requested</span></div></section>
+      </div>
+    </div>
+
+    <div class="cover" id="how-to-use-gmail-filters-for-job-applications">
+      <div class="win filter">
+        <h2>Job email filter</h2>
+        <div><span class="soft">From</span><code>greenhouse.io OR lever.co OR icims.com OR myworkdayjobs.com OR ashbyhq.com</code></div>
+        <div><span class="soft">Leave out</span><code>"job alert" OR "recommended jobs"</code></div>
+        <div style="display: block; padding-bottom: 0"><p style="padding-top: 0"><i></i><span>Apply the label <b>Job applications</b></span></p><p><i></i><span>Forward to <b>your tracker</b></span></p><p><i></i>Never send to Spam</p></div>
+      </div>
+    </div>
+
+
+
+    <div class="cover cover--week" id="how-to-track-job-applications">
+      <div class="week">
+        <div class="sheet"></div>
+        <div class="day" style="left: 0"><b>Mon</b></div><div class="day" style="left: 260px"><b>Tue</b></div><div class="day" style="left: 520px"><b>Wed</b></div><div class="day" style="left: 780px"><b>Thu</b></div><div class="day today" style="left: 1040px"><b>Fri</b></div>
+        <div class="daily"><i style="left: 0"></i><i style="left: 260px"></i><i style="left: 520px"></i><i style="left: 780px"></i><i style="left: 1040px"></i></div>
+        <div class="block block--apply">Apply</div>
+        <div class="block block--follow">Follow up</div>
+        <div class="block block--review">Review<span class="bars"><i style="height: 92px; --d: #f4b400"></i><i style="height: 58px; --d: #4a86ff"></i><i style="height: 34px; --d: #22c55e"></i><i style="height: 46px; --d: #ef4444"></i></span></div>
+      </div>
+    </div>
+
+    <div class="cover cover--sheet" id="job-application-spreadsheet-alternative">
+      <svg class="flows" viewBox="0 0 1600 900"><path stroke="#f4b400" d="M700 157H950" /><path stroke="#4a86ff" d="M700 343H950" /><path stroke="#22c55e" d="M700 529H950" /><path stroke="#ef4444" d="M680 715H950" /></svg>
+      <div class="paper-cast"><div class="paper"><div class="grid2">
+        <div><span></span><span>A</span><span>B</span><span>C</span></div>
+        <div><span>1</span><span>Northfield</span><span>applied</span><span>3/4</span></div>
+        <div><span>2</span><span>halden labs</span><span class="edit">intervie</span><span>?</span></div>
+        <div><span>3</span><span>Corvid Health</span><span class="q">waiting??</span><span></span></div>
+        <div><span>4</span><span>PINEMARK</span><span class="q">no reply?</span><span></span></div>
+        <div><span></span><span></span><span></span><span></span></div>
+      </div></div></div>
+      <div class="rec" style="top: 83px; --d: #f4b400"><b>Northfield Supply</b><i class="pill a">Applied</i></div>
+      <div class="rec" style="top: 269px; --d: #2f6bff"><b>Halden Labs</b><i class="pill i">Interview requested</i></div>
+      <div class="rec" style="top: 455px; --d: #22c55e"><b>Corvid Health</b><i class="pill o">Offer received</i></div>
+      <div class="rec" style="top: 641px; --d: #ef4444"><b>Pinemark Studio</b><i class="pill r">Rejected</i></div>
+    </div>
+    <!-- end new -->
+  </body>
+</html>

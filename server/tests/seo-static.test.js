@@ -11,7 +11,6 @@ const { startServer, stopServer } = require('../src/index');
 
 const publicUrls = [
   'https://applictus.com/',
-  'https://applictus.com/about',
   'https://applictus.com/contact',
   'https://applictus.com/privacy',
   'https://applictus.com/terms',
@@ -30,8 +29,22 @@ const blogPaths = publicUrls
   .filter((url) => url.includes('/blog'))
   .map((url) => new URL(url).pathname);
 
+const REDIRECTS = [
+  ['/about', '/'],
+  ['/about/', '/'],
+  ['/about.html', '/'],
+  ['/about/index.html', '/'],
+  ['/free-job-application-tracker', '/blog/best-free-job-application-trackers-2026'],
+  ['/free-job-application-tracker/', '/blog/best-free-job-application-trackers-2026'],
+  ['/blog/', '/blog'],
+  ['/blog/interview-tracker/', '/blog/interview-tracker'],
+  ['/privacy/', '/privacy'],
+  ['/terms/', '/terms'],
+  ['/contact/', '/contact']
+];
+
 const googleTagPaths = publicUrls.map((url) => new URL(url).pathname);
-const socialImageUrl = 'https://applictus.com/applictus-banner.png';
+const bannerUrl = 'https://applictus.com/applictus-banner.png';
 const rootDir = path.join(__dirname, '..', '..');
 
 function assertGoogleAdsTag(html, path) {
@@ -54,32 +67,45 @@ function assertGoogleAdsTag(html, path) {
   );
 }
 
-function assertBlogTopNavigation(html) {
-  const nav = html.match(/<div class="home-nav-actions">([\s\S]*?)<\/div>/)?.[1] || '';
-  assert.match(nav, /<a class="home-link" href="\/about">About<\/a>/);
-  assert.match(nav, /<a class="home-link" href="\/blog">Blog<\/a>/);
-  assert.match(nav, /<a class="btn btn--secondary btn--sm" href="\/app">Login<\/a>/);
-  assert.match(nav, /<a class="btn btn--primary btn--sm" href="\/app">Sign up<\/a>/);
-  assert.doesNotMatch(nav, /href="\/privacy"|href="\/terms"/);
+// Left: How it works, Setup, FAQ. Right: Blog, Login, Sign up.
+function assertPublicNavigation(html, path) {
+  const nav = html.match(/<header class="home-nav site-nav[\s\S]*?<\/header>/)?.[0] || '';
+  const links = [...nav.matchAll(/<div class="home-nav-(sections|actions)">([\s\S]*?)<\/div>/g)].map(([, side, body]) => [
+    side,
+    ...[...body.matchAll(/href="([^"]+)"[^>]*>([^<]+)</g)].map(([, href, label]) => `${label} ${href}`)
+  ]);
+  const root = path === '/' ? '' : '/';
+  assert.deepEqual(
+    links,
+    [
+      ['sections', `How it works ${root}#how`, `Setup ${root}#how-it-works`, `FAQ ${root}#faq`],
+      ['actions', 'Blog /blog', 'Login /app', 'Sign up /app']
+    ],
+    `${path} should use the shared navigation`
+  );
+  assert.doesNotMatch(html, /href="\/about/, `${path} should not link to the removed About page`);
 }
 
 function assertSocialPreviewImage(html, path) {
+  // Articles are shared with their own cover, everything else with the Applictus banner.
+  const slug = path.match(/^\/blog\/(.+)/)?.[1];
+  const socialImageUrl = slug ? `https://applictus.com/landing/img/blog/${slug}-social.jpg` : bannerUrl;
   const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] || '';
   assert.match(
     head,
     new RegExp(`<meta\\s+property="og:image"\\s+content="${socialImageUrl}"\\s*\\/>`),
-    `${path} should use the Applictus banner as its Open Graph image`
+    `${path} should use the expected Open Graph image`
   );
   assert.match(
     head,
     new RegExp(`<meta\\s+name="twitter:image"\\s+content="${socialImageUrl}"\\s*\\/>`),
-    `${path} should use the Applictus banner as its Twitter image`
+    `${path} should use the expected Twitter image`
   );
   assert.equal((head.match(/property="og:image"/g) || []).length, 1);
   assert.equal((head.match(/name="twitter:image"/g) || []).length, 1);
 }
 
-test('vercel routes expose hidden testing pages before homepage fallback', () => {
+test('vercel routes expose hidden testing pages before the 404 page', () => {
   const config = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
   const routes = Array.isArray(config.routes) ? config.routes : [];
   const testingRouteIndex = routes.findIndex(
@@ -88,7 +114,7 @@ test('vercel routes expose hidden testing pages before homepage fallback', () =>
   const testingLightRouteIndex = routes.findIndex(
     (route) => route.src === '/testing-light' && route.dest === '/testing-light.html'
   );
-  const fallbackIndex = routes.findIndex((route) => route.src === '/(.*)' && route.dest === '/index.html');
+  const fallbackIndex = routes.findIndex((route) => route.src === '/(.*)' && route.dest === '/404.html' && route.status === 404);
 
   assert.notEqual(testingRouteIndex, -1, 'Vercel should rewrite /testing to /testing.html');
   assert.notEqual(
@@ -96,11 +122,11 @@ test('vercel routes expose hidden testing pages before homepage fallback', () =>
     -1,
     'Vercel should rewrite /testing-light to /testing-light.html'
   );
-  assert.notEqual(fallbackIndex, -1, 'Vercel should keep the homepage fallback route');
-  assert.ok(testingRouteIndex < fallbackIndex, '/testing route must come before the homepage fallback');
+  assert.notEqual(fallbackIndex, -1, 'Vercel should answer unknown addresses with the 404 page');
+  assert.ok(testingRouteIndex < fallbackIndex, '/testing route must come before the 404 page');
   assert.ok(
     testingLightRouteIndex < fallbackIndex,
-    '/testing-light route must come before the homepage fallback'
+    '/testing-light route must come before the 404 page'
   );
 });
 
@@ -125,6 +151,8 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     assert.equal(sitemap.includes(excluded), false);
   }
   assert.equal(sitemap.includes('https://applictus.com/free-job-application-tracker'), false);
+  assert.equal(sitemap.includes('/about'), false);
+  assert.equal((sitemap.match(/<loc>/g) || []).length, publicUrls.length);
   assert.equal(sitemap.includes('https://applictus.com/testing'), false);
   assert.equal(sitemap.includes('https://applictus.com/testing-light'), false);
 
@@ -155,7 +183,7 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
   assert.match(testingHtml, /id="testing-cosmos"/);
   assert.match(testingHtml, /getContext\('webgl'/);
   assert.match(testingHtml, /<nav class="testing-nav-actions" aria-label="Public pages">/);
-  assert.match(testingHtml, /href="\/about">About<\/a>/);
+  assert.doesNotMatch(testingHtml, /href="\/about/);
   assert.match(testingHtml, /href="\/blog">Blog<\/a>/);
   assert.match(testingHtml, /testing-nav-button--login" href="\/app">Login<\/a>/);
   assert.match(testingHtml, /testing-nav-button--signup" href="\/app">Sign up<\/a>/);
@@ -235,8 +263,8 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     assert.equal(response.status, 200, `${path} should load directly`);
     assert.match(response.headers.get('content-type') || '', /text\/html/);
     const html = await response.text();
-    assert.match(html, /<body class="home home-page blog-page/);
-    assertBlogTopNavigation(html);
+    assert.match(html, /<body class="site">/);
+    assert.doesNotMatch(html, /name="robots" content="[^"]*noindex/);
     assertSocialPreviewImage(html, path);
   }
 
@@ -247,8 +275,11 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     assert.match(csp, /script-src[^;]*https:\/\/www\.googletagmanager\.com/);
     assert.match(csp, /script-src[^;]*'unsafe-inline'/);
     assert.match(csp, /connect-src[^;]*https:\/\/www\.googletagmanager\.com/);
+    // Only the setup walkthrough's embed host may be framed.
+    assert.match(csp, /; frame-src 'self' https:\/\/www\.youtube-nocookie\.com;/);
     const html = await response.text();
     assertGoogleAdsTag(html, path);
+    assertPublicNavigation(html, path);
     assertSocialPreviewImage(html, path);
   }
 
@@ -260,4 +291,48 @@ test('sitemap.xml and robots.txt are served as crawlable SEO files', async (t) =
     legacyFreeTrackerResponse.headers.get('location'),
     '/blog/best-free-job-application-trackers-2026'
   );
+
+  for (const unknown of ['/no-such-page', '/blog/no-such-guide', '/privacy/more']) {
+    const response = await fetch(baseUrl + unknown, { redirect: 'manual' });
+    assert.equal(response.status, 404, `${unknown} should not exist`);
+    assert.match(await response.text(), /<title>Page not found \| Applictus<\/title>/);
+  }
+  // The API keeps its own answer for unknown paths.
+  const unknownApi = await fetch(`${baseUrl}/api/no-such-endpoint`);
+  assert.equal(unknownApi.status, 404);
+  assert.doesNotMatch(await unknownApi.text(), /Page not found/);
+
+  for (const [from, to] of REDIRECTS) {
+    const response = await fetch(baseUrl + from, { redirect: 'manual' });
+    assert.equal(response.status, 301, `${from} should redirect permanently`);
+    assert.equal(response.headers.get('location'), to);
+    const target = await fetch(baseUrl + to, { redirect: 'manual' });
+    assert.equal(target.status, 200, `${from} should reach ${to} in one step`);
+  }
+});
+
+test('vercel answers the same redirects as the local server, before any page route', () => {
+  const { routes } = JSON.parse(fs.readFileSync(path.join(rootDir, 'vercel.json'), 'utf8'));
+  // The first route whose pattern matches the whole path wins.
+  const resolve = (url) => {
+    for (const route of routes) {
+      const match = route.src && url.match(new RegExp(`^${route.src}$`));
+      if (match) return { ...route, location: route.headers?.Location.replace(/\$(\d)/g, (_, group) => match[group]) };
+    }
+    return null;
+  };
+  for (const [from, to] of REDIRECTS) {
+    assert.equal(resolve(from).status, 301, `${from} should redirect permanently`);
+    assert.equal(resolve(from).location, to);
+    assert.equal(resolve(to).status, undefined, `${to} should not redirect again`);
+  }
+  assert.equal(resolve('/blog').dest, '/blog/index.html');
+  assert.equal(resolve('/blog/interview-tracker').dest, '/blog/$1/index.html');
+  assert.equal(resolve('/').dest, '/index.html');
+  for (const name of ['privacy', 'terms', 'contact']) assert.equal(resolve(`/${name}`).dest, `/${name}/index.html`);
+  assert.equal(resolve('/app').dest, '/app/index.html');
+  assert.equal(resolve('/api/auth/google/callback').dest, '/api/[...path].js');
+  // Files are looked up before the last route, which is the only one that answers 404.
+  assert.deepEqual(routes.at(-2), { handle: 'filesystem' });
+  assert.deepEqual(resolve('/no-such-page'), { src: '/(.*)', status: 404, dest: '/404.html', location: undefined });
 });

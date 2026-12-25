@@ -556,10 +556,6 @@ const accountView = document.getElementById('account-view');
 const archiveView = document.getElementById('archive-view');
 const unsortedView = document.getElementById('unsorted-view');
 const resumeCuratorView = document.getElementById('resume-curator-view');
-const privacyView = document.getElementById('privacy-view');
-const termsView = document.getElementById('terms-view');
-const contactView = document.getElementById('contact-view');
-const aboutView = document.getElementById('about-view');
 const nav = document.getElementById('nav');
 const topbar = document.getElementById('topbar');
 const profileMenu = document.getElementById('profile-menu');
@@ -621,9 +617,6 @@ const accountInboxUsernameHint = document.getElementById('account-inbox-username
 const accountInboxUsernamePreview = document.getElementById('account-inbox-username-preview');
 const accountInboxUsernameStatus = document.getElementById('account-inbox-username-status');
 const accountInboxUsernameSuggestions = document.getElementById('account-inbox-username-suggestions');
-const contactForm = document.getElementById('contact-form');
-const contactError = document.getElementById('contact-error');
-const contactSuccess = document.getElementById('contact-success');
 const accountPlanName = document.getElementById('account-plan-name');
 const accountPlanUsage = document.getElementById('account-plan-usage');
 const accountPlanUsagePeriod = document.getElementById('account-plan-usage-period');
@@ -4303,25 +4296,6 @@ function consumeBillingRedirectStatus() {
   return { status: value };
 }
 
-function contactErrorMessage(code) {
-  const messages = {
-    NAME_REQUIRED: 'Enter your name.',
-    NAME_TOO_LONG: 'Name is too long.',
-    EMAIL_REQUIRED: 'Enter an email address.',
-    EMAIL_TOO_LONG: 'Email is too long.',
-    INVALID_EMAIL: 'Enter a valid email address.',
-    MESSAGE_REQUIRED: 'Enter a message.',
-    MESSAGE_TOO_LONG: 'Message is too long.',
-    RATE_LIMITED: 'Too many messages. Please try again in a bit.',
-    CSRF_REQUIRED: 'Please refresh and try again.',
-    CSRF_INVALID: 'Please refresh and try again.',
-    CONTACT_NOTIFICATION_NOT_CONFIGURED: 'Support notifications are not configured. Please try again later.',
-    CONTACT_NOTIFICATION_FAILED: 'Unable to send your message right now. Please try again later.',
-    CONTACT_SUBMIT_FAILED: 'Unable to send your message right now.'
-  };
-  return messages[code] || 'Unable to send your message. Please try again.';
-}
-
 function setMetaDescription(content) {
   if (typeof document === 'undefined') {
     return;
@@ -4342,11 +4316,7 @@ function setPageMeta(view) {
     dashboard: `${APP_TITLE} – Dashboard`,
     account: `${APP_TITLE} – Account`,
     archive: `${APP_TITLE} – Archive`,
-    'resume-curator': `${APP_TITLE} – Resume Curator`,
-    privacy: `${APP_TITLE} – Privacy Policy`,
-    terms: `${APP_TITLE} – Terms of Service`,
-    contact: `${APP_TITLE} – Contact`,
-    about: `${APP_TITLE} – About`
+    'resume-curator': `${APP_TITLE} – Resume Curator`
   };
 
   const descriptions = {
@@ -4354,35 +4324,15 @@ function setPageMeta(view) {
     dashboard:
       'Applictus tracks application progress from forwarded inbox updates so you always know your current status.',
     account: 'Manage your Applictus account and forwarding inbox connection.',
-    archive: 'Browse archived job applications in Applictus.',
-    privacy: 'Read the Applictus Privacy Policy.',
-    terms: 'Read the Applictus Terms of Service.',
-    contact: 'Contact the Applictus team.',
-    about:
-      'Learn about Applictus, the automatic job application tracker built to organize applications, interviews, offers, and rejections from job-related emails.'
+    archive: 'Browse archived job applications in Applictus.'
   };
 
   document.title = titles[view] || APP_TITLE;
   setMetaDescription(descriptions[view] || descriptions.dashboard);
 }
 
-function normalizeRoutePath(pathname = '') {
-  const trimmed = String(pathname || '').replace(/\/+$/, '');
-  return trimmed || '/';
-}
-
-function routeFromPathname(pathname = '') {
-  const path = normalizeRoutePath(pathname);
-  if (path === '/privacy') return 'privacy';
-  if (path === '/terms') return 'terms';
-  if (path === '/contact') return 'contact';
-  if (path === '/about') return 'about';
-  return '';
-}
-
 function getCurrentRouteKey() {
-  const hash = window.location.hash.replace('#', '');
-  const routeKey = hash || routeFromPathname(window.location.pathname);
+  const routeKey = window.location.hash.replace('#', '');
   if (routeKey === 'unsorted') {
     return 'dashboard';
   }
@@ -5319,9 +5269,7 @@ function closeProfileMenu() {
 
 function setView(view) {
   if (document?.body) {
-    const useAnimatedAuthBackground =
-      view === 'auth' || view === 'privacy' || view === 'terms' || view === 'contact' || view === 'about';
-    const animatedVariant = useAnimatedAuthBackground ? 'auth' : null;
+    const animatedVariant = view === 'auth' ? 'auth' : null;
     const useAppGradient = view === 'dashboard' || view === 'archive' || view === 'account';
     document.body.classList.toggle('auth-mode', view === 'auth');
     document.body.classList.toggle('animated-bg-mode', Boolean(animatedVariant));
@@ -5341,22 +5289,15 @@ function setView(view) {
   toggleSection(archiveView, view === 'archive');
   toggleSection(unsortedView, view === 'unsorted');
   toggleSection(resumeCuratorView, view === 'resume-curator');
-  toggleSection(privacyView, view === 'privacy');
-  toggleSection(termsView, view === 'terms');
-  toggleSection(contactView, view === 'contact');
-  toggleSection(aboutView, view === 'about');
   const isAuthed = Boolean(sessionUser);
-  const isPublicLegalView =
-    view === 'privacy' || view === 'terms' || view === 'contact' || view === 'about';
-  const showAppTopbar = isAuthed && !isPublicLegalView;
   if (topbar) {
-    topbar.classList.toggle('hidden', !showAppTopbar);
+    topbar.classList.toggle('hidden', !isAuthed);
   }
   if (nav) {
-    nav.classList.toggle('hidden', !showAppTopbar);
+    nav.classList.toggle('hidden', !isAuthed);
   }
   if (accountAvatar) {
-    accountAvatar.classList.toggle('hidden', !showAppTopbar);
+    accountAvatar.classList.toggle('hidden', !isAuthed);
     accountAvatar.classList.toggle('active', view === 'account');
   }
   if (view === 'account') {
@@ -12471,18 +12412,12 @@ function initResumeCurator() {
 
 function route() {
   const routeKey = getCurrentRouteKey();
-  const isPublicRoute =
-    routeKey === 'privacy' || routeKey === 'terms' || routeKey === 'contact' || routeKey === 'about';
 
   if (!sessionUser) {
     state.dashboard.onboardingDismissed = false;
     setDashboardInitialLoading(false, { hydrated: false });
     setDrawerOpen(false);
     addToggle?.setAttribute('aria-expanded', 'false');
-    if (isPublicRoute) {
-      setView(routeKey);
-      return;
-    }
     // Always default to Sign in when unauthenticated (prevents accidental signup submissions after redirects).
     setAuthPanel('signin');
     setView('auth');
@@ -12500,14 +12435,6 @@ function route() {
       void refreshInboundStatus({ ensureAddress: true });
       void refreshInboundDiagnosticsAccess();
     }
-  } else if (routeKey === 'privacy') {
-    setView('privacy');
-  } else if (routeKey === 'terms') {
-    setView('terms');
-  } else if (routeKey === 'contact') {
-    setView('contact');
-  } else if (routeKey === 'about') {
-    setView('about');
   } else if (routeKey === 'archive') {
     setView('archive');
     state.archived.offset = 0;
@@ -12896,103 +12823,6 @@ if (signupForm && !signupForm.dataset.bound) {
   });
 }
 
-if (contactForm && !contactForm.dataset.bound) {
-  contactForm.dataset.bound = '1';
-  contactForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (contactForm.__submitting) return;
-    contactForm.__submitting = true;
-    const submitBtn = contactForm.querySelector('button[type="submit"]');
-    if (submitBtn) submitBtn.disabled = true;
-    if (contactSuccess) {
-      contactSuccess.textContent = '';
-      contactSuccess.classList.add('hidden');
-    }
-    setFormError(contactError, '');
-
-    const formData = new FormData(contactForm);
-    const payload = Object.fromEntries(formData.entries());
-    const name = String(payload.name || '').trim();
-    const email = String(payload.email || '').trim();
-    const message = String(payload.message || '').trim();
-
-    const nameInput = contactForm.querySelector('input[name="name"]');
-    const emailInput = contactForm.querySelector('input[name="email"]');
-    const messageInput = contactForm.querySelector('textarea[name="message"]');
-
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!name) {
-      setFormError(contactError, contactErrorMessage('NAME_REQUIRED'));
-      nameInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (name.length > 120) {
-      setFormError(contactError, contactErrorMessage('NAME_TOO_LONG'));
-      nameInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (!email) {
-      setFormError(contactError, contactErrorMessage('EMAIL_REQUIRED'));
-      emailInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (email.length > 254) {
-      setFormError(contactError, contactErrorMessage('EMAIL_TOO_LONG'));
-      emailInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (!emailRegex.test(email)) {
-      setFormError(contactError, contactErrorMessage('INVALID_EMAIL'));
-      emailInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (!message) {
-      setFormError(contactError, contactErrorMessage('MESSAGE_REQUIRED'));
-      messageInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-    if (message.length > 4000) {
-      setFormError(contactError, contactErrorMessage('MESSAGE_TOO_LONG'));
-      messageInput?.focus();
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-      return;
-    }
-
-    try {
-      await api('/api/contact', {
-        method: 'POST',
-        body: JSON.stringify({ name, email, message })
-      });
-      if (contactSuccess) {
-        contactSuccess.textContent = 'Thanks — your message was sent.';
-        contactSuccess.classList.remove('hidden');
-      } else {
-        showNotice('Thanks — your message was sent.', 'Contact');
-      }
-      contactForm.reset();
-      nameInput?.focus();
-    } catch (err) {
-      setFormError(contactError, contactErrorMessage(err.message || err.code));
-    } finally {
-      contactForm.__submitting = false;
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  });
-}
-
 if (accountPasswordButton && !accountPasswordButton.dataset.bound) {
   accountPasswordButton.dataset.bound = '1';
   accountPasswordButton.addEventListener('click', () => {
@@ -13144,21 +12974,6 @@ document.addEventListener('visibilitychange', () => {
       void pollForwardingSetupStatus();
     }
   }
-});
-
-document.addEventListener('click', (event) => {
-  const backButton = event.target.closest('[data-action="legal-back"]');
-  if (!backButton) {
-    return;
-  }
-  event.preventDefault();
-  if (sessionUser) {
-    window.location.hash = '#dashboard';
-    return;
-  }
-  setAuthPanel('signin');
-  window.location.hash = '#account';
-  setView('auth');
 });
 
 addToggle?.addEventListener('click', () => {

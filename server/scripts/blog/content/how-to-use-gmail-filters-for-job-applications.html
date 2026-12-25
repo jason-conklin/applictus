@@ -1,0 +1,61 @@
+<p>A Gmail filter can label every job email as it arrives, star the ones that need a reply, or forward them to a tracker. This guide has search text you can paste in, the steps to create the filter, and fixes for common problems.</p>
+
+<h2 id="copy-these">Search text you can copy</h2>
+<p>Paste one of these into Gmail’s search box first and look at what comes up. If the results look right, turn the search into a filter.</p>
+<h3>Application updates, by subject</h3>
+<pre><code>subject:("your application" OR "application received" OR "thank you for applying" OR interview OR assessment OR "next steps" OR "hiring team")</code></pre>
+<h3>Messages from hiring systems, by sender</h3>
+<pre><code>from:(greenhouse.io OR lever.co OR myworkdayjobs.com OR icims.com OR smartrecruiters.com OR ashbyhq.com)</code></pre>
+<h3>Job board alerts, to leave out</h3>
+<p>Add this to the end of either search. The minus sign removes matches.</p>
+<pre><code>-subject:("job alert" OR "recommended jobs" OR "jobs you may like" OR "new jobs in")</code></pre>
+<p>Three rules explain all of it: <code>OR</code> must be in capitals, quotation marks match an exact phrase, and parentheses keep a group together.</p>
+
+<h2 id="create-a-filter">How to create the filter</h2>
+<p>You’ll need Gmail in a browser on a computer.</p>
+<ol>
+  <li>Click <strong>Show search options</strong> at the right of the search box.</li>
+  <li>Paste your search text into <strong>Has the words</strong>.</li>
+  <li>Click <strong>Search</strong> to check the results, then open the search options again and click <strong>Create filter</strong>.</li>
+  <li>Choose what should happen, such as <strong>Apply the label</strong>.</li>
+  <li>Click <strong>Create filter</strong>.</li>
+</ol>
+<p>You can also start from a message: tick it, open the <strong>More</strong> menu and choose <strong>Filter messages like these</strong>.</p>
+
+<h2 id="which-action">Which action to choose</h2>
+<table>
+  <caption>Useful filter actions for a job search</caption>
+  <thead><tr><th scope="col">Action</th><th scope="col">Use it for</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Apply the label</th><td>All job mail, so one click shows everything</td></tr>
+    <tr><th scope="row">Star it</th><td>Interview and assessment wording only</td></tr>
+    <tr><th scope="row">Never send it to Spam</th><td>Hiring system senders, whose mail is often automated</td></tr>
+    <tr><th scope="row">Skip the Inbox</th><td>Job alerts. Avoid it for application updates</td></tr>
+    <tr><th scope="row">Forward it</th><td>Sending job mail to a tracker</td></tr>
+  </tbody>
+</table>
+
+<h2 id="forward">How to forward job emails with a filter</h2>
+<p>Gmail only forwards to an address you’ve confirmed, so add the address first. These steps follow <a href="https://support.google.com/mail/answer/10957">Gmail’s own forwarding instructions</a>.</p>
+<ol>
+  <li>Open <strong>Settings</strong>, then <strong>See all settings</strong>, then <strong>Forwarding and POP/IMAP</strong>.</li>
+  <li>Click <strong>Add a forwarding address</strong> and enter it.</li>
+  <li>Gmail sends a confirmation to that address. Confirm it, then refresh the settings page.</li>
+  <li>Leave general forwarding <strong>disabled</strong>. When it’s on, all of your new mail is forwarded.</li>
+  <li>Create a filter as above, tick <strong>Forward it</strong> and pick the address.</li>
+</ol>
+<p>If you’re setting this up for Applictus, use the forwarding address in your account. The confirmation shows up inside Applictus, along with ready-made search text. One preset covers all job updates and another covers only changes such as interviews, offers and rejections. The <a href="/#how-it-works">setup walkthrough</a> on our homepage shows each step on screen.</p>
+{{cta}}
+
+<h2 id="problems">When a filter doesn’t work</h2>
+<h3>Older emails weren’t forwarded</h3>
+<p>Forwarding filters apply only to new messages. Add older applications to your tracker by hand.</p>
+<h3>There’s no forwarding option</h3>
+<p>On a work or school account, an administrator can turn automatic forwarding off. Use a personal Gmail account for your job search if you can. It also keeps your access if you leave.</p>
+<h3>Too much gets through</h3>
+<p>Single words are the usual cause. “Interview” and “assessment” turn up in newsletters too, so remove those first and keep the longer phrases. If you used the Applictus preset for all job updates, it’s broad on purpose. Switch to the status changes preset, or add phrases to leave out.</p>
+<h3>Replies are missing</h3>
+<p>Gmail checks each message in a conversation separately. A recruiter’s reply is filtered only if that reply matches the search. Adding the recruiter’s address or company domain to a sender filter fixes it.</p>
+
+<h2 id="next">After the filter is running</h2>
+<p>Check the label during your <a href="/blog/how-to-track-job-applications#weekly-review">weekly review</a> for anything that doesn’t belong, and look through Spam for anything that does. A label tells you what arrived. To see where each application stands, pair it with a tracker: <a href="/blog/track-job-applications-from-email">how to track job applications from email</a> compares the options.</p>

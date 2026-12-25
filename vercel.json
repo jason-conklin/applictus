@@ -2,19 +2,24 @@
   "version": 2,
   "routes": [
     { "src": "/api/(.*)", "dest": "/api/[...path].js" },
+    { "src": "/about(?:/|\\.html|/index\\.html)?", "status": 301, "headers": { "Location": "/" } },
+    { "src": "/free-job-application-tracker/?", "status": 301, "headers": { "Location": "/blog/best-free-job-application-trackers-2026" } },
+    { "src": "/blog/", "status": 301, "headers": { "Location": "/blog" } },
+    { "src": "/blog/([^/]+)/", "status": 301, "headers": { "Location": "/blog/$1" } },
+    { "src": "/(privacy|terms|contact)/", "status": 301, "headers": { "Location": "/$1" } },
     { "src": "/sitemap.xml", "dest": "/sitemap.xml" },
     { "src": "/robots.txt", "dest": "/robots.txt" },
     { "src": "/animation", "dest": "/animation.html" },
     { "src": "/testing", "dest": "/testing.html" },
     { "src": "/testing-light", "dest": "/testing-light.html" },
+    { "src": "/", "dest": "/index.html" },
     { "src": "/blog", "dest": "/blog/index.html" },
     { "src": "/blog/(.*)", "dest": "/blog/$1/index.html" },
     { "src": "/app", "dest": "/app/index.html" },
-    { "src": "/privacy", "dest": "/app/index.html" },
-    { "src": "/terms", "dest": "/app/index.html" },
-    { "src": "/about", "dest": "/app/index.html" },
-    { "src": "/contact", "dest": "/app/index.html" },
+    { "src": "/privacy", "dest": "/privacy/index.html" },
+    { "src": "/terms", "dest": "/terms/index.html" },
+    { "src": "/contact", "dest": "/contact/index.html" },
     { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    { "src": "/(.*)", "status": 404, "dest": "/404.html" }
   ]
 }

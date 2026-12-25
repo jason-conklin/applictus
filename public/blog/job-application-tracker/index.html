@@ -1,20 +1,24 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="no-js" lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Learn what a job application tracker should capture and how Applictus builds an automatic application timeline from forwarded job emails." />
+    <title>Job Application Tracker: What It Is and What to Track | Applictus</title>
+    <meta name="description" content="What a job application tracker is, which fields and statuses are worth keeping, and how manual, browser-based and automatic trackers differ." />
     <link rel="canonical" href="https://applictus.com/blog/job-application-tracker" />
-    <title>Job Application Tracker | Applictus</title>
-    <meta property="og:title" content="Job Application Tracker | Applictus" />
-    <meta property="og:description" content="Learn what a job application tracker should capture and how Applictus builds an automatic application timeline from forwarded job emails." />
-    <meta property="og:image" content="https://applictus.com/applictus-banner.png" />
+    <meta property="og:site_name" content="Applictus" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Job Application Tracker: What It Is and What to Track | Applictus" />
+    <meta property="og:description" content="What a job application tracker is, which fields and statuses are worth keeping, and how manual, browser-based and automatic trackers differ." />
     <meta property="og:url" content="https://applictus.com/blog/job-application-tracker" />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://applictus.com/landing/img/blog/job-application-tracker-social.jpg" />
+    <meta property="og:image:alt" content="Application list with counts for applied, interviews, offers and rejected, and a status for each company" />
+    <meta property="article:published_time" content="2026-06-01" />
+    <meta property="article:modified_time" content="2026-12-24" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Job Application Tracker | Applictus" />
-    <meta name="twitter:description" content="Learn what a job application tracker should capture and how Applictus builds an automatic application timeline from forwarded job emails." />
-    <meta name="twitter:image" content="https://applictus.com/applictus-banner.png" />
+    <meta name="twitter:title" content="Job Application Tracker: What It Is and What to Track | Applictus" />
+    <meta name="twitter:description" content="What a job application tracker is, which fields and statuses are worth keeping, and how manual, browser-based and automatic trackers differ." />
+    <meta name="twitter:image" content="https://applictus.com/landing/img/blog/job-application-tracker-social.jpg" />
     <link rel="icon" href="/Applictus_logo.png" type="image/png" />
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18215087830"></script>
@@ -25,134 +29,233 @@
 
       gtag('config', 'AW-18215087830');
     </script>
-    <link rel="stylesheet" href="/styles.css?v=86" />
+    <script>document.documentElement.classList.replace('no-js', 'js');</script>
+    <link rel="preload" as="font" type="font/woff2" href="/landing/fonts/geist.woff2" crossorigin />
+    <link rel="stylesheet" href="/landing/site.css?v=1" />
+    <link rel="stylesheet" href="/landing/nav.css?v=2" />
+    <link rel="stylesheet" href="/landing/blog.css?v=2" />
+    <script type="module" src="/landing/nav.js?v=1"></script>
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://applictus.com/#organization",
+      "name": "Applictus",
+      "url": "https://applictus.com/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://applictus.com/Applictus_logo.png",
+        "width": 239,
+        "height": 239
+      }
+    },
+    {
+      "@type": "BlogPosting",
+      "@id": "https://applictus.com/blog/job-application-tracker#article",
+      "headline": "Job Application Tracker: What It Is and What to Track",
+      "description": "What a job application tracker is, which fields and statuses are worth keeping, and how manual, browser-based and automatic trackers differ.",
+      "url": "https://applictus.com/blog/job-application-tracker",
+      "image": "https://applictus.com/landing/img/blog/job-application-tracker-social.jpg",
+      "datePublished": "2026-06-01",
+      "dateModified": "2026-12-24",
+      "author": {
+        "@type": "Organization",
+        "name": "Applictus",
+        "url": "https://applictus.com/"
+      },
+      "publisher": {
+        "@id": "https://applictus.com/#organization"
+      },
+      "mainEntityOfPage": "https://applictus.com/blog/job-application-tracker",
+      "articleSection": "Application tracking",
+      "inLanguage": "en"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applictus.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://applictus.com/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Job Application Tracker: What It Is and What to Track",
+          "item": "https://applictus.com/blog/job-application-tracker"
+        }
+      ]
+    }
+  ]
+}
+    </script>
   </head>
-  <body class="home home-page blog-page animated-bg-mode animated-bg-auth">
-    <div class="home-shell blog-shell">
+  <body class="site">
+    <a class="skip-link" href="#main">Skip to content</a>
 
-      <header class="home-nav blog-nav" aria-label="Main">
-        <a class="home-brand" href="/" aria-label="Applictus home">
-          <span class="home-brand-mark" aria-hidden="true">
-            <img src="/Applictus_logo.png" alt="" />
-          </span>
-          <span class="home-brand-copy">
-            <strong>Applictus</strong>
-            <small>Application Status Tracker</small>
-          </span>
-        </a>
+    <header class="home-nav site-nav is-light" data-nav>
+      <a class="home-brand" href="/" aria-label="Applictus home">
+        <img src="/Applictus_logo.png" alt="" width="239" height="239" />
+        <span>Applictus</span>
+      </a>
+      <a class="btn btn--primary btn--sm home-nav-cta" href="/app">Sign up</a>
+      <button class="home-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i>
+      </button>
+      <nav class="home-nav-panel" id="nav-panel" aria-label="Main">
+        <div class="home-nav-sections">
+          <a class="home-link" href="/#how">How it works</a>
+          <a class="home-link" href="/#how-it-works">Setup</a>
+          <a class="home-link" href="/#faq">FAQ</a>
+        </div>
         <div class="home-nav-actions">
-          <a class="home-link" href="/about">About</a>
-          <a class="home-link" href="/blog">Blog</a>
+          <a class="home-link" href="/blog" aria-current="true">Blog</a>
           <a class="btn btn--secondary btn--sm" href="/app">Login</a>
           <a class="btn btn--primary btn--sm" href="/app">Sign up</a>
         </div>
-      </header>
-      <main class="blog-main">
+      </nav>
+    </header>
 
-        <article class="blog-article page-wrap">
-          <header class="blog-article-header">
-            <div class="blog-article-hero-inner">
-              <div class="blog-article-hero-copy">
-
-                <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-                  <ol>
-                    <li><a href="/">Home</a></li>
-                    <li><span class="blog-breadcrumb-separator" aria-hidden="true">→</span></li>
-                    <li><a href="/blog">Blog</a></li>
-                    <li><span class="blog-breadcrumb-separator" aria-hidden="true">→</span></li>
-                    <li><span class="blog-breadcrumb-current" aria-current="page">Job Application Tracker</span></li>
-                  </ol>
-                </nav>
-                <div class="blog-article-meta">
-                  <span>Guide</span>
-                  <span>2 min read</span>
-                </div>
-                <div class="blog-article-title">
-                  <h1>Job Application Tracker</h1>
-                  <p>A job application tracker should give you a clear answer to one question: what is happening with every opportunity in your job search?</p>
-                </div>
-              </div>
-              <figure class="blog-article-hero-image">
-                <img src="/applictus-blog-image1.png" alt="Application tracking dashboard showing job statuses, interviews, offers, and rejections" loading="eager" width="960" height="540" />
-              </figure>
+    <main id="main">
+      <article class="post">
+        <header class="post-header">
+          <div class="wrap">
+            <div class="post-header-copy">
+              <nav class="crumbs" aria-label="Breadcrumb">
+                <ol>
+                  <li><a href="/">Home</a></li>
+                  <li><a href="/blog">Blog</a></li>
+                </ol>
+              </nav>
+              <h1>Job Application Tracker: What It Is and What to Track</h1>
+              <p class="post-meta"><span>Application tracking</span><span>3 min read</span><span>By Applictus</span><span>Updated <time datetime="2026-12-24">December 24, 2026</time></span></p>
             </div>
-          </header>
-
-          <div class="blog-article-layout">
-            <div class="blog-article-body">
-
-            <section>
-              <h2>What a job application tracker should do</h2>
-              <p>A useful tracker records more than company names. It should show the role, current status, last activity, important dates, and every hiring update that changes what you should do next.</p>
-              <p>The problem is that most tracking systems rely on manual updates. You apply for a role, get a confirmation email, receive an assessment request, schedule an interview, and then have to remember to update a spreadsheet after each step.</p>
-              <ul><li>Application confirmations and submitted roles</li><li>Interview invitations, assessments, and recruiter next steps</li><li>Offers, rejections, follow-ups, and hiring updates</li><li>A timeline that shows the latest activity without sorting through email</li></ul>
-            </section>
-
-            <section>
-              <h2>How Applictus tracks applications automatically</h2>
-              <p>Applictus uses an inbox-powered workflow. After setup, job-related emails are forwarded to your personal Applictus address. Applictus reads those forwarded updates, identifies the company, role, and status, then organizes them into a timeline.</p>
-              <p>This means you do not need to give Applictus full Gmail inbox access. Google sign-in is used for authentication, while tracking runs through forwarding that you control.</p>
-              
-            </section>
-
-            <section>
-              <h2>Why automatic tracking matters</h2>
-              <p>A job search moves quickly. It is easy to miss an assessment deadline or forget which company requested an interview. Automatic tracking reduces that friction because the update is captured when the email arrives.</p>
-              <p>The result is a calmer dashboard that shows confirmations, interviews, offers, rejections, and follow-ups in one place.</p>
-              
-            </section>
-            </div>
-
-          <aside class="blog-related" aria-labelledby="related-title">
-            <p class="blog-eyebrow">Related articles</p>
-            <h2 id="related-title">Keep reading</h2>
-            <div class="blog-related-list">
-              
-              <a class="blog-related-card" href="/blog/best-free-job-application-trackers-2026">
-                <span>Comparison</span>
-                <strong>Best Free Job Application Trackers in 2026</strong>
-                <small>7 min read</small>
-              </a>
-              <a class="blog-related-card" href="/blog/track-job-applications-from-email">
-                <span>Email tracking</span>
-                <strong>Track Job Applications From Email Automatically</strong>
-                <small>3 min read</small>
-              </a>
-              <a class="blog-related-card" href="/blog/how-to-track-job-applications">
-                <span>How to</span>
-                <strong>How To Track Job Applications Effectively</strong>
-                <small>4 min read</small>
-              </a>
-            </div>
-          </aside>
+            <figure class="post-cover"><img src="/landing/img/blog/job-application-tracker-800.webp" srcset="/landing/img/blog/job-application-tracker-480.webp 480w, /landing/img/blog/job-application-tracker-800.webp 800w, /landing/img/blog/job-application-tracker-1280.webp 1280w, /landing/img/blog/job-application-tracker-1920.webp 1920w" sizes="(min-width: 1664px) 696px, (min-width: 901px) 44vw, calc(100vw - 40px)" width="1280" height="720" alt="Application list with counts for applied, interviews, offers and rejected, and a status for each company" fetchpriority="high" /></figure>
           </div>
-        </article>
+        </header>
 
-
-          <section class="blog-cta" aria-labelledby="blog-cta-title">
-            <div>
-              <p class="blog-eyebrow">Start tracking automatically</p>
-              <h2 id="blog-cta-title">Turn job emails into an application timeline.</h2>
-              <p>Applictus helps you track confirmations, interviews, offers, rejections, and follow-ups from forwarded job updates without full Gmail inbox access.</p>
-            </div>
-            <div class="blog-cta-actions">
-              <a class="btn btn-bevel btn-primary" href="/app">Start tracking applications</a>
-              <a class="btn btn-bevel btn-secondary" href="/">Back to homepage</a>
-            </div>
-          </section>
-      </main>
-
-      <footer class="app-footer blog-footer" role="contentinfo">
-        <div class="app-footer-inner">
-          <div class="app-footer-copy">&copy; 2026 Applictus</div>
-          <nav class="app-footer-links" aria-label="Company links">
-            <a class="app-footer-link" href="/contact">CONTACT</a><span class="app-footer-sep" aria-hidden="true">&middot;</span>
-            <a class="app-footer-link" href="/privacy">PRIVACY</a><span class="app-footer-sep" aria-hidden="true">&middot;</span>
-            <a class="app-footer-link" href="/terms">TERMS</a>
+        <div class="wrap post-layout">
+          <details class="toc-inline">
+            <summary>On this page</summary>
+            <ol>
+              <li><a href="#what-to-track">What a job application tracker should record</a></li>
+              <li><a href="#statuses">Application statuses that hold up</a></li>
+              <li><a href="#types">Manual, browser-based and automatic trackers</a></li>
+              <li><a href="#how-applictus-works">How automatic tracking works in Applictus</a></li>
+              <li><a href="#keep-it-useful">Keeping a tracker useful</a></li>
+            </ol>
+          </details>
+          <nav class="toc" aria-labelledby="toc-title" data-toc>
+            <h2 id="toc-title">On this page</h2>
+            <ol>
+              <li><a href="#what-to-track">What a job application tracker should record</a></li>
+              <li><a href="#statuses">Application statuses that hold up</a></li>
+              <li><a href="#types">Manual, browser-based and automatic trackers</a></li>
+              <li><a href="#how-applictus-works">How automatic tracking works in Applictus</a></li>
+              <li><a href="#keep-it-useful">Keeping a tracker useful</a></li>
+            </ol>
           </nav>
+          <div class="prose">
+<p>A job application tracker is a single record of every role you’ve applied to, where each one stands, and what you need to do next. It can be a spreadsheet, a board, or an app that updates itself. The format matters less than whether you can open it and trust what it says.</p>
+
+<h2 id="what-to-track">What a job application tracker should record</h2>
+<p>Each field should help you answer a recruiter’s call or decide what to do this week. If it does neither, leave it out.</p>
+<div class="table-scroll"><table>
+  <caption><span>Fields worth keeping, and why</span></caption>
+  <thead><tr><th scope="col">Field</th><th scope="col">Why you need it</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Company and role</th><td>The same company may have two of your applications open.</td></tr>
+    <tr><th scope="row">Date applied</th><td>Tells you when a follow-up is reasonable.</td></tr>
+    <tr><th scope="row">Source</th><td>Shows where your replies come from: a referral, a job board or the company site.</td></tr>
+    <tr><th scope="row">Status</th><td>Separates active roles from closed ones.</td></tr>
+    <tr><th scope="row">Last update</th><td>Shows which applications have gone quiet.</td></tr>
+    <tr><th scope="row">Next step and deadline</th><td>Keeps an assessment link from expiring in your inbox.</td></tr>
+    <tr><th scope="row">Link and saved job description</th><td>Postings often come down before the interview.</td></tr>
+  </tbody>
+</table></div>
+
+<h2 id="statuses">Application statuses that hold up</h2>
+<p>Four statuses cover most of a search: <strong>applied</strong>, <strong>interview</strong>, <strong>offer</strong> and <strong>rejected</strong>. Add <strong>ghosted</strong> for roles that never replied, so they stop taking space in your active list. Applictus uses the same idea: after three weeks without activity, it suggests Ghosted and you accept or dismiss it.</p>
+<p>Resist splitting them further. “Phone screen”, “panel” and “final round” are useful as notes on an interview, but as separate statuses they give you more to maintain and tell you little about what to do next.</p>
+
+<h2 id="types">Manual, browser-based and automatic trackers</h2>
+<ul>
+  <li><strong>Manual trackers</strong> are spreadsheets, boards and notes. You enter everything, so they’re exactly as current as your last session.</li>
+  <li><strong>Browser-based trackers</strong> save a posting with an extension. They cut the typing when you apply, and you still log what happens later.</li>
+  <li><strong>Automatic trackers</strong> work from your job emails. They pick up confirmations, interview requests and rejections as they arrive, and they depend on those emails being sent.</li>
+</ul>
+<p>We go through who each type suits in <a href="/blog/best-job-application-trackers">how to choose a job application tracker</a>, and through specific tools in <a href="/blog/best-free-job-application-trackers-2026">the best free trackers in 2026</a>.</p>
+
+<h2 id="how-applictus-works">How automatic tracking works in Applictus</h2>
+<p>When you create an account, Applictus gives you a personal forwarding address. You add it in your email settings with a filter, so only job-related mail is sent. From then on:</p>
+<ol>
+  <li>A confirmation, interview request or rejection reaches your inbox as usual.</li>
+  <li>Your filter forwards a copy to Applictus.</li>
+  <li>Applictus looks for a company, a role and a status in that email.</li>
+  <li>It creates an application, or adds the email to the timeline of one you already have.</li>
+</ol>
+<p>So if Northfield Supply confirms your application on Monday and asks for an interview on Friday, you see one entry marked Interview requested with both emails in its history.</p>
+<p>Applictus doesn’t request access to your Gmail inbox. It receives and stores the emails you forward. It won’t read every email correctly, so company, role and status can all be edited, and you can add applications by hand. A status you set yourself stays until you change it.</p>
+<aside class="callout" aria-label="Try Applictus">
+  <div><p class="callout-title">See your own search in one list</p><p>Create an account, forward your job emails and the first applications appear as new mail arrives.</p></div>
+  <a class="btn btn--primary" href="/app">Start for free</a>
+</aside>
+
+<h2 id="keep-it-useful">Keeping a tracker useful</h2>
+<p>Trackers tend to fail quietly. A few updates get missed, the list stops matching reality, and you go back to searching your inbox. Two habits prevent most of that: log or check applications on the day something happens, and review the whole list once a week. The guide on <a href="/blog/how-to-track-job-applications">how to track job applications</a> has a routine you can copy.</p>
+          </div>
         </div>
-      </footer>
-    </div>
+      </article>
+
+      <section class="wrap blog-list related" aria-labelledby="related-title">
+        <div class="related-head">
+          <h2 id="related-title">Related guides</h2>
+          <a href="/blog">All guides</a>
+        </div>
+        <div class="post-grid">
+          <article class="post-card">
+            <img src="/landing/img/blog/how-to-track-job-applications-800.webp" srcset="/landing/img/blog/how-to-track-job-applications-480.webp 480w, /landing/img/blog/how-to-track-job-applications-800.webp 800w, /landing/img/blog/how-to-track-job-applications-1280.webp 1280w, /landing/img/blog/how-to-track-job-applications-1920.webp 1920w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="Weekly planner with time to apply on Monday, follow up on Wednesday and review on Friday, and a check every day" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Application tracking</span><span>2 min read</span></p>
+            <h3><a href="/blog/how-to-track-job-applications">How to Track Job Applications: A Simple Weekly System</a></h3>
+            <p>Eight fields, one daily check and a weekly review you can copy.</p>
+          </article>
+          <article class="post-card">
+            <img src="/landing/img/blog/best-job-application-trackers-800.webp" srcset="/landing/img/blog/best-job-application-trackers-480.webp 480w, /landing/img/blog/best-job-application-trackers-800.webp 800w, /landing/img/blog/best-job-application-trackers-1280.webp 1280w, /landing/img/blog/best-job-application-trackers-1920.webp 1920w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="The four types of job tracker side by side: spreadsheet, board, browser extension and email-based" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Comparisons</span><span>3 min read</span></p>
+            <h3><a href="/blog/best-job-application-trackers">Best Job Application Trackers by Type, and How to Choose</a></h3>
+            <p>Four types of tracker, matched to the step you tend to skip.</p>
+          </article>
+          <article class="post-card">
+            <img src="/landing/img/blog/track-job-applications-from-email-800.webp" srcset="/landing/img/blog/track-job-applications-from-email-480.webp 480w, /landing/img/blog/track-job-applications-from-email-800.webp 800w, /landing/img/blog/track-job-applications-from-email-1280.webp 1280w, /landing/img/blog/track-job-applications-from-email-1920.webp 1920w" sizes="(min-width: 1664px) 480px, (min-width: 1081px) 30vw, (min-width: 681px) 46vw, calc(100vw - 40px)" width="1280" height="720" alt="Three emails from one company joined into a single application marked Interview requested" loading="lazy" decoding="async" />
+            <p class="post-meta"><span>Email workflows</span><span>3 min read</span></p>
+            <h3><a href="/blog/track-job-applications-from-email">How to Track Job Applications From Email</a></h3>
+            <p>Labels, mailbox connections and forwarding compared, with what each one can see.</p>
+          </article>
+        </div>
+      </section>
+      <script type="module" src="/landing/blog.js?v=2"></script>
+    </main>
+
+    <footer class="app-footer">
+      <div class="wrap app-footer-inner">
+        <div class="app-footer-copy">© 2026 Applictus</div>
+        <nav class="app-footer-links" aria-label="Footer">
+          <a class="app-footer-link" href="/blog">Blog</a>
+          <a class="app-footer-link" href="/contact">Contact</a>
+          <a class="app-footer-link" href="/privacy">Privacy</a>
+          <a class="app-footer-link" href="/terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
     <script src="/analytics.js?v=1" defer></script>
   </body>
 </html>

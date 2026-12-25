@@ -7,19 +7,17 @@ const publicDir = path.join(rootDir, 'public');
 
 const files = [
   { src: 'home.html', dest: 'index.html' },
+  { src: '404.html', dest: '404.html' },
   { src: 'animation.html', dest: 'animation.html' },
   { src: 'testing.html', dest: 'testing.html' },
   { src: 'testing-light.html', dest: 'testing-light.html' },
   { src: 'index.html', dest: path.join('app', 'index.html') },
   { src: 'app.js', dest: 'app.js' },
-  { src: 'home.js', dest: 'home.js' },
   { src: 'animated-background.js', dest: 'animated-background.js' },
   { src: 'styles.css', dest: 'styles.css' },
   { src: 'favicon.ico', dest: 'favicon.ico' },
   { src: 'favicon.png', dest: 'favicon.png' },
   { src: 'Applictus_logo.png', dest: 'Applictus_logo.png' },
-  { src: 'jason.png', dest: 'jason.png' },
-  { src: 'shane.png', dest: 'shane.png' },
   { src: 'applictus_setup_sc1.png', dest: 'applictus_setup_sc1.png' },
   { src: 'applictus_setup_sc2.png', dest: 'applictus_setup_sc2.png' },
   { src: 'applictus_setup_sc3.png', dest: 'applictus_setup_sc3.png' },
@@ -29,7 +27,13 @@ const files = [
   { src: 'applictus_setup_sc6.png', dest: 'applictus_setup_sc6.png' }
 ];
 
-const directories = [{ src: 'blog', dest: 'blog' }];
+const directories = [
+  { src: 'blog', dest: 'blog' },
+  { src: 'landing', dest: 'landing' },
+  { src: 'privacy', dest: 'privacy' },
+  { src: 'terms', dest: 'terms' },
+  { src: 'contact', dest: 'contact' }
+];
 
 fs.mkdirSync(publicDir, { recursive: true });
 

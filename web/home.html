@@ -34,476 +34,404 @@
 
       gtag('config', 'AW-18215087830');
     </script>
-    <link rel="preload" as="image" href="/applictus-animation-frame1.png" />
-    <link rel="preload" as="image" href="/applictus-animation-frame2.png" />
-    <link rel="preload" as="image" href="/applictus-animation-frame3.png" />
-    <link rel="preload" as="image" href="/applictus-animation-frame4.png" />
-    <link rel="preload" as="image" href="/applictus-animation-frame5.png" />
-    <link rel="preload" as="image" href="/applictus-animation-frame6.png" />
-    <link rel="preload" as="image" href="/Applictus_logo.png" />
-    <script src="/landing-intro-preload.js?v=1"></script>
-    <link rel="stylesheet" href="/styles.css?v=86" />
-    <noscript>
-      <style>
-        body.home-page .home-nav {
-          opacity: 1 !important;
-          transform: none !important;
-        }
-
-        body.home-page .home-cap {
-          opacity: 1 !important;
-          transform: translate3d(-50%, 0, 0) scaleY(1) !important;
-        }
-      </style>
-    </noscript>
+    <link rel="preload" as="font" type="font/woff2" href="/landing/fonts/geist.woff2" crossorigin />
+    <link rel="stylesheet" href="/landing/site.css?v=1" />
+    <link rel="stylesheet" href="/landing/nav.css?v=2" />
+    <link rel="stylesheet" href="/landing/landing.css?v=7" />
+    <script>
+      // Marks JS as available. If the module hasn't started in 3s, falls back to the no-JS page.
+      (function (classes) {
+        classes.replace('no-js', 'js');
+        setTimeout(function () {
+          if (!classes.contains('flow-ready')) classes.replace('js', 'no-js');
+        }, 3000);
+      })(document.documentElement.classList);
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://applictus.com/#organization",
+            "name": "Applictus",
+            "url": "https://applictus.com/",
+            "logo": "https://applictus.com/Applictus_logo.png"
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://applictus.com/#website",
+            "name": "Applictus",
+            "url": "https://applictus.com/",
+            "publisher": {
+              "@id": "https://applictus.com/#organization"
+            }
+          }
+        ]
+      }
+    </script>
+    <script type="module" src="/landing/nav.js?v=1"></script>
+    <script type="module" src="/landing/landing.js?v=7"></script>
   </head>
-  <body class="home home-page animated-bg-mode animated-bg-auth landing-intro-preload">
-    <div class="home-shell">
-      <header class="home-nav" aria-label="Main">
-        <a class="home-brand" href="/" aria-label="Applictus home">
-          <span class="home-brand-mark" aria-hidden="true">
-            <img src="/Applictus_logo.png" alt="" />
-          </span>
-          <span class="home-brand-copy">
-            <strong>Applictus</strong>
-            <small>Application Status Tracker</small>
-          </span>
-        </a>
+  <body class="site landing">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="home-nav site-nav is-light" data-nav>
+      <a class="home-brand" href="/" aria-label="Applictus home">
+        <img src="/Applictus_logo.png" alt="" width="239" height="239" />
+        <span>Applictus</span>
+      </a>
+      <a class="btn btn--primary btn--sm home-nav-cta" href="/app">Sign up</a>
+      <button class="home-nav-toggle" type="button" aria-expanded="false" aria-controls="nav-panel" data-nav-toggle>
+        <span class="sr-only">Menu</span><i aria-hidden="true"></i>
+      </button>
+      <nav class="home-nav-panel" id="nav-panel" aria-label="Main">
+        <div class="home-nav-sections">
+          <a class="home-link" href="#how">How it works</a>
+          <a class="home-link" href="#how-it-works">Setup</a>
+          <a class="home-link" href="#faq">FAQ</a>
+        </div>
         <div class="home-nav-actions">
-          <a class="home-link" href="/about">About</a>
           <a class="home-link" href="/blog">Blog</a>
           <a class="btn btn--secondary btn--sm" href="/app">Login</a>
           <a class="btn btn--primary btn--sm" href="/app">Sign up</a>
         </div>
-      </header>
+      </nav>
+    </header>
 
-      <main class="home-main">
-        <header class="home-billboard" data-animate="billboard" aria-label="Applictus introduction">
-          <div class="home-cap" aria-hidden="true">
-            <div class="cap-noise" aria-hidden="true"></div>
-            <div class="home-cap-sweep" aria-hidden="true"></div>
+    <main id="main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="wrap">
+          <h1 id="hero-title">Your job search. <span>Automatically organized.</span></h1>
+
+          <figure class="flow" data-flow aria-labelledby="flow-caption">
+            <figcaption class="sr-only" id="flow-caption">Example with sample data: four job emails pass through Applictus one after another, and each one updates its own row on a dashboard: applied, interview requested, offer received and rejected.</figcaption>
+            <div class="flow-stage">
+              <svg class="flow-wires" data-flow-wires aria-hidden="true"></svg>
+              <div class="flow-inbox" aria-hidden="true">
+                <div class="flow-mail" data-flow-mail="applied">
+                  <span class="flow-mail__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                  <span class="flow-mail__text"><b>Thanks for applying</b><small>Northfield Supply</small></span>
+                </div>
+                <div class="flow-mail" data-flow-mail="interview">
+                  <span class="flow-mail__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                  <span class="flow-mail__text"><b>Interview availability</b><small>Halden Labs</small></span>
+                </div>
+                <div class="flow-mail" data-flow-mail="offer">
+                  <span class="flow-mail__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                  <span class="flow-mail__text"><b>Your offer letter</b><small>Corvid Health</small></span>
+                </div>
+                <div class="flow-mail" data-flow-mail="rejected">
+                  <span class="flow-mail__icon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+                  <span class="flow-mail__text"><b>Application update</b><small>Pinemark Studio</small></span>
+                </div>
+              </div>
+              <div class="flow-mark" aria-hidden="true">
+                <div class="flow-mark__plate">
+                  <img class="mark-frame mark-frame--1" src="/applictus-animation-frame1.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-frame mark-frame--2" src="/applictus-animation-frame2.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-frame mark-frame--3" src="/applictus-animation-frame3.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-frame mark-frame--4" src="/applictus-animation-frame4.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-frame mark-frame--5" src="/applictus-animation-frame5.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-frame mark-frame--6" src="/applictus-animation-frame6.png" alt="" width="239" height="239" draggable="false" />
+                  <img class="mark-full" src="/Applictus_logo.png" alt="" width="239" height="239" draggable="false" />
+                </div>
+                <span class="flow-mark__word">Applictus</span>
+              </div>
+              <div class="flow-board">
+                <div class="flow-board__bar">
+                  <b aria-hidden="true">Dashboard</b><span aria-hidden="true">Sample data</span>
+                </div>
+                <dl class="kpis" aria-hidden="true">
+                  <div class="kpi kpi--total"><dt>Total</dt><dd data-flow-kpi="total">12</dd></div>
+                  <div class="kpi kpi--applied"><dt>Applied</dt><dd data-flow-kpi="applied">6</dd></div>
+                  <div class="kpi kpi--interview"><dt>Interviews</dt><dd data-flow-kpi="interview">2</dd></div>
+                  <div class="kpi kpi--offer"><dt>Offers</dt><dd data-flow-kpi="offer">1</dd></div>
+                  <div class="kpi kpi--rejected"><dt>Rejected</dt><dd data-flow-kpi="rejected">3</dd></div>
+                </dl>
+                <div class="flow-rows" aria-hidden="true">
+                  <div class="flow-row flow-row--head"><span>Company</span><span>Role</span><span>Status</span><span>Last activity</span></div>
+                  <div class="flow-row" data-flow-row="applied"><b>Northfield Supply</b><span>Operations Analyst</span><span><span class="pill pill--applied">Applied</span></span><span data-flow-when>Today</span></div>
+                  <div class="flow-row" data-flow-row="interview"><b>Halden Labs</b><span>Data Analyst</span><span><span class="pill pill--interview">Interview requested</span></span><span data-flow-when>Today</span></div>
+                  <div class="flow-row" data-flow-row="offer"><b>Corvid Health</b><span>IT Support Specialist</span><span><span class="pill pill--offer">Offer received</span></span><span data-flow-when>Today</span></div>
+                  <div class="flow-row" data-flow-row="rejected"><b>Pinemark Studio</b><span>Account Manager</span><span><span class="pill pill--rejected">Rejected</span></span><span data-flow-when>Today</span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+
+          <div class="cta-row">
+            <a class="btn btn--primary" href="/app">Start tracking your applications</a>
+            <a class="btn btn--secondary" href="#how">See how it works</a>
           </div>
-          <div class="home-billboard-inner page-wrap">
-            <div class="hero-banner hero-animate-logo" data-hero-banner>
-              <div class="hero-banner__intro">
-                <div class="hero-banner__float">
-                  <div class="hero-banner__tilt hero-brand-lockup hero-brand-lockup--wordmark-a" aria-label="Applictus application status tracker">
-                    <div class="hero-brand-primary">
-                      <div class="hero-brand-icon" aria-hidden="true">
-                        <span class="hero-brand-logo-stage">
-                          <img class="hero-brand-logo hero-brand-logo--frame hero-brand-logo--frame1" src="/applictus-animation-frame1.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo--frame hero-brand-logo--frame2" src="/applictus-animation-frame2.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo--frame hero-brand-logo--frame3" src="/applictus-animation-frame3.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo-blue hero-brand-logo-blue--diagonal" src="/applictus-animation-frame4.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo-blue hero-brand-logo-blue--crossbar" src="/applictus-animation-frame5.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo-blue hero-brand-logo-blue--leg" src="/applictus-animation-frame6.png" alt="" draggable="false" />
-                          <img class="hero-brand-logo hero-brand-logo--complete" src="/Applictus_logo.png" alt="" draggable="false" />
-                        </span>
-                      </div>
-                      <h1 class="hero-brand-wordmark" aria-label="Applictus">
-                        <span aria-hidden="true">pplictus</span>
-                      </h1>
-                    </div>
-                    <div class="hero-brand-copy">
-                      <p class="hero-brand-subtitle" aria-label="Application status tracker">
-                        <span><span class="hero-brand-accent hero-brand-accent--application">Applic</span><span>ation</span></span>
-                        <span><span>Sta</span><span class="hero-brand-accent hero-brand-accent--status">tus</span></span>
-                        <span>Tracker</span>
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="home-billboard-cta hero-animate-cta" data-animate="billboard-cta">
-              <a class="btn btn-bevel btn-primary" href="/app" data-cta-btn="primary">Start tracking your applications</a>
-              <button class="btn btn-bevel btn-secondary" type="button" data-scrollto="#how" data-cta-btn="secondary">
-                See how it works
-              </button>
-            </div>
-            <div class="home-hero-trust" aria-label="Trust and privacy highlights">
-              <div class="home-hero-trust-item">
-                <span class="home-hero-trust-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" focusable="false" aria-hidden="true">
-                    <rect x="5.2" y="8.6" width="9.6" height="7.6" rx="2.1" fill="none" stroke="currentColor" stroke-width="1.4" />
-                    <path d="M7.2 8.4V6.9A2.8 2.8 0 0 1 10 4.1a2.8 2.8 0 0 1 2.8 2.8v1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
-                  </svg>
-                </span>
-                <span>No inbox access required</span>
-              </div>
-              <div class="home-hero-trust-item">
-                <span class="home-hero-trust-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" focusable="false" aria-hidden="true">
-                    <circle cx="10" cy="10" r="6.6" fill="none" stroke="currentColor" stroke-width="1.4" />
-                    <path d="M7.3 10.2 9.1 12l3.8-3.9" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span>Works with Gmail automatically</span>
-              </div>
-              <div class="home-hero-trust-item">
-                <span class="home-hero-trust-icon" aria-hidden="true">
-                  <svg viewBox="0 0 20 20" focusable="false" aria-hidden="true">
-                    <path d="M7.1 12.9a2.6 2.6 0 0 1 0-3.7l2.3-2.3a2.6 2.6 0 0 1 3.7 3.7L12 11.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M12.9 7.1a2.6 2.6 0 0 1 0 3.7l-2.3 2.3a2.6 2.6 0 0 1-3.7-3.7l1.1-1.1" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span>Disconnect anytime</span>
-              </div>
-            </div>
-            <div class="home-hero-platforms" aria-label="Supported job email platforms">
-              <p class="home-hero-platforms__title">Tracks emails from all job platforms</p>
-              <div class="home-hero-platforms__marquee" data-platform-marquee>
-                <div class="home-hero-platforms__drag-layer" data-platform-drag-layer>
-                  <div class="home-hero-platforms__track" data-platform-track>
-                    <div class="home-hero-platforms__group">
-                      <span class="home-hero-platforms__logo"><img src="/linkedin-logo.png" alt="LinkedIn" width="1280" height="320" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/indeed-logo.png" alt="Indeed" width="960" height="259" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/workday-logo.png" alt="Workday" width="1280" height="513" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/greenhouse-logo.png" alt="Greenhouse" width="2208" height="652" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/glassdoor-logo.png" alt="Glassdoor" width="960" height="288" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/zip-logo.png" alt="ZipRecruiter" width="840" height="224" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/monster-logo.png" alt="Monster" width="1200" height="405" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/Dice_Logo.png" alt="Dice" width="1942" height="1017" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/Built_In_Logo.png" alt="Built In" width="1017" height="532" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/showbiz-logo.png" alt="ShowbizJobs" width="994" height="522" loading="lazy" /></span>
-                    </div>
-                    <div class="home-hero-platforms__group" aria-hidden="true">
-                      <span class="home-hero-platforms__logo"><img src="/linkedin-logo.png" alt="" width="1280" height="320" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/indeed-logo.png" alt="" width="960" height="259" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/workday-logo.png" alt="" width="1280" height="513" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/greenhouse-logo.png" alt="" width="2208" height="652" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/glassdoor-logo.png" alt="" width="960" height="288" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/zip-logo.png" alt="" width="840" height="224" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/monster-logo.png" alt="" width="1200" height="405" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/Dice_Logo.png" alt="" width="1942" height="1017" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/Built_In_Logo.png" alt="" width="1017" height="532" loading="lazy" /></span>
-                      <span class="home-hero-platforms__logo"><img src="/showbiz-logo.png" alt="" width="994" height="522" loading="lazy" /></span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p class="home-hero-platforms__note">Works with emails from these platforms &mdash; not affiliated.</p>
-            </div>
-          </div>
-        </header>
 
-        <section id="how" class="home-below landing-sections home-anchor" aria-label="Applictus overview">
-          <section class="landing-section landing-section-light landing-section-product">
-            <div class="landing-section__inner page-wrap">
-            <section class="info-section info-section--what">
-              <div class="info-section__panel surface-card reveal" data-reveal>
-                <div class="info-section__grid">
-                  <div class="info-section__left">
-                    <p class="info-section__kicker">Product Overview</p>
-                    <h2>Turn your inbox into a live job application dashboard</h2>
-                    <p class="info-section__lead">
-                      Applictus transforms your incoming job-related emails into a structured, continuously updated timeline &mdash; so you can track every application without spreadsheets or manual work.
-                    </p>
-                    <ul class="info-bullets">
-                      <li>Automatically captures confirmations, interviews, and rejections.</li>
-                      <li>Keeps every company and role organized in one place.</li>
-                      <li>Updates in real-time as new emails come in.</li>
-                    </ul>
-                    <div class="info-badge-row info-badge-row--trust" aria-label="Applictus trust highlights">
-                      <span class="info-badge-pill">Inbox-powered tracking</span>
-                      <span class="info-badge-pill">No spreadsheets</span>
-                      <span class="info-badge-pill">Auto-organized timelines</span>
-                    </div>
-                  </div>
-                  <div class="info-section__right">
-                    <article class="product-preview tile" aria-label="Applictus dashboard preview" data-product-preview>
-                      <header class="product-preview__header">
-                        <p class="product-preview__kicker">Dashboard Preview</p>
-                      </header>
-                      <div class="product-preview__sync" aria-hidden="true">
-                        <div class="product-preview__sync-head">
-                          <span class="product-preview__sync-dot"></span>
-                          <span class="product-preview__sync-text product-preview__sync-text--scan">Scanning inbox for new updates...</span>
-                          <span class="product-preview__sync-text product-preview__sync-text--done">Update detected: 1 interview request</span>
-                        </div>
-                        <div class="product-preview__sync-track">
-                          <span class="product-preview__sync-bar"></span>
-                        </div>
-                      </div>
-                      <div class="product-preview__stats" role="presentation">
-                        <article class="product-preview__stat product-preview__stat--total">
-                          <p>Total</p>
-                          <div class="product-preview__stat-value">
-                            <strong data-preview-kpi="total">36</strong>
-                            <span class="product-preview__delta" data-preview-kpi-delta="total"></span>
-                          </div>
-                        </article>
-                        <article class="product-preview__stat product-preview__stat--applied">
-                          <p>Applied</p>
-                          <div class="product-preview__stat-value">
-                            <strong data-preview-kpi="applied">24</strong>
-                            <span class="product-preview__delta" data-preview-kpi-delta="applied"></span>
-                          </div>
-                        </article>
-                        <article class="product-preview__stat product-preview__stat--interview">
-                          <p>Interviews</p>
-                          <div class="product-preview__stat-value">
-                            <strong data-preview-kpi="interviews">4</strong>
-                            <span class="product-preview__delta product-preview__delta--primary" data-preview-kpi-delta="interviews">+1</span>
-                          </div>
-                        </article>
-                        <article class="product-preview__stat product-preview__stat--offers product-preview__stat--secondary">
-                          <p>Offers</p>
-                          <div class="product-preview__stat-value">
-                            <strong data-preview-kpi="offers">1</strong>
-                            <span class="product-preview__delta product-preview__delta--success" data-preview-kpi-delta="offers"></span>
-                          </div>
-                        </article>
-                        <article class="product-preview__stat product-preview__stat--rejected product-preview__stat--secondary">
-                          <p>Rejected</p>
-                          <div class="product-preview__stat-value">
-                            <strong data-preview-kpi="rejected">7</strong>
-                            <span class="product-preview__delta" data-preview-kpi-delta="rejected"></span>
-                          </div>
-                        </article>
-                      </div>
-                      <div class="product-preview__table-wrap">
-                        <div class="product-preview__table-meta">
-                          <span class="product-preview__table-scale" data-preview-scale>Showing 5 of 36 tracked</span>
-                        </div>
-                        <table class="product-preview__table" aria-label="Sample tracked applications">
-                          <thead>
-                            <tr>
-                              <th scope="col">Company</th>
-                              <th scope="col">Role</th>
-                              <th scope="col">Status</th>
-                              <th scope="col">Last activity</th>
-                            </tr>
-                          </thead>
-                          <tbody data-preview-rows>
-                            <tr>
-                              <td>Commonpoint</td>
-                              <td>IT Support Specialist</td>
-                              <td><span class="appl-statusPill appl-status-offer_received"><span class="dot" aria-hidden="true"></span>Offer</span></td>
-                              <td class="product-preview__date">Today</td>
-                            </tr>
-                            <tr class="product-preview__row--priority">
-                              <td>Fulcrum Vets, LLC</td>
-                              <td>Remote Accounts Receivable Specialist</td>
-                              <td><span class="product-preview__row-update">NEW</span><span class="appl-statusPill appl-status-interview_requested"><span class="dot" aria-hidden="true"></span>Interview requested</span></td>
-                              <td class="product-preview__date">Yesterday</td>
-                            </tr>
-                            <tr>
-                              <td>Valley National Bank</td>
-                              <td>Sr. Analyst, Business Management</td>
-                              <td><span class="appl-statusPill appl-status-applied"><span class="dot" aria-hidden="true"></span>Applied</span></td>
-                              <td class="product-preview__date">2d ago</td>
-                            </tr>
-                            <tr>
-                              <td>Arch</td>
-                              <td>Data Quality Analyst</td>
-                              <td><span class="appl-statusPill appl-status-rejected"><span class="dot" aria-hidden="true"></span>Rejected</span></td>
-                              <td class="product-preview__date">3d ago</td>
-                            </tr>
-                            <tr>
-                              <td>Greenhouse Labs</td>
-                              <td>Front End Web Application Developer</td>
-                              <td><span class="appl-statusPill appl-status-under_review"><span class="dot" aria-hidden="true"></span>Under review</span></td>
-                              <td class="product-preview__date">4d ago</td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </div>
-                    </article>
-                  </div>
+          <section class="platforms" aria-labelledby="platforms-title">
+            <h2 class="home-hero-platforms__title" id="platforms-title">Tracks application emails from the platforms you already use</h2>
+            <div class="home-hero-platforms__marquee" data-marquee>
+              <div class="home-hero-platforms__track" data-marquee-track>
+                <div class="home-hero-platforms__group">
+                  <span class="home-hero-platforms__logo" style="--logo-h: 27px"><img src="/landing/img/linkedin.webp" alt="LinkedIn" width="360" height="90" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 27px"><img src="/landing/img/indeed.webp" alt="Indeed" width="359" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 38px; --tone: 0.72"><img src="/landing/img/workday.webp" alt="Workday" width="240" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 28px; --tone: 0.72"><img src="/landing/img/greenhouse.webp" alt="Greenhouse" width="360" height="81" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 23px; --tone: 0.74"><img src="/landing/img/glassdoor.webp" alt="Glassdoor" width="360" height="71" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 28px"><img src="/landing/img/ziprecruiter.webp" alt="ZipRecruiter" width="360" height="79" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 20px; --tone: 0.8"><img src="/landing/img/monster.webp" alt="Monster" width="360" height="60" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 32px"><img src="/landing/img/dice.webp" alt="Dice" width="191" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 34px"><img src="/landing/img/builtin.webp" alt="Built In" width="222" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 42px"><img src="/landing/img/showbizjobs.webp" alt="ShowbizJobs" width="189" height="96" loading="lazy" /></span>
+                </div>
+                <div class="home-hero-platforms__group" aria-hidden="true">
+                  <span class="home-hero-platforms__logo" style="--logo-h: 27px"><img src="/landing/img/linkedin.webp" alt="" width="360" height="90" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 27px"><img src="/landing/img/indeed.webp" alt="" width="359" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 38px; --tone: 0.72"><img src="/landing/img/workday.webp" alt="" width="240" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 28px; --tone: 0.72"><img src="/landing/img/greenhouse.webp" alt="" width="360" height="81" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 23px; --tone: 0.74"><img src="/landing/img/glassdoor.webp" alt="" width="360" height="71" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 28px"><img src="/landing/img/ziprecruiter.webp" alt="" width="360" height="79" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 20px; --tone: 0.8"><img src="/landing/img/monster.webp" alt="" width="360" height="60" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 32px"><img src="/landing/img/dice.webp" alt="" width="191" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 34px"><img src="/landing/img/builtin.webp" alt="" width="222" height="96" loading="lazy" /></span>
+                  <span class="home-hero-platforms__logo" style="--logo-h: 42px"><img src="/landing/img/showbizjobs.webp" alt="" width="189" height="96" loading="lazy" /></span>
                 </div>
               </div>
-            </section>
             </div>
+            <p class="home-hero-platforms__note">Works with emails from these platforms. Not affiliated with or endorsed by them.</p>
           </section>
-
-          <section class="landing-section landing-section-blue landing-section-setup">
-            <div class="landing-section__inner page-wrap">
-            <section class="info-section info-section--how" id="how-it-works">
-              <div class="info-section__panel surface-card reveal" data-reveal>
-                <div class="info-section__grid info-section__grid--steps">
-                  <div class="info-section__left">
-                    <p class="info-section__kicker">Get started in minutes</p>
-                    <h2>Set up your inbox in minutes</h2>
-                    <p class="info-section__lead">Set up once and Applictus keeps every application update organized automatically.</p>
-                    <span class="info-time-pill">Time to set up: ~2 minutes</span>
-                    <ul class="info-workflow-points">
-                      <li>No technical setup required</li>
-                      <li>Works with Gmail and most email providers</li>
-                      <li>You control which emails get forwarded</li>
-                    </ul>
-                    <div class="info-after-setup">
-                      <h3>What happens after setup</h3>
-                      <ul>
-                        <li>Forwarded job emails are organized automatically.</li>
-                        <li>New updates appear in your timeline.</li>
-                        <li>You can adjust forwarding anytime.</li>
-                      </ul>
-                    </div>
-                  </div>
-                  <div class="info-section__right">
-                    <div class="how-stepper-meta setup-video-header">
-                      <p class="how-stepper-meta__label">One-time setup</p>
-                      <p class="how-stepper-meta__copy">Watch the setup walkthrough and see how Applictus connects to your inbox.</p>
-                    </div>
-                    <div class="setup-video-card">
-                      <a
-                        class="setup-video-preview"
-                        href="https://youtu.be/T3BOqdSZAxw?si=aUx5YciaWhKL4UNL"
-                        target="_blank"
-                        rel="noopener"
-                        data-setup-video-open
-                        data-video-url="https://youtu.be/T3BOqdSZAxw?si=aUx5YciaWhKL4UNL"
-                        aria-label="Watch Applictus setup walkthrough video"
-                      >
-                        <span class="setup-video-preview__badge">2-minute walkthrough</span>
-                        <span class="setup-video-preview__scene">
-                          <img
-                            class="setup-video-preview__image"
-                            src="/setup-video-thumbnail.png"
-                            alt="Applictus setup walkthrough video"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <span class="setup-video-preview__play">
-                            <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                              <path d="M9 7.5v9l7-4.5-7-4.5Z" />
-                            </svg>
-                          </span>
-                        </span>
-                      </a>
-                      <div class="setup-video-copy">
-                        <h3>Watch setup walkthrough</h3>
-                        <p>Connect Gmail forwarding once, then Applictus keeps your timeline updated.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </section>
-            </div>
-          </section>
-
-          <section class="landing-section landing-section-white landing-section-security">
-            <div class="landing-section__inner page-wrap">
-            <section class="home-panel home-panel-permissions reveal" data-reveal>
-              <div class="security-trust-grid">
-                <div class="security-trust-main">
-                  <header class="home-panel-head">
-                    <span class="home-panel-badge home-panel-badge-lock" aria-hidden="true">
-                      <svg viewBox="0 0 24 24" role="img" aria-label="Lock">
-                        <path
-                          d="M7.5 10V8.2A4.5 4.5 0 0 1 12 3.7a4.5 4.5 0 0 1 4.5 4.5V10m-9 0h9a1.8 1.8 0 0 1 1.8 1.8v6.5A1.8 1.8 0 0 1 16.5 20h-9a1.8 1.8 0 0 1-1.8-1.8v-6.5A1.8 1.8 0 0 1 7.5 10Z"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="1.6"
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                        />
-                      </svg>
-                    </span>
-                    <div class="home-panel-copy">
-                      <h2>Secure sign-in with minimal permissions</h2>
-                      <p>Built with clear boundaries from day one.</p>
-                    </div>
-                  </header>
-                  <p class="security-trust-lead">Authentication and inbox forwarding stay separate, so account access remains secure while tracking stays reliable.</p>
-                  <div class="security-signin-card">
-                    <p class="security-signin-title">Google Sign-In</p>
-                    <p class="security-signin-copy">Used only to verify your identity and create your account.</p>
-                  </div>
-                </div>
-                <ul class="home-check-list security-trust-list">
-                  <li class="security-trust-item"><span class="home-check" aria-hidden="true">✓</span><span>No Gmail inbox access or reading permissions.</span></li>
-                  <li class="security-trust-item"><span class="home-check" aria-hidden="true">✓</span><span>Google is used only for authentication.</span></li>
-                  <li class="security-trust-item"><span class="home-check" aria-hidden="true">✓</span><span>Your data flows through controlled forwarding &mdash; not direct inbox access.</span></li>
-                </ul>
-              </div>
-            </section>
-            </div>
-          </section>
-
-          <section class="landing-section landing-section-faq">
-            <div class="landing-section__inner page-wrap">
-            <section class="home-panel home-panel-faq reveal" aria-labelledby="faq-title" data-reveal>
-              <div class="home-faq-layout">
-                <header class="home-faq-head">
-                  <p class="home-faq-label">FAQ</p>
-                  <h2 id="faq-title">Frequently asked questions</h2>
-                  <p>Answers to common questions about setup, privacy, and automatic job application tracking.</p>
-                </header>
-                <div class="home-faq-list">
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">Does Applictus have access to my Gmail inbox?</summary>
-                    <div class="home-faq-answer">
-                      <p>No. Applictus does not request Gmail inbox read permissions. Google is used only for authentication. Job updates are received through forwarding that you control and can disable at any time.</p>
-                    </div>
-                  </details>
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">What job boards does Applictus support?</summary>
-                    <div class="home-faq-answer">
-                      <p>Applictus works with job-related emails from virtually any job board, company career site, or hiring platform. If application updates arrive in your inbox, Applictus can organize them into your application timeline.</p>
-                    </div>
-                  </details>
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">How does Applictus track my applications?</summary>
-                    <div class="home-faq-answer">
-                      <p>Applictus automatically organizes forwarded job emails into a timeline of applications, interviews, offers, rejections, and other hiring updates.</p>
-                    </div>
-                  </details>
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">Can Applictus detect interview requests?</summary>
-                    <div class="home-faq-answer">
-                      <p>Yes. Applictus can identify interview invitations, assessments, recruiter outreach, offers, rejections, and other hiring events from supported job-related emails.</p>
-                    </div>
-                  </details>
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">Can I stop forwarding emails anytime?</summary>
-                    <div class="home-faq-answer">
-                      <p>Yes. You remain in control of your forwarding settings and can disable forwarding whenever you choose.</p>
-                    </div>
-                  </details>
-                  <details class="home-faq-item" name="landing-faq">
-                    <summary class="home-faq-question">Is Applictus free?</summary>
-                    <div class="home-faq-answer">
-                      <p>Yes. Applictus offers a free plan so you can start organizing your job search without paying upfront. Upgrade only if you need additional tracking capacity.</p>
-                    </div>
-                  </details>
-                </div>
-              </div>
-            </section>
-            </div>
-          </section>
-
-          <section class="landing-section landing-section-cta">
-            <div class="landing-section__inner page-wrap">
-            <section class="home-panel home-panel-cta reveal" data-reveal>
-              <h2>Stop missing important job updates</h2>
-              <p>Set up your inbox once and stay on top of every opportunity automatically.</p>
-              <div class="home-cta-row">
-                <a class="btn btn-bevel btn-primary" href="/app">Start tracking your applications</a>
-                <a class="btn btn-bevel btn-secondary" href="/app">Login</a>
-              </div>
-            </section>
-            </div>
-          </section>
-        </section>
-      </main>
-
-      <footer class="app-footer" role="contentinfo">
-        <div class="app-footer-inner">
-          <div class="app-footer-copy">© 2026 Applictus</div>
-          <nav class="app-footer-links" aria-label="Legal and contact links">
-            <a class="app-footer-link" href="/contact">CONTACT</a>
-            <span class="app-footer-sep" aria-hidden="true">·</span>
-            <a class="app-footer-link" href="/privacy">PRIVACY</a>
-            <span class="app-footer-sep" aria-hidden="true">·</span>
-            <a class="app-footer-link" href="/terms">TERMS</a>
-          </nav>
         </div>
-      </footer>
-    </div>
+      </section>
+
+      <section class="demo" id="how" aria-labelledby="demo-title">
+        <div class="wrap">
+          <div class="sec-head sec-head--split">
+            <h2 id="demo-title">One email in. One&nbsp;record updated.</h2>
+            <p>Follow one application from confirmation to outcome. Pick an email to see what Applictus reads and why the status changes.</p>
+          </div>
+          <div class="demo-frame"><div class="demo-app">
+            <div class="demo-app__bar">
+              <span class="demo-app__label" aria-hidden="true">Incoming email</span>
+              <div class="demo-tabs" role="group" aria-label="Choose a sample email" data-demo-tabs>
+                <button type="button" class="demo-tab demo-tab--applied" data-demo="applied" aria-pressed="false">Confirmation</button>
+                <button type="button" class="demo-tab demo-tab--interview" data-demo="interview" aria-pressed="true">Interview request</button>
+                <button type="button" class="demo-tab demo-tab--offer" data-demo="offer" aria-pressed="false">Offer</button>
+                <button type="button" class="demo-tab demo-tab--rejected" data-demo="rejected" aria-pressed="false">Rejection</button>
+              </div>
+              <span class="demo-app__note">Sample data</span>
+            </div>
+            <div class="demo-stage" data-demo-stage data-status="interview">
+              <svg class="demo-wires" data-demo-wires aria-hidden="true"></svg>
+              <article class="demo-mail" aria-label="Sample email" data-demo-mail>
+                <header>
+                  <h3 data-demo-subject>Next step for your application</h3>
+                  <p><b>Halden Labs Careers</b> <span data-demo-date>Mar 12</span></p>
+                  <p class="demo-mail__to">Forwarded to <code>jordan@mail.applictus.com</code></p>
+                </header>
+                <div class="demo-mail__body" data-demo-body><p>Hi Jordan,</p><p>Thanks for applying to <mark data-f="company">Halden Labs</mark>. We enjoyed reading your application for the <mark data-f="role">Data Analyst</mark> role, and <mark data-f="status">we would like to schedule an interview</mark>.</p><p>Are you free on Tuesday or Wednesday afternoon?</p></div>
+                <ul class="demo-mail__key" aria-label="Highlighted in this email"><li data-f="company">Company</li><li data-f="role">Role</li><li data-f="status">Status</li></ul>
+              </article>
+              <div class="demo-record" data-demo-record>
+                <div class="demo-record__top"><b>Application record</b></div>
+                <dl class="demo-fields">
+                  <div data-field="company" data-f="company"><dt>Company</dt><dd><span class="demo-value">Halden Labs</span></dd></div>
+                  <div data-field="role" data-f="role"><dt>Role</dt><dd><span class="demo-value">Data Analyst</span></dd></div>
+                  <div data-field="status" data-f="status"><dt>Status</dt><dd data-demo-status><span class="pill pill--interview">Interview requested</span></dd></div>
+                </dl>
+                <h3 class="demo-record__sub">Timeline</h3>
+                <ol class="demo-timeline" data-demo-timeline>
+                  <li style="--c: var(--st-interview)"><time>Mar 12</time><div><b>Interview requested</b><span>Matched &ldquo;we would like to schedule an interview&rdquo;</span></div></li>
+                  <li style="--c: var(--st-applied)"><time>Mar 3</time><div><b>Applied</b><span>Matched &ldquo;received your application&rdquo;</span></div></li>
+                  <li class="is-next"><time></time><div><span>The next email about this role joins here</span></div></li>
+                </ol>
+              </div>
+            </div>
+            <dl class="kpis kpis--demo" aria-label="Sample dashboard totals">
+                <div class="kpi kpi--total"><dt>Total</dt><dd data-demo-kpi="total">12</dd></div>
+                <div class="kpi kpi--applied"><dt>Applied</dt><dd data-demo-kpi="applied">6</dd></div>
+                <div class="kpi kpi--interview"><dt>Interviews</dt><dd data-demo-kpi="interview">2</dd></div>
+                <div class="kpi kpi--offer"><dt>Offers</dt><dd data-demo-kpi="offer">1</dd></div>
+                <div class="kpi kpi--rejected"><dt>Rejected</dt><dd data-demo-kpi="rejected">3</dd></div>
+            </dl>
+          </div></div>
+          <p class="sr-only" aria-live="polite" data-demo-live></p>
+        </div>
+      </section>
+
+      <section class="setup" id="how-it-works" aria-labelledby="setup-title">
+        <div class="wrap">
+          <div class="setup-top">
+            <div class="setup-copy">
+              <h2 id="setup-title">Set up forwarding once. It takes a few minutes in Gmail.</h2>
+              <p>Follow the guided steps in your account, or watch the whole thing first.</p>
+              <p class="setup-other"><b>Not on Gmail?</b> Other providers that can auto-forward mail can send to your address too. The guided steps are written for Gmail.</p>
+            </div>
+            <a class="video-card" href="https://youtu.be/T3BOqdSZAxw?si=aUx5YciaWhKL4UNL" target="_blank" rel="noopener" data-setup-video-open>
+              <span class="video-card__still"><img src="/landing/img/setup-walkthrough-1080.webp" srcset="/landing/img/setup-walkthrough-720.webp 720w, /landing/img/setup-walkthrough-1080.webp 1080w, /landing/img/setup-walkthrough-1672.webp 1672w" sizes="(max-width: 900px) 92vw, (max-width: 1240px) 48vw, 650px" alt="" width="1672" height="941" loading="lazy" decoding="async" /></span>
+              <span class="video-card__bar"><b>Watch the setup walkthrough</b><small>1 min 52 sec</small></span>
+            </a>
+          </div>
+          <ol class="steps" data-inview>
+            <li>
+              <h3>Create your account</h3>
+              <p>Sign up with Google or an email and password. You get your own forwarding address.</p>
+              <div class="step-ui" aria-hidden="true"><small>Sign up with</small><span class="step-ui__set"><b>Google</b><b>Email</b></span></div>
+            </li>
+            <li>
+              <h3>Turn on forwarding in Gmail</h3>
+              <p>Add that address in Gmail&rsquo;s forwarding settings, then paste in the ready-made filter so only job mail is sent. Gmail&rsquo;s confirmation code shows up in Applictus.</p>
+              <div class="step-ui" aria-hidden="true"><small>Gmail filter</small><span class="step-ui__set"><b>Job emails only</b><em>Forward</em></span></div>
+            </li>
+            <li>
+              <h3>Keep applying</h3>
+              <p>That&rsquo;s the end of setup. New job emails are forwarded as they arrive, and your dashboard catches up whenever you open it.</p>
+              <div class="step-ui" aria-hidden="true"><small>Halden Labs</small><span class="pill pill--interview">Interview requested</span></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="records" aria-labelledby="records-title">
+        <div class="wrap">
+          <div class="sec-head"><h2 id="records-title">Every application keeps its full history.</h2></div>
+          <div class="bento">
+            <article class="cell cell--life" data-inview>
+              <h3>Follow-ups join the right application</h3>
+              <p>The second and third email about a role are added to the application you already have, so its history stays in one place.</p>
+              <div class="life" role="img" aria-label="Example: three emails from Corvid Health on February 18, February 27 and March 14 join one application, moving it from applied to interview requested to offer received.">
+                <div class="life-top"><span class="life-top__name"><b>Corvid Health</b><span>IT Support Specialist</span></span><span class="pill pill--offer">Offer received</span></div>
+                <ol class="life-steps">
+                  <li style="--c: var(--st-offer)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><time>Mar 14</time><b>Offer received</b><span>Your offer letter</span><q>pleased to offer you</q></li>
+                  <li style="--c: var(--st-interview)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><time>Feb 27</time><b>Interview requested</b><span>Are you free this week?</span><q>schedule an interview</q></li>
+                  <li style="--c: var(--st-applied)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><time>Feb 18</time><b>Applied</b><span>Thanks for applying</span><q>received your application</q></li>
+                </ol>
+              </div>
+            </article>
+            <article class="cell cell--fix" data-inview>
+              <h3>You have the final say</h3>
+              <p>Automatic sorting won&rsquo;t always be right. Change a status, fix a title, add a note, or add an application yourself.</p>
+              <div class="fix" role="img" aria-label="Example: changing an application's status from a menu of Applied, Interview requested, Offer received, Rejected and Ghosted.">
+                <div class="fix-field"><small>Status</small><b>Interview requested</b></div>
+                <ul class="fix-menu"><li style="--c: var(--st-applied)">Applied</li><li class="is-picked" style="--c: var(--st-interview)">Interview requested</li><li style="--c: var(--st-offer)">Offer received</li><li style="--c: var(--st-rejected)">Rejected</li><li style="--c: var(--st-ghosted)">Ghosted</li></ul>
+              </div>
+            </article>
+            <article class="cell cell--find" data-inview>
+              <h3>Find any application quickly</h3>
+              <p>Search by company or role, filter by status, sort by latest activity, and archive the ones you&rsquo;re done with.</p>
+              <div class="find" role="img" aria-label="Example: searching for analyst narrows twelve applications to three.">
+                <div class="find-bar"><svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>analyst</span><small>3 of 12</small></div>
+                <div class="find-row"><b>Halden Labs</b><span>Data <em>Analyst</em></span><span class="pill pill--interview">Interview requested</span></div>
+                <div class="find-row"><b>Northfield Supply</b><span>Operations <em>Analyst</em></span><span class="pill pill--applied">Applied</span></div>
+                <div class="find-row"><b>Larkfield Bank</b><span>Risk <em>Analyst</em></span><span class="pill pill--rejected">Rejected</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy" id="privacy-model" data-dark aria-labelledby="privacy-title">
+        <div class="wrap privacy-grid">
+          <div class="privacy-copy">
+            <h2 id="privacy-title">Your inbox stays&nbsp;yours.</h2>
+            <p class="privacy-lede">Applictus receives the emails you forward, without access to your Gmail inbox.</p>
+            <dl class="facts">
+              <div><dt>No Gmail permission</dt><dd>Signing in with Google shares your basic profile and email address, nothing more.</dd></div>
+              <div><dt>A rule you control</dt><dd>Your email provider forwards what matches. We store those emails, including their content, to build your timeline.</dd></div>
+              <div><dt>Stop whenever you want</dt><dd>Turn the rule off in your email settings and nothing further arrives.</dd></div>
+            </dl>
+            <p class="privacy-more"><a class="text-link" href="/privacy">Read the privacy policy</a></p>
+          </div>
+          <div class="vault" data-vault role="group" aria-label="Example with sample emails: how a forwarding rule works">
+            <svg class="vault-wires" data-vault-wires aria-hidden="true"></svg>
+            <div class="vault-inbox">
+              <p class="vault-head"><b>Your inbox</b><span class="vault-lock"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 9h10v7.5H5zM7 9V6.5a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>Applictus has no access</span></p>
+              <ul class="vault-list">
+                <li class="vault-mail vault-mail--job" data-vault-mail="interview"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Interview invitation</b><small>Halden Labs</small><span class="vault-mail__fate">Forwarded</span></li>
+                <li class="vault-mail" data-vault-mail=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Dinner on Friday?</b><small>Maya</small><span class="vault-mail__fate">Stays here</span></li>
+                <li class="vault-mail vault-mail--job" data-vault-mail="offer"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Your offer letter</b><small>Corvid Health</small><span class="vault-mail__fate">Forwarded</span></li>
+                <li class="vault-mail" data-vault-mail=""><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5h14v9H3zM3.4 6l6.6 5 6.6-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><b>Your March statement</b><small>Your bank</small><span class="vault-mail__fate">Stays here</span></li>
+              </ul>
+            </div>
+            <button class="vault-gate" type="button" role="switch" aria-checked="true" data-vault-gate disabled>Your forwarding rule<i aria-hidden="true"></i></button>
+            <div class="vault-app">
+              <p class="vault-head"><img src="/Applictus_logo.png" alt="" width="239" height="239" loading="lazy" /><b>Applictus</b><span>Sample data</span></p>
+              <ul>
+                <li data-vault-record="interview" style="--c: var(--st-interview)"><b>Halden Labs</b><span class="pill pill--interview">Interview requested</span></li>
+                <li data-vault-record="offer" style="--c: var(--st-offer)"><b>Corvid Health</b><span class="pill pill--offer">Offer received</span></li>
+              </ul>
+              <p class="vault-note" aria-live="polite" data-vault-note data-off="Rule off. Nothing new arrives, and what you&rsquo;ve tracked stays.">Only what your rule forwards arrives here.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq home-panel-faq" id="faq" aria-labelledby="faq-title">
+        <div class="wrap home-faq-layout">
+          <header class="home-faq-head">
+            <h2 id="faq-title">Frequently asked questions</h2>
+            <p>Something else on your mind? <a href="/contact">Contact us</a>.</p>
+          </header>
+          <div class="home-faq-list" data-faq>
+            <details class="home-faq-item" name="landing-faq" open>
+              <summary class="home-faq-question">Does Applictus have access to my Gmail inbox?</summary>
+              <div class="home-faq-answer"><p>No. Applictus never asks for permission to read your Gmail. Signing in with Google shares your basic profile and email address, nothing more. Job updates reach Applictus only when your email provider forwards them, and you control that forwarding.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">What happens to the emails I forward?</summary>
+              <div class="home-faq-answer"><p>Applictus stores the emails you forward, including their content, and uses them to work out the company, role and status for each application. Emails you don’t forward never reach us. The <a href="/privacy">privacy policy</a> covers this in full.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">What job boards does Applictus support?</summary>
+              <div class="home-faq-answer"><p>Applictus reads the email, so it isn’t tied to one job board. Confirmations and updates from boards such as LinkedIn and Indeed, hiring systems such as Workday and Greenhouse, and company career sites can all be tracked once they’re forwarded.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">How does Applictus track my applications?</summary>
+              <div class="home-faq-answer"><p>Each forwarded email is checked for a company, a role and a status: applied, interview, offer or rejection. Applictus then creates an application or updates the one it belongs to, and adds the email to that application’s timeline. If something is sorted wrongly, you can correct it.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">Can Applictus detect interview requests?</summary>
+              <div class="home-faq-answer"><p>Usually, yes. When Applictus recognizes an interview request in a forwarded email, it moves the application to Interview requested and, where it can, shows the wording it matched. If it misses one, you can change the status yourself.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">Can I stop forwarding emails anytime?</summary>
+              <div class="home-faq-answer"><p>Yes. Turn off the forwarding rule in your email settings and nothing further is sent to Applictus. The applications you’ve already tracked stay on your dashboard.</p></div>
+            </details>
+            <details class="home-faq-item" name="landing-faq">
+              <summary class="home-faq-question">Is Applictus free?</summary>
+              <div class="home-faq-answer"><p>Yes. Applictus offers a free plan so you can start organizing your job search without paying upfront. It covers 50 tracked updates a month, where an update is one job email. Upgrade only if you need more.</p></div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="closing" data-dark aria-labelledby="closing-title">
+        <div class="wrap">
+          <div class="closing-copy">
+            <h2 id="closing-title">Spend your time on the interview, not the spreadsheet.</h2>
+            <p>Set up forwarding once and let your job emails do the rest.</p>
+            <div class="cta-row">
+              <a class="btn btn--primary" href="/app">Start tracking your applications</a>
+              <a class="btn btn--secondary" href="/app">Login</a>
+            </div>
+          </div>
+          <ul class="filed" aria-hidden="true">
+            <li><b>Pinemark Studio</b><small>Account Manager</small><span class="pill pill--rejected">Rejected</span></li>
+            <li><b>Corvid Health</b><small>IT Support Specialist</small><span class="pill pill--offer">Offer received</span></li>
+            <li><b>Halden Labs</b><small>Data Analyst</small><span class="pill pill--interview">Interview requested</span></li>
+            <li><b>Northfield Supply</b><small>Operations Analyst</small><span class="pill pill--applied">Applied</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <div class="wrap app-footer-inner">
+        <div class="app-footer-copy">© 2026 Applictus</div>
+        <nav class="app-footer-links" aria-label="Footer">
+          <a class="app-footer-link" href="/blog">Blog</a>
+          <a class="app-footer-link" href="/contact">Contact</a>
+          <a class="app-footer-link" href="/privacy">Privacy</a>
+          <a class="app-footer-link" href="/terms">Terms</a>
+        </nav>
+      </div>
+    </footer>
     <script src="/analytics.js?v=1" defer></script>
-    <script type="module" src="/home.js?v=12"></script>
   </body>
 </html>

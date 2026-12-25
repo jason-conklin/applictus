@@ -1,0 +1,39 @@
+<section class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-copy">
+      <h1 id="contact-title">Contact</h1>
+      <p class="lede">Need help, have feedback, or want to report a bug? Send a note and I’ll get back to you.</p>
+      <h2>You may find it here</h2>
+      <ul class="contact-links">
+        <li><a href="/#how-it-works">Set up forwarding</a><span>The steps, with a video walkthrough.</span></li>
+        <li><a href="/blog/how-to-use-gmail-filters-for-job-applications">Forward only job emails</a><span>Gmail filters you can copy.</span></li>
+        <li><a href="/#faq">Common questions</a><span>Plans, privacy and what Applictus detects.</span></li>
+      </ul>
+      <p class="contact-data">To ask for your account or data to be deleted, use this form. The <a href="/privacy#your-controls">Privacy Policy</a> lists what you can change yourself.</p>
+    </div>
+
+    <form class="contact-form" id="contact-form" method="post" novalidate>
+      <h2>Send a message</h2>
+      <p class="form-status" id="contact-status" role="status" tabindex="-1" hidden></p>
+      <p class="form-alert" id="contact-alert" role="alert" hidden></p>
+      <div class="field">
+        <label for="contact-name">Name</label>
+        <input id="contact-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="contact-name-error" />
+        <p class="field-error" id="contact-name-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="contact-email">Email</label>
+        <input id="contact-email" name="email" type="email" autocomplete="email" required maxlength="254" aria-describedby="contact-email-error" />
+        <p class="field-error" id="contact-email-error" hidden></p>
+      </div>
+      <div class="field">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="7" required maxlength="4000" aria-describedby="contact-message-error"></textarea>
+        <p class="field-error" id="contact-message-error" hidden></p>
+      </div>
+      <button class="btn btn--primary" type="submit">Send message</button>
+    </form>
+    <noscript><p class="contact-noscript">The contact form needs JavaScript. Turn it on in your browser and reload this page to send a message.</p></noscript>
+  </div>
+</section>
+<script type="module" src="/landing/contact.js?v=1"></script>

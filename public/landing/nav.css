@@ -1,0 +1,81 @@
+/* The navigation bar on every public page: landing, blog, and the privacy, terms and contact views in the app shell.
+   The app shell has its own stylesheet, so the bar carries its own copies of the few tokens it needs. */
+
+@font-face { font-family: 'Geist'; src: url('/landing/fonts/geist.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
+/* Subset holding only the letters of "Applictus". */
+@font-face { font-family: 'Applictus Wordmark'; src: url('/landing/fonts/montserrat-wordmark.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+.site-nav {
+  --ink: #060c24; --navy: #0d1a45; --white: #fff; --mist: #f6f8fc; --line: #e0e5ef;
+  --blue: #1850dc; --blue-deep: #1240b4;
+  --sans: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ring: #fff;
+}
+.site-nav[hidden] { display: none; }
+.site-nav.is-light { --ring: var(--blue-deep); }
+
+.site-nav { position: fixed; z-index: 50; top: 14px; left: 50%; width: min(1264px, 100% - 2 * clamp(10px, 2.6vw, 36px)); transform: translateX(-50%); display: flex; align-items: center; gap: 28px; min-height: 60px; margin: 0; padding: 9px 10px 9px 12px; border: 0; border-radius: 14px; background: #101d4a; box-shadow: 0 0 0 1px #26366c, 0 10px 22px -10px rgba(0, 2, 16, 0.55); color: #f5f8ff; font: 400 1rem/1.55 var(--sans); transition: color 0.35s; }
+.site-nav::before { content: ''; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--white); box-shadow: 0 0 0 1px rgba(26, 42, 100, 0.08), 1px 2px 4px -1px rgba(26, 42, 100, 0.09), 4px 8px 16px -8px rgba(26, 42, 100, 0.16); opacity: 0; transition: opacity 0.35s; }
+.site-nav.is-light { color: var(--ink); box-shadow: none; }
+.site-nav.is-light::before { opacity: 1; }
+.site-nav :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; border-radius: 4px; }
+
+.site-nav .home-brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font: 700 1.125rem/1 'Applictus Wordmark', 'Montserrat', var(--sans); letter-spacing: -0.01em; }
+.site-nav .home-brand img { width: 40px; height: 40px; padding: 4px; border-radius: 9px; background: var(--white); }
+.site-nav .home-nav-panel { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.site-nav :is(.home-nav-sections, .home-nav-actions) { display: flex; align-items: center; gap: 4px; }
+.site-nav .home-nav-actions { margin-left: auto; }
+.site-nav .home-link { padding: 10px 12px; border: 0; border-radius: 8px; color: inherit; font-size: 0.9375rem; font-weight: 500; line-height: 1.55; text-decoration: none; opacity: 0.86; transition: opacity 0.2s, background-color 0.2s; }
+.site-nav .home-link:hover { opacity: 1; background: rgba(110, 140, 225, 0.14); }
+.site-nav .home-link[aria-current] { opacity: 1; background: #e8eefb; color: var(--blue-deep); }
+
+.site-nav .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin: 0; padding: 0 16px; border: 1px solid transparent; border-radius: 8px; box-shadow: none; font: 600 0.9375rem/1.2 var(--sans); letter-spacing: -0.01em; text-align: center; text-decoration: none; text-shadow: none; white-space: nowrap; cursor: pointer; transition: background-color 0.2s, border-color 0.2s, color 0.2s, transform 0.2s var(--out); }
+.site-nav .btn.btn::before, .site-nav .btn.btn::after { content: none; }
+.site-nav .btn:hover { transform: none; filter: none; box-shadow: none; }
+.site-nav .btn:active { transform: translateY(1px); }
+.site-nav .btn--primary { background: var(--white); color: var(--navy); }
+.site-nav .btn--primary:hover { background: #dbe5fd; }
+.site-nav .btn--secondary { background: transparent; border-color: rgba(214, 226, 255, 0.4); color: var(--white); }
+.site-nav .btn--secondary:hover { border-color: var(--white); background: rgba(214, 226, 255, 0.1); }
+.site-nav.is-light .btn--primary { background: var(--blue); color: var(--white); }
+.site-nav.is-light .btn--primary:hover { background: var(--blue-deep); }
+.site-nav.is-light .btn--secondary { background: var(--white); border-color: #c9d2e4; color: #0a1430; }
+.site-nav.is-light .btn--secondary:hover { border-color: #93a3c6; background: var(--mist); }
+.site-nav .home-nav-actions .btn { margin-left: 8px; }
+.site-nav :is(.home-nav-cta, .home-nav-toggle) { display: none; }
+
+@media (max-width: 900px) {
+  .site-nav { gap: 8px; min-height: 58px; padding: 6px 6px 6px 10px; }
+  .site-nav .home-nav-cta { display: inline-flex; margin-left: auto; }
+  .site-nav .home-nav-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin: 0; padding: 0; border: 0; box-shadow: none; font-weight: 400; border-radius: 8px; background: none; color: inherit; cursor: pointer; }
+  .home-nav-toggle i, .home-nav-toggle i::before { display: block; width: 20px; height: 2px; background: currentColor; transition: transform 0.25s var(--out); }
+  .home-nav-toggle i { transform: translateY(-4px); } .home-nav-toggle i::before { content: ''; transform: translateY(8px); }
+  .home-nav-toggle[aria-expanded='true'] i { transform: rotate(45deg); }
+  .home-nav-toggle[aria-expanded='true'] i::before { transform: rotate(-90deg); }
+  .site-nav .home-nav-panel { position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 4px; padding: 10px; border-radius: 14px; --ring: var(--blue-deep); background: var(--white); color: var(--ink); box-shadow: 0 0 0 1px rgba(26, 42, 100, 0.07), 10px 20px 44px -24px rgba(26, 42, 100, 0.28); max-height: calc(100dvh - 92px); overflow-y: auto; }
+  html:not(.no-js) .site-nav .home-nav-panel:not(.is-open), .no-js .site-nav .home-nav-toggle { display: none; }
+  .site-nav :is(.home-nav-sections, .home-nav-actions) { display: grid; gap: 0; }
+  /* In the menu, Blog joins the other links and the line separates them from the two buttons. */
+  .site-nav .home-nav-panel { gap: 0; }
+  .site-nav .home-nav-actions { margin-left: 0; grid-template-columns: 1fr 1fr; gap: 0 8px; }
+  .site-nav .home-nav-actions .home-link { position: relative; grid-column: 1 / -1; margin-bottom: 9px; }
+  .site-nav .home-nav-actions .home-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 1px; background: var(--line); }
+  .site-nav .home-link { padding: 13px 12px; font-size: 1.0625rem; opacity: 1; }
+  .site-nav .home-nav-actions .btn { margin: 6px 0 0; }
+  .site-nav .home-nav-panel .btn--primary { background: var(--blue); color: var(--white); }
+  .site-nav .home-nav-panel .btn--secondary { background: var(--white); border-color: #c9d2e4; color: var(--ink); }
+
+  /* Without JS there is no menu button, so the links sit in a second row of the bar. */
+  .no-js .site-nav { position: absolute; flex-wrap: wrap; }
+  .no-js .site-nav .home-nav-panel { position: static; flex: 1 0 100%; flex-flow: row wrap; padding: 0; overflow: visible; background: none; box-shadow: none; color: inherit; }
+  .no-js .site-nav :is(.home-nav-sections, .home-nav-actions) { display: flex; padding: 0; border: 0; }
+  .no-js .site-nav .home-nav-actions .btn--primary { display: none; }
+  .no-js .site-nav .home-link { padding: 11px 8px; font-size: 0.9375rem; }
+  .no-js .site-nav .home-nav-actions .home-link { margin: 0; }
+  .no-js .site-nav .home-nav-actions .home-link::after { content: none; }
+  .no-js .site-nav .home-nav-panel .btn--secondary { margin: 0; }
+}
+@media (max-width: 680px) { .site-nav .btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .site-nav, .site-nav *, .site-nav::before, .site-nav *::before { transition-duration: 0.01ms !important; } }
+@media (forced-colors: active) { .home-nav-toggle i, .home-nav-toggle i::before { background: ButtonText; } }

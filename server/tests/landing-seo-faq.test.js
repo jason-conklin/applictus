@@ -44,48 +44,50 @@ function assertHomepageSocialMetadata(html) {
   assert.equal((html.match(/name="twitter:image"/g) || []).length, 1);
 }
 
+// One bar on every public page.
+function publicNavigation(html) {
+  const bars = html.match(/<header class="home-nav[\s\S]*?<\/header>/g) || [];
+  assert.equal(bars.length, 1);
+  return bars[0].replace(/href="\/#/g, 'href="#');
+}
+
 function assertTopNavigation(html) {
-  const navBlocks = [...html.matchAll(/<div class="home-nav-actions">([\s\S]*?)<\/div>/g)].map(
-    (match) => match[1]
+  const nav = publicNavigation(html);
+  const [sections, actions] = ['sections', 'actions'].map(
+    (side) => nav.match(new RegExp(`<div class="home-nav-${side}">([\\s\\S]*?)<\\/div>`))[1]
   );
-  assert.ok(navBlocks.length > 0);
-  for (const nav of navBlocks) {
-    assert.match(nav, /<a class="home-link" href="\/about">About<\/a>/);
-    assert.match(nav, /<a class="home-link" href="\/blog">Blog<\/a>/);
-    assert.match(nav, /<a class="btn btn--secondary btn--sm" href="\/app">Login<\/a>/);
-    assert.match(nav, /<a class="btn btn--primary btn--sm" href="\/app">Sign up<\/a>/);
-    assert.doesNotMatch(nav, /href="\/privacy"|href="\/terms"/);
-  }
+  assert.deepEqual(
+    [...sections.matchAll(/>([^<>]+)<\/a>/g)].map((match) => match[1]),
+    ['How it works', 'Setup', 'FAQ']
+  );
+  assert.match(actions, /^\s*<a class="home-link" href="\/blog">Blog<\/a>\s*<a class="btn btn--secondary btn--sm" href="\/app">Login<\/a>\s*<a class="btn btn--primary btn--sm" href="\/app">Sign up<\/a>\s*$/);
+  assert.doesNotMatch(nav, /href="\/privacy"|href="\/terms"|href="\/about"/);
 }
 
 function extractFooterLinks(html) {
   return html.match(/<nav class="app-footer-links"[^>]*>([\s\S]*?)<\/nav>/)?.[1] || '';
 }
 
-function extractView(html, viewId) {
-  return html.match(new RegExp(`<section class="view" id="${viewId}" hidden>([\\s\\S]*?)<\\/section>\\s*<section class="view"`, 'i'))?.[1] || '';
-}
-
 function assertTrimmedFooterLinks(html) {
   const footer = extractFooterLinks(html);
-  assert.match(footer, /<a class="app-footer-link" href="\/contact">CONTACT<\/a>/);
-  assert.match(footer, /<a class="app-footer-link" href="\/privacy">PRIVACY<\/a>/);
-  assert.match(footer, /<a class="app-footer-link" href="\/terms">TERMS<\/a>/);
-  assert.doesNotMatch(footer, /href="\/blog"|FREE TRACKERS|href="\/about"/);
+  assert.match(footer, /<a class="app-footer-link" href="\/contact">contact<\/a>/i);
+  assert.match(footer, /<a class="app-footer-link" href="\/privacy">privacy<\/a>/i);
+  assert.match(footer, /<a class="app-footer-link" href="\/terms">terms<\/a>/i);
+  assert.doesNotMatch(footer, /FREE TRACKERS|href="\/about"/);
 }
 
 function assertPlatformCarousel(html) {
   const platformLogos = [
-    ['/linkedin-logo.png', 'LinkedIn', 1280, 320],
-    ['/indeed-logo.png', 'Indeed', 960, 259],
-    ['/workday-logo.png', 'Workday', 1280, 513],
-    ['/greenhouse-logo.png', 'Greenhouse', 2208, 652],
-    ['/glassdoor-logo.png', 'Glassdoor', 960, 288],
-    ['/zip-logo.png', 'ZipRecruiter', 840, 224],
-    ['/monster-logo.png', 'Monster', 1200, 405],
-    ['/Dice_Logo.png', 'Dice', 1942, 1017],
-    ['/Built_In_Logo.png', 'Built In', 1017, 532],
-    ['/showbiz-logo.png', 'ShowbizJobs', 994, 522]
+    ['/landing/img/linkedin.webp', 'LinkedIn', 360, 90],
+    ['/landing/img/indeed.webp', 'Indeed', 359, 96],
+    ['/landing/img/workday.webp', 'Workday', 240, 96],
+    ['/landing/img/greenhouse.webp', 'Greenhouse', 360, 81],
+    ['/landing/img/glassdoor.webp', 'Glassdoor', 360, 71],
+    ['/landing/img/ziprecruiter.webp', 'ZipRecruiter', 360, 79],
+    ['/landing/img/monster.webp', 'Monster', 360, 60],
+    ['/landing/img/dice.webp', 'Dice', 191, 96],
+    ['/landing/img/builtin.webp', 'Built In', 222, 96],
+    ['/landing/img/showbizjobs.webp', 'ShowbizJobs', 189, 96]
   ];
   const groups = [...html.matchAll(/<div class="home-hero-platforms__group"[^>]*>([\s\S]*?)<\/div>/g)].map(
     (match) => match[1]
@@ -102,19 +104,37 @@ function assertPlatformCarousel(html) {
       new RegExp(`src="${src}" alt="" width="${width}" height="${height}" loading="lazy"`)
     );
   }
+  assert.match(html, /Not affiliated with or endorsed by them\./);
 }
 
-function assertPrivacyPolicy(html) {
-  const privacy = extractView(html, 'privacy-view');
-  assert.match(privacy, /<div class="privacy-page">/);
-  assert.match(privacy, /<section class="privacy-hero" aria-labelledby="privacy-title">/);
-  assert.match(privacy, /<h2 id="privacy-title">Privacy Policy<\/h2>/);
-  assert.match(privacy, /Last updated: June 2026/);
+function assertLandingFilesInSync() {
+  const sourceDir = path.join(rootDir, 'web', 'landing');
+  const files = fs.readdirSync(sourceDir, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile());
+  assert.ok(files.length > 0);
+  for (const entry of files) {
+    const file = path.join(entry.parentPath || entry.path, entry.name);
+    const published = path.join(rootDir, 'public', 'landing', path.relative(sourceDir, file));
+    assert.ok(fs.readFileSync(file).equals(fs.readFileSync(published)), `${entry.name} differs between web and public`);
+  }
+}
+
+// Each section has a heading, and the table of contents links to every one of them, in both of its forms.
+function assertLegalPage(html, title, [month, label], headings) {
+  assert.deepEqual(html.match(/<h1>.*?<\/h1>/g), [`<h1>${title}</h1>`]);
+  assert.ok(html.includes(`Last updated: <time datetime="${month}">${label}</time>`));
+  const prose = html.split('<div class="prose">')[1].split('</article>')[0];
+  const sections = [...prose.matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g)].map(([, id, text]) => ({ id, text }));
+  assert.deepEqual(sections.map((section) => section.text), headings);
+  assert.equal(new Set(sections.map((section) => section.id)).size, sections.length);
+  for (const { id, text } of sections) assert.equal(html.split(`<li><a href="#${id}">${text}</a></li>`).length, 3);
+}
+
+function assertPrivacyPolicy(privacy) {
   assert.match(privacy, /user-controlled forwarding, secure sign-in, and transparent job application tracking/);
   assert.match(privacy, /No full inbox access required/);
   assert.match(privacy, /User-controlled forwarding/);
   assert.match(privacy, /Data stays tied to your account/);
-  for (const heading of [
+  assertLegalPage(privacy, 'Privacy Policy', ['2026-12', 'December 2026'], [
     'Overview',
     'How Applictus receives job emails',
     'Information we collect',
@@ -126,12 +146,16 @@ function assertPrivacyPolicy(html) {
     'Third-party services',
     'Your controls',
     'Contact'
-  ]) {
-    assert.match(privacy, new RegExp(`<h3>${heading}<\\/h3>`));
-  }
+  ]);
   assert.match(privacy, /standard product workflow is forwarding-based/);
   assert.match(privacy, /Forwarded job-related emails sent to your Applictus address/);
   assert.match(privacy, /Derived application data such as company, role, status, timeline events, confidence, and explanation metadata/);
+  // The policy has to match what the site does: full emails are stored, visits are recorded, and pages load the Google Ads tag.
+  assert.match(privacy, /The full content of those forwarded emails, which we store/);
+  assert.match(privacy, /Site visit data: pages viewed, referring site, ad or campaign tags/);
+  assert.match(privacy, /The original forwarded emails stay stored until you ask us to delete them/);
+  assert.match(privacy, /<strong>Google Ads:<\/strong> a tag on our pages measures visits/);
+  assert.doesNotMatch(privacy, /Limited message content|do not use user data for advertising/);
   assert.match(privacy, /We do not require full Gmail inbox access for standard tracking/);
   assert.match(privacy, /We do not access non-forwarded emails in the standard forwarding workflow/);
   assert.match(privacy, /A separate legacy, admin, or internal mode may use Gmail read-only access/);
@@ -139,17 +163,12 @@ function assertPrivacyPolicy(html) {
   assert.doesNotMatch(privacy, /Last updated: Feb 2026|Gmail Read.?Only Access|permitted read.?only mailbox access|disconnect Gmail|stops reading/);
 }
 
-function assertTermsOfService(html) {
-  const terms = extractView(html, 'terms-view');
-  assert.match(terms, /<div class="privacy-page terms-page">/);
-  assert.match(terms, /<section class="privacy-hero terms-hero" aria-labelledby="terms-title">/);
-  assert.match(terms, /<h2 id="terms-title">Terms of Service<\/h2>/);
-  assert.match(terms, /Last updated: June 2026/);
+function assertTermsOfService(terms) {
   assert.match(terms, /These terms explain how Applictus works, what users are responsible for, and how we provide the service/);
   assert.match(terms, /User-controlled forwarding/);
   assert.match(terms, /Secure account access/);
   assert.match(terms, /Best-effort application tracking/);
-  for (const heading of [
+  assertLegalPage(terms, 'Terms of Service', ['2026-06', 'June 2026'], [
     'Overview',
     'How Applictus Works',
     'Account Responsibilities',
@@ -160,9 +179,7 @@ function assertTermsOfService(html) {
     'Termination',
     'Changes to These Terms',
     'Contact'
-  ]) {
-    assert.match(terms, new RegExp(`<h3>${heading}<\\/h3>`));
-  }
+  ]);
   assert.match(terms, /standard Applictus workflow uses user-controlled email forwarding/);
   assert.match(terms, /Applictus processes forwarded job-related emails to organize applications, interviews, offers, rejections, assessments, and hiring updates/);
   assert.match(terms, /Google sign-in is used for authentication/);
@@ -183,45 +200,124 @@ test('landing page metadata and FAQ content are SEO-ready', () => {
   const publicAppShellHtml = readProjectFile('public/app/index.html');
   const sourceCss = readProjectFile('web/styles.css');
   const publicCss = readProjectFile('public/styles.css');
+  const landingCss = readProjectFile('web/landing/landing.css');
 
   assert.equal(publicHtml, sourceHtml);
   assert.equal(publicCss, sourceCss);
+  assertLandingFilesInSync();
   assertHomepageSocialMetadata(sourceHtml);
   assert.ok(fs.existsSync(path.join(rootDir, 'public', 'applictus-banner.png')));
   assertTopNavigation(sourceHtml);
-  assertTopNavigation(appShellHtml);
-  assertTopNavigation(webAppShellHtml);
-  assertTopNavigation(publicAppShellHtml);
   assertTrimmedFooterLinks(sourceHtml);
   assertPlatformCarousel(sourceHtml);
-  assert.match(sourceHtml, /hero-brand-lockup hero-brand-lockup--wordmark-a/);
-  assert.match(sourceHtml, /<h1 class="hero-brand-wordmark" aria-label="Applictus">\s*<span aria-hidden="true">pplictus<\/span>\s*<\/h1>/);
-  assert.equal((sourceHtml.match(/>pplictus<\/span>/g) || []).length, 1);
-  assert.match(sourceHtml, /APPLICATION STATUS TRACKER|Application status tracker/);
-  assert.doesNotMatch(sourceHtml, /Simplify your job search and never miss an opportunity/);
-  assert.doesNotMatch(sourceHtml, /Automatically track confirmations, interviews, and rejections from your inbox/);
-  assert.match(
-    sourceCss,
-    /hero-brand-lockup--wordmark-a \.hero-brand-wordmark \{[\s\S]*text-shadow: none;/
-  );
-  assert.match(sourceCss, /landingHeroWordmarkLayerClean/);
+  assert.equal((sourceHtml.match(/<h1[\s>]/g) || []).length, 1);
+  assert.match(sourceHtml, /<h1 id="hero-title">Your job search\. <span>Automatically organized\.<\/span><\/h1>/);
+  // The intro still builds the logo from its six frames.
+  for (let frame = 1; frame <= 6; frame += 1) {
+    assert.match(sourceHtml, new RegExp(`mark-frame--${frame}" src="/applictus-animation-frame${frame}\\.png"`));
+  }
+  // The hero loop shows these four emails in this order, each beside the record it updates.
+  const flowMails = [...sourceHtml.matchAll(/data-flow-mail="(\w+)">[\s\S]*?<b>([^<]+)<\/b><small>([^<]+)<\/small>/g)].map((match) => match.slice(1));
+  assert.deepEqual(flowMails, [
+    ['applied', 'Thanks for applying', 'Northfield Supply'],
+    ['interview', 'Interview availability', 'Halden Labs'],
+    ['offer', 'Your offer letter', 'Corvid Health'],
+    ['rejected', 'Application update', 'Pinemark Studio']
+  ]);
+  const flowRows = [...sourceHtml.matchAll(/data-flow-row="(\w+)"><b>([^<]+)<\/b>[\s\S]*?<span class="pill pill--(\w+)">([^<]+)<\/span>/g)].map((match) => match.slice(1));
+  assert.deepEqual(flowRows, [
+    ['applied', 'Northfield Supply', 'applied', 'Applied'],
+    ['interview', 'Halden Labs', 'interview', 'Interview requested'],
+    ['offer', 'Corvid Health', 'offer', 'Offer received'],
+    ['rejected', 'Pinemark Studio', 'rejected', 'Rejected']
+  ]);
+  // The hero is the headline, the product, two buttons and the platforms. Everything in it runs by itself
+  // and nothing on the page pauses it. Out of view, in a hidden tab or with reduced motion it rests.
+  const heroSection = sourceHtml.slice(sourceHtml.indexOf('<section class="hero"'), sourceHtml.indexOf('<section class="demo"'));
+  const heroParts = ['id="hero-title"', 'data-flow ', 'class="cta-row"', 'id="platforms-title"', 'data-marquee>', 'Not affiliated with'];
+  const heroOrder = heroParts.map((part) => heroSection.indexOf(part));
+  assert.ok(heroOrder.every((at, i) => at > (heroOrder[i - 1] ?? 0)), heroOrder.join());
+  assert.match(heroSection, /href="\/app">Start tracking your applications<\/a>\s*<a [^>]*href="#how">See how it works</);
+  assert.match(heroSection, />Tracks application emails from the platforms you already use<\/h2>/);
+  assert.doesNotMatch(heroSection, /Forward your job emails|50 job emails/);
+  assert.doesNotMatch(heroSection, /<button/);
+  assert.doesNotMatch(sourceHtml + landingCss, /motion-control|flow-control|vault-control|Pause (?:motion|animation)/);
+  assert.match(readProjectFile('web/landing/motion.js'), /visible && !document\.hidden && !reduced/);
+  // What the hero no longer says is still answered further down.
+  assert.match(sourceHtml, /It covers 50 tracked updates a month/);
+  assert.match(sourceHtml, /without access to your Gmail inbox/);
+  assert.doesNotMatch(sourceHtml, /Skip animation|Replay|Restart/);
+  // The background is lines drawn by routes.js around the content, so the page ships no artwork for it and
+  // is complete without it.
+  assert.doesNotMatch(sourceHtml + landingCss, /mail-[\w-]+\.webp/);
+  assert.doesNotMatch(sourceHtml, /<canvas|rel="preload" as="image"/);
+  const routes = readProjectFile('web/landing/routes.js');
+  for (const selector of ['.hero', '.demo', '.setup', '.records', '.privacy', '.faq', '.closing']) {
+    assert.match(routes, new RegExp(`'\\${selector}', '(light|dark)'`));
+  }
+  assert.match(routes, /aria-hidden/);
+  assert.match(landingCss, /\.routes \{[^}]*pointer-events: none/);
+  assert.match(sourceHtml, /href="\/landing\/landing\.css/);
+  assert.doesNotMatch(sourceHtml, /href="\/styles\.css/);
+  // The email demo: company, role and status are each marked in the email, named in the key, joined by a wire of the
+  // same colour and shown in the record. Company and role never borrow a status colour.
+  const demoSection = sourceHtml.slice(sourceHtml.indexOf('id="how"'), sourceHtml.indexOf('id="setup"'));
+  const demoScript = readProjectFile('web/landing/demo.js');
+  const statusColors = [...landingCss.matchAll(/--st-\w+: (#\w+)/g)].map((match) => match[1]);
+  for (const [field, name] of [['company', 'Company'], ['role', 'Role'], ['status', 'Status']]) {
+    assert.match(demoSection, new RegExp(`<mark data-f="${field}">`));
+    assert.match(demoSection, new RegExp(`<li data-f="${field}">${name}</li>`));
+    assert.match(demoSection, new RegExp(`data-field="${field}" data-f="${field}"`));
+    const [, color] = landingCss.match(new RegExp(`\\[data-f='${field}'\\] \\{ --f: ([^;]+);`));
+    if (field === 'status') assert.equal(color, 'var(--c)');
+    else assert.ok(!statusColors.includes(color), `${field} has its own colour`);
+  }
+  assert.match(landingCss, /\.demo-wires path \{[^}]*stroke: var\(--f\)/);
+  assert.equal((demoScript.match(/\$\{status\('/g) || []).length, 4);
 
-  const permissionsIndex = sourceHtml.indexOf('Secure sign-in with minimal permissions');
+  // The setup video: one link holding the thumbnail, its title and its length. The play symbol is part of the image.
+  const videoCard = sourceHtml.match(/<a class="video-card"[\s\S]*?<\/a>/)[0];
+  assert.match(videoCard, /href="https:\/\/youtu\.be\/T3BOqdSZAxw[^"]*"[^>]*data-setup-video-open/);
+  assert.match(videoCard, /<b>Watch the setup walkthrough<\/b><small>1 min 52 sec<\/small>/);
+  assert.match(videoCard, /<img [^>]*alt="" width="1672" height="941" loading="lazy" decoding="async"/);
+  assert.doesNotMatch(videoCard, /<svg|<button|\.png/);
+  const thumbnails = new Set(videoCard.match(/\/landing\/img\/[\w-]+\.webp/g));
+  assert.equal(thumbnails.size, 3);
+  for (const src of thumbnails) {
+    assert.ok(fs.statSync(path.join(rootDir, 'public', src)).size < 100 * 1024, `${src} is under 100 KB`);
+  }
+
+  // Claims the product does not support.
+  assert.doesNotMatch(sourceHtml, /real-time|all job platforms|Works with Gmail automatically|Scanning inbox/i);
+
+  // Privacy: the headline, the exact limits of the claim, and a rule that works as a switch.
+  const privacySection = sourceHtml.slice(sourceHtml.indexOf('id="privacy-model"'), sourceHtml.indexOf('id="faq"'));
+  for (const text of [
+    'Your inbox stays&nbsp;yours.',
+    'Applictus receives the emails you forward, without access to your Gmail inbox.',
+    'Signing in with Google shares your basic profile and email address, nothing more.',
+    'Your email provider forwards what matches. We store those emails, including their content, to build your timeline.',
+    'Turn the rule off in your email settings and nothing further arrives.',
+    'Sample data'
+  ]) {
+    assert.ok(privacySection.includes(text), text);
+  }
+  assert.match(privacySection, /role="switch" aria-checked="true" data-vault-gate/);
+  assert.match(privacySection, /aria-live="polite" data-vault-note/);
+  assert.deepEqual([...privacySection.matchAll(/class="vault-mail__fate">([^<]+)</g)].map((match) => match[1]), ['Forwarded', 'Stays here', 'Forwarded', 'Stays here']);
+
+  const permissionsIndex = sourceHtml.indexOf('Your inbox stays&nbsp;yours.');
   const faqIndex = sourceHtml.indexOf('Frequently asked questions');
-  const ctaIndex = sourceHtml.indexOf('Stop missing important job updates');
+  const ctaIndex = sourceHtml.indexOf('Spend your time on the interview, not the spreadsheet.');
   assert.ok(permissionsIndex > -1);
   assert.ok(faqIndex > permissionsIndex);
   assert.ok(ctaIndex > faqIndex);
-  assert.match(sourceHtml, /<p class="home-faq-label">FAQ<\/p>/);
-  assert.match(
-    sourceHtml,
-    /Answers to common questions about setup, privacy, and automatic job application tracking\./
-  );
 
   const faqItemCount = (sourceHtml.match(/class="home-faq-item"/g) || []).length;
-  assert.equal(faqItemCount, 6);
+  assert.equal(faqItemCount, 7);
   for (const question of [
     'Does Applictus have access to my Gmail inbox?',
+    'What happens to the emails I forward?',
     'What job boards does Applictus support?',
     'How does Applictus track my applications?',
     'Can Applictus detect interview requests?',
@@ -235,53 +331,32 @@ test('landing page metadata and FAQ content are SEO-ready', () => {
     /Applictus offers a free plan so you can start organizing your job search without paying upfront\./
   );
 
-  assert.match(sourceCss, /\.home-panel-faq/);
-  assert.match(sourceCss, /\.home-faq-layout/);
-  assert.match(sourceCss, /@keyframes homeFaqReveal/);
+  assert.match(landingCss, /\.home-panel-faq/);
+  assert.match(landingCss, /\.home-faq-layout/);
+  assert.match(landingCss, /prefers-reduced-motion: reduce/);
 
   for (const shellHtml of [appShellHtml, webAppShellHtml, publicAppShellHtml]) {
     assertTrimmedFooterLinks(shellHtml);
-    assertPrivacyPolicy(shellHtml);
-    assertTermsOfService(shellHtml);
-    assert.match(shellHtml, /<section class="view" id="about-view" hidden>/);
-    assert.match(shellHtml, /<div class="about-page">/);
-    assert.match(shellHtml, /<h1 class="sr-only">About Applictus<\/h1>/);
-    assert.match(shellHtml, /<section class="about-banner" aria-label="About Applictus">/);
-    assert.match(shellHtml, /class="about-banner-image"/);
-    assert.match(shellHtml, /src="\/about-page-banner\.png"/);
-    assert.match(
-      shellHtml,
-      /alt="Applictus workflow banner showing job emails flowing into an organized application dashboard"/
-    );
-    assert.match(shellHtml, /width="1969"/);
-    assert.match(shellHtml, /height="629"/);
-    assert.doesNotMatch(shellHtml, /about-hero-copy|about-eyebrow|about-subtitle|about-hero-points/);
-    assert.match(shellHtml, /<section class="about-section about-mission">/);
-    assert.match(shellHtml, /<section class="about-section about-team-section">/);
-    assert.match(shellHtml, /<div class="profile-badges" aria-label="Jason Conklin roles">/);
-    assert.match(shellHtml, /<span class="profile-badge profile-badge--founder">Co-Founder<\/span>/);
-    assert.match(shellHtml, /<span class="profile-badge">Product \+ Engineering<\/span>/);
-    assert.match(shellHtml, /<div class="profile-badges" aria-label="Shane Conklin roles">/);
-    assert.match(shellHtml, /<span class="profile-badge">Marketing \+ Strategy<\/span>/);
-    assert.doesNotMatch(shellHtml, /Co-Founder, Product \+ Engineering|Co-Founder, Marketing \+ Strategy|Founder, Product \+ Engineering|Product \+ Operations/);
-    assert.match(shellHtml, /<section class="about-section about-principles-section">/);
-    assert.match(shellHtml, /<section class="about-trust-callout">/);
-    assert.match(shellHtml, /<section class="about-cta-card">/);
-    assert.doesNotMatch(shellHtml, /class="card about"/);
-    assert.doesNotMatch(shellHtml, /about-hero-visual|about-logo-tile|about-signal-card/);
+    // The public pages are files of their own: the shell holds only the app.
+    assert.doesNotMatch(shellHtml, /(?:about|privacy|terms|contact)-view|about-banner|profile-badge|class="home-nav|href="\/about"/);
+    const views = [...shellHtml.matchAll(/<section\b[^>]*id="([\w-]+)-view"/g)].map((match) => match[1]);
+    for (const view of ['auth', 'dashboard', 'account', 'archive']) assert.ok(views.includes(view), `${view} is missing`);
   }
 
-  assert.match(sourceCss, /\.about-page/);
-  assert.match(sourceCss, /\.privacy-page/);
-  assert.match(sourceCss, /\.privacy-hero/);
-  assert.match(sourceCss, /\.privacy-trust-card/);
-  assert.match(sourceCss, /\.privacy-card/);
-  assert.match(sourceCss, /\.about-banner/);
-  assert.match(sourceCss, /\.about-banner-image/);
-  assert.doesNotMatch(sourceCss, /about-hero-copy|about-eyebrow|about-subtitle|about-hero-points/);
-  assert.match(sourceCss, /\.profile-badges/);
-  assert.match(sourceCss, /\.profile-badge--founder/);
-  assert.match(sourceCss, /\.about-trust-callout/);
-  assert.match(sourceCss, /\.about-cta-card/);
-  assert.doesNotMatch(sourceCss, /about-hero-visual|about-logo-tile|about-signal-card/);
+  for (const name of ['privacy', 'terms', 'contact']) {
+    const html = readProjectFile(`web/${name}/index.html`);
+    assert.equal(readProjectFile(`public/${name}/index.html`), html);
+    assert.equal(publicNavigation(html), publicNavigation(sourceHtml));
+    assertTrimmedFooterLinks(html);
+  }
+  assertPrivacyPolicy(readProjectFile('web/privacy/index.html'));
+  assertTermsOfService(readProjectFile('web/terms/index.html'));
+
+  assert.doesNotMatch(sourceCss, /\.about-|\.privacy-|\.legal|\.profile-badge|\.blog-|\.home-nav/);
+  for (const file of ['about-page-banner.png', 'jason.png', 'shane.png']) {
+    assert.equal(fs.existsSync(path.join(rootDir, 'public', file)), false);
+  }
+  const appJs = readProjectFile('web/app.js');
+  assert.equal(readProjectFile('public/app.js'), appJs);
+  assert.doesNotMatch(appJs, /(?:about|privacy|terms|contact)-view|'\/about'|\/api\/contact/);
 });
