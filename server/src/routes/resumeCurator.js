@@ -36,7 +36,17 @@ const { buildSuggestions } = require('../../../shared/resumeCuratorSuggestions')
 const { parseModelJson } = require('../llm/client');
 
 const router = express.Router();
-const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_UPLOAD_BYTES } });
+const upload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: MAX_UPLOAD_BYTES,
+    files: 1,
+    fields: 10,
+    // The upload form only sends flat field names. multer expands names like "a[4294967294]" into
+    // arrays unless told not to, and one such request can block or crash the server.
+    fieldNestingDepth: 0
+  }
+});
 
 function jsonError(res, status, error, detail) {
   return res.status(status).json({ error, detail });
