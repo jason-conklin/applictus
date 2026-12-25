@@ -1,7 +1,7 @@
 const { detectProvider } = require('./providers');
 const { validateJobFields } = require('./validateJobFields');
 const { buildApplicationKey } = require('./applicationKey');
-const { extractExternalReqId, extractJobTitle } = require('../../shared/matching');
+const { extractExternalReqId, extractJobTitle, isStageLabel } = require('../../shared/matching');
 const { buildHintFingerprintFromEmail, findBestHint } = require('./hints');
 const { detectStatusSignal } = require('./parsers/common');
 
@@ -189,7 +189,7 @@ function parseGeneric({ subject, text, fromDomain }) {
     const subjectCompanyRoleDash = subj.match(
       /^([A-Z][A-Za-z0-9&.' -]{1,80})\s+[-–—]\s+([A-Z][A-Za-z0-9/&.'+()[\]\- ]{2,140})$/i
     );
-    if (subjectCompanyRoleDash && hasHiringOutcomeLanguage) {
+    if (subjectCompanyRoleDash && hasHiringOutcomeLanguage && !isStageLabel(subjectCompanyRoleDash[1])) {
       const left = subjectCompanyRoleDash[1].trim();
       const right = subjectCompanyRoleDash[2].trim().replace(/[.!,;:]+$/g, '');
       const roleCompanyOrientation =
@@ -366,7 +366,7 @@ function parseGeneric({ subject, text, fromDomain }) {
   if (!companyRaw || !roleRaw) {
     applyRoleAtCompanyMatch(
       body.match(
-        /\b(?:interview|schedule|scheduling|invite|inviting|invitation)[^\n.]{0,140}\bfor\s+(?:the\s+)?([\p{L}0-9][\p{L}\p{M}0-9/&.'+()[\]\- ]{2,120}?)\s+(?:role|position)\s+at\s+([\p{L}0-9][\p{L}\p{M}0-9&.'\- ]{1,100}?)(?=\s*(?:[.!?,]|\n|$))/iu
+        /\b(?:interview|schedule|scheduling|invite|inviting|invitation)[^\n.]{0,140}\bfor\s+(?:the\s+)?([\p{L}0-9][\p{L}\p{M}0-9/&.'+()[\]\- ]{2,120}?)\s+(?:role|position)\s+at\s+([\p{L}0-9][\p{L}\p{M}0-9&.'\- ]{1,100}?)(?=\s*(?:[.!?,]|\n|$)|\s+(?:is|has|was|will)\s|\s+on\s+(?:\p{L}+day\b|\d))/iu
       ),
       1,
       2,

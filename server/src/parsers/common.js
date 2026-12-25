@@ -1,3 +1,5 @@
+const { detectJobOffer } = require('../../../shared/jobOffer');
+
 const REJECTION_SIGNAL_PATTERNS = [
   { pattern: /\bwe regret to inform you\b/i, label: 'we regret to inform you', strength: 'strong' },
   {
@@ -302,6 +304,23 @@ function detectStatusSignal({
   const appliedHits = collectPatternHits(APPLIED_SIGNAL_PATTERNS, corpus);
   const hasDecisiveRejection = strongRejectionHits.length > 0 || softRejectionHits.length >= 2;
 
+  // Checked before rejections, because offers also say "after careful consideration".
+  const offerSignal = detectJobOffer({ subject, text });
+  if (offerSignal) {
+    return {
+      status: 'offer_received',
+      // Above a confirmation or interview (90), below a rejection (92 and up), so a rejection on file is
+      // not reopened.
+      confidence: 91,
+      source: `offer_phrase:${offerSignal}`,
+      matched: offerSignal,
+      rejectionMatches: rejectionHits.map((hit) => hit.label),
+      interviewMatches: [],
+      appliedMatches: appliedHits.map((hit) => hit.label),
+      decisionReason: 'offer_signal'
+    };
+  }
+
   if (hasDecisiveRejection) {
     const selectedRejection = strongRejectionHits[0] || softRejectionHits[0] || rejectionHits[0];
     const rejectionWonOverApplied = appliedHits.length > 0;
@@ -412,7 +431,7 @@ function detectStatusSignal({
   if (hasInterviewContext && hasInterviewAction && hasContext && !interviewSuppressedByNegatives) {
     return {
       status: 'interview_requested',
-      confidence: 88,
+      confidence: 90,
       source: `interview_phrase:${interviewMatches[0] || interviewContextHits[0]?.label || 'explicit_interview_signal'}`,
       matched: interviewMatches[0] || interviewContextHits[0]?.label || null,
       rejectionMatches: rejectionHits.map((hit) => hit.label),

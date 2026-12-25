@@ -1,3 +1,5 @@
+const { detectJobOffer } = require('./jobOffer');
+
 const DENYLIST = [
   /unsubscribe/i,
   /newsletter/i,
@@ -724,17 +726,6 @@ function hasStrongAppliedConfirmationBypass(matches, text) {
 
 const RULES = [
   {
-    name: 'offer',
-    detectedType: 'offer',
-    confidence: 0.95,
-    patterns: [
-    /offer (?:letter|extended|of employment)/i,
-    /we (?:are|re) pleased to offer/i,
-    /congratulations.+offer/i,
-    /offer(?:ing)? you the (?:position|role)/i
-  ]
-  },
-  {
     name: 'rejection',
     detectedType: 'rejection',
     confidence: 0.95,
@@ -1108,6 +1099,9 @@ function isRelevantApplicationEmail({ subject, snippet, sender, body } = {}) {
   }
 
   const matchedKeywords = collectSignalMatches(RELEVANCE_KEEP_SIGNALS, textSource);
+  if (detectJobOffer({ subject, text: body || snippet })) {
+    matchedKeywords.push('job_offer');
+  }
   const rejectedKeywords = collectSignalMatches(RELEVANCE_IGNORE_SIGNALS, textSource);
   const marketingKeywords = collectSignalMatches(RELEVANCE_MARKETING_SIGNALS, textSource);
   const assessmentOnlyRelevanceLabels = new Set([
@@ -1153,7 +1147,7 @@ function isRelevantApplicationEmail({ subject, snippet, sender, body } = {}) {
     matchedKeywords.length > 0 &&
     matchedKeywords.every((label) => String(label || '') === 'interview_context');
   const hasInterviewActionContext =
-    /\b(?:schedule|availability|select (?:a|your) time|book (?:a )?time|invite you to|next step in (?:our hiring|your interview|the interview|your application|the application) process|next steps? for your\b.{0,120}\bapplication|initial interview|screening test|submit your responses?|take (?:the )?assessment|complete (?:the )?assessment|must be completed|business days? to complete|when ready to begin|click\b.{0,80}\blink)\b/i.test(
+    /\b(?:schedule|availability|select (?:a|your) time|book (?:a )?time|invite you to|next step in (?:our hiring|your interview|the interview|your application|the application) process|next steps? for your\b.{0,120}\bapplication|initial interview|screening test|submit your responses?|take (?:the )?assessment|complete (?:the )?assessment|must be completed|business days? to complete|when ready to begin|click\b.{0,80}\blink|your (?:[\w-]+ )?interview\b[^.!?\n]{0,120}\b(?:scheduled|rescheduled|confirmed))\b/i.test(
       textSource
     );
   if (hasOnlyInterviewContextSignal && !hasInterviewActionContext) {
@@ -1859,6 +1853,23 @@ function classifyEmail({ subject, snippet, sender, body, headers, authenticatedU
     : detectAssessmentInterviewStage({ subject, snippet, sender, body });
   const messageNotificationSignal = detectMessageReceivedEvent({ subject, snippet, sender, body });
 
+  // Checked before rejections, because offers also say "after careful consideration".
+  const offerSignal = detectJobOffer({ subject, text: body || snippet });
+  if (offerSignal) {
+    return {
+      isJobRelated: true,
+      detectedType: 'offer',
+      confidenceScore: 0.95,
+      explanation: `Matched offer via ${offerSignal}.`,
+      reason: 'offer',
+      debug: {
+        matchedKeywords: [offerSignal],
+        rejectedKeywords: [],
+        finalDecision: 'offer'
+      }
+    };
+  }
+
   const minConfidence = 0.6;
   const rules = [PROFILE_SUBMITTED_RULE, ...RULES];
   const jobContext = hasJobContext(text) || hasSubjectRolePattern(normalize(subject));
@@ -1952,23 +1963,6 @@ function classifyEmail({ subject, snippet, sender, body, headers, authenticatedU
         reason: 'denylisted'
       };
     }
-  }
-
-  const offerRules = rules.filter((rule) => rule.detectedType === 'offer');
-  const offerMatch = findRuleMatch(offerRules, text, 0.9, jobContext);
-  if (offerMatch) {
-    return {
-      isJobRelated: true,
-      detectedType: offerMatch.rule.detectedType,
-      confidenceScore: offerMatch.rule.confidence,
-      explanation: `Matched ${offerMatch.rule.name} via ${offerMatch.matched}.`,
-      reason: offerMatch.rule.name,
-      debug: {
-        matchedKeywords: [String(offerMatch.matched || '')].filter(Boolean),
-        rejectedKeywords: [],
-        finalDecision: 'offer'
-      }
-    };
   }
 
   if (schedulingSignal) {

@@ -220,7 +220,9 @@ JOBTRACK_DEMO_PASSWORD=applictus-demo-123
 ```bash
 npm test
 ```
-Tests live in `server/tests` and are run with Node's built-in test runner.
+Tests live in `server/tests` and are run with Node's built-in test runner. They use SQLite in memory. The email status
+tests also run on Postgres when `TEST_POSTGRES_URL` points at a throwaway database on this machine; any other host is
+refused.
 
 ## Status inference
 - Auto-apply only when confidence >= 0.90.

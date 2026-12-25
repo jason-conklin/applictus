@@ -16,6 +16,7 @@ const {
   normalizeJobIdentity
 } = require('../../shared/matching');
 const { runStatusInferenceForApplication } = require('./statusInferenceRunner');
+const { detectJobOffer } = require('../../shared/jobOffer');
 const { STATUS_PRIORITY } = require('../../shared/statusInference');
 const { ApplicationStatus } = require('../../shared/types');
 const { logInfo, logDebug } = require('./logger');
@@ -2902,15 +2903,6 @@ const INTERVIEW_SIGNAL_PATTERNS = [
   /\binterview\b/i
 ];
 
-const OFFER_SIGNAL_PATTERNS = [
-  /offer letter/i,
-  /offer received/i,
-  /offer extended/i,
-  /pleased to offer/i,
-  /congratulations.*offer/i,
-  /offering you the position/i
-];
-
 const JOB_CONTEXT_PATTERN =
   /\b(application|applied|position|role|candidate|requisition|job|thank you for applying|your application)\b/i;
 
@@ -2960,7 +2952,8 @@ function enforceForwardingStatusGuardrails({
 }) {
   const mergedText = `${String(subject || '')}\n${String(snippet || '')}\n${String(bodyText || '')}`;
   const interviewSignal = collectSignalScore(mergedText, INTERVIEW_SIGNAL_PATTERNS, 9);
-  const offerSignal = collectSignalScore(mergedText, OFFER_SIGNAL_PATTERNS, 12);
+  const offerLabel = detectJobOffer({ subject, text: bodyText || snippet });
+  const offerSignal = { score: offerLabel ? 24 : 0, hits: offerLabel ? [offerLabel] : [] };
   const timeSlotEvidence = DAY_PATTERN.test(mergedText) || TIME_PATTERN.test(mergedText);
   if (timeSlotEvidence) {
     interviewSignal.score += 8;
@@ -2999,7 +2992,7 @@ function enforceForwardingStatusGuardrails({
   }
 
   if (normalizedType === 'offer') {
-    if (offerSignal.score < 16 || !jobContextEvidence) {
+    if (!offerLabel || !jobContextEvidence) {
       return {
         detectedType: 'other_job_related',
         demotedReason: !jobContextEvidence ? 'offer_missing_job_context' : 'offer_signal_weak',
@@ -4024,11 +4017,12 @@ async function syncInboundForwardedMessages({ db, userId, limit = 100 }) {
         });
       }
       if (action === 'matched_existing') {
-        if (mapDetectedTypeToDerivedStatus(detectedType) === 'interview_requested') {
+        if (['interview_requested', 'offer_received'].includes(mapDetectedTypeToDerivedStatus(detectedType))) {
           // The field update above keeps whichever status was parsed with more confidence, so a clear
-          // confirmation would block a later interview. Inference moves the status forward instead.
+          // confirmation would block a later interview or offer. Inference moves the status forward instead.
           await awaitMaybe(runStatusInferenceForApplication(db, userId, matchResult.applicationId));
-        } else {
+        }
+        if (mapDetectedTypeToDerivedStatus(detectedType) !== 'interview_requested') {
           // A rejection or offer settles the application, so an earlier interview suggestion is out of date.
           await awaitMaybe(
             db

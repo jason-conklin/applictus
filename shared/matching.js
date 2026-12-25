@@ -888,6 +888,13 @@ function looksLikeUrlFragment(value) {
   return compact === 'http' || compact === 'https';
 }
 
+// "Interview request - Analyst at Acme": the part before the dash is the stage, not the employer.
+function isStageLabel(value) {
+  return /^(?:(?:phone|video|virtual|technical|onsite|on-site|final|first|second|job|employment|conditional|formal) )*(?:interview|phone screen|offer|offer letter)(?: (?:request|invitation|invite|confirmation|confirmed|details|schedule|scheduled|scheduling|availability|reminder|update))?$/i.test(
+    normalize(value)
+  );
+}
+
 function isInvalidCompanyCandidate(value) {
   const text = normalize(value);
   if (!text) {
@@ -913,7 +920,7 @@ function isInvalidCompanyCandidate(value) {
   if (/^(hi|hello|dear|hey)\b/.test(lower)) {
     return true;
   }
-  if (/^congratulations\b/.test(lower)) {
+  if (/^congratulations\b/.test(lower) || isStageLabel(text)) {
     return true;
   }
   if (/^(thanks|thank you)\b/.test(lower)) {
@@ -3362,6 +3369,7 @@ module.exports = {
   normalizeJobIdentity,
   isProviderName,
   isInvalidCompanyCandidate,
+  isStageLabel,
   looksLikeUrlFragment,
   extractCompanyFromBodyText,
   normalizeExternalReqId,

@@ -1,4 +1,4 @@
-# Interview emails don't always update the application
+# Interview and offer emails don't always update the application
 
 Found in the December 2026 pre-release audit. **Both sequences below are fixed** and covered by
 `server/tests/inbound-interview-status.test.js`. See [Causes and fixes](#causes-and-fixes) and
@@ -50,7 +50,33 @@ that begins with the other one when the role and sender domain agree (`server/sr
    now also match an application saved under the sender domain's name when the sender domain and role are the same and
    the interview's company name starts with that name (`findDomainNamedApplication`).
 
+3. Interview emails that were understood but scored 0.88 only produced a suggestion, because an automatic change needs
+   0.90. A direct interview request now scores 0.90. "Your interview is confirmed" emails were dropped as irrelevant and
+   are now kept, and a subject such as "Interview request - Operations Analyst at Pinemark" no longer reads "Interview
+   request" as the company.
+
+## Offer emails
+
+Offers were almost never recognised. An offer with ordinary wording ("We are pleased to offer you the position of ...") was
+saved as Applied, and one that began "After careful consideration" was saved as Rejected. Three causes:
+
+- The parser that reads the status had no notion of an offer and fell back to Applied.
+- The inbound guard wanted two offer phrases, so one clear phrase was downgraded, and downgraded emails became
+  confirmations.
+- "After careful consideration" counted as a rejection on its own.
+
+`shared/jobOffer.js` now decides whether an email offers this person a job, and the parser, the classifier and the guard
+all use it. It is strict: conditional or future wording ("if selected, we will send an offer letter"), offers of an
+interview, recruiter outreach, withdrawn offers and promotions do not count. A rejection on file is not reopened by a later
+offer email, and a status set by the user is never replaced.
+
+Covered by `server/tests/inbound-status-pipeline.test.js`, on SQLite and, with `TEST_POSTGRES_URL`, on Postgres.
+
+Emails processed before this change keep the status they were given.
+
 ## Still open
+
+- An offer that never says what it is ("Great news, details attached") is not recognised, and neither is a withdrawn offer.
 
 - The application keeps the shortened name ("Northfield"). Reading the full name in the parser alone is not safe: later
   emails that are still read as "Northfield" then stop matching, and a rejection creates a second application.
