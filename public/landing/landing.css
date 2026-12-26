@@ -34,7 +34,7 @@
 
 /* ---------- Hero ---------- */
 .hero { padding-top: 116px; background: linear-gradient(#f1f5fc, var(--white) 82%); }
-.hero h1 { text-align: center; font-size: max(2.5rem, 1.6rem + 2.55vw); line-height: 1.03; letter-spacing: -0.045em; }
+.hero h1 { text-align: center; font-size: min(10vw, max(2.5rem, 1.6rem + 2.55vw)); line-height: 1.03; letter-spacing: -0.045em; }
 .hero h1 span { color: var(--blue); }
 .hero .cta-row { justify-content: center; margin-top: 32px; }
 
@@ -379,7 +379,11 @@
 /* The hero fits the first screen: its gaps share out the height beyond 640px. */
 @media (min-width: 901px) {
   .hero { --room: clamp(-50px, 100svh - 640px, 440px); padding: max(86px, 86px + 0.1 * var(--room)) 0 clamp(0px, 100svh - 1020px, 60px); }
-  .hero h1 { font-size: min(1.6rem + 2.55vw, 4.85vw, 46px + 0.085 * var(--room), 4.125rem); }
+  .hero h1 {
+    --hero-size: min(1.6rem + 2.55vw, 4.85vw, 46px + 0.085 * var(--room), 4.125rem);
+    font-size: min(var(--hero-size), 4.12vw, 3.5625rem);
+    line-height: calc(1.03 * var(--hero-size));
+  }
   .hero .cta-row { margin-top: calc(16px + 0.055 * var(--room)); }
   .hero .btn { min-height: min(44px + 0.03 * var(--room), 50px); }
   .flow { margin-top: calc(14px + 0.055 * var(--room)); padding-block: calc(15px + 0.085 * var(--room)); }

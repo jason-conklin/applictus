@@ -220,7 +220,7 @@ test('landing page metadata and FAQ content are SEO-ready', () => {
   assertTrimmedFooterLinks(sourceHtml);
   assertPlatformCarousel(sourceHtml);
   assert.equal((sourceHtml.match(/<h1[\s>]/g) || []).length, 1);
-  assert.match(sourceHtml, /<h1 id="hero-title">Your job search\. <span>Automatically organized\.<\/span><\/h1>/);
+  assert.match(sourceHtml, /<h1 id="hero-title">Simplify your job search <span>with automatic tracking\.<\/span><\/h1>/);
   // The intro still builds the logo from its six frames.
   for (let frame = 1; frame <= 6; frame += 1) {
     assert.match(sourceHtml, new RegExp(`mark-frame--${frame}" src="/applictus-animation-frame${frame}\\.png"`));
